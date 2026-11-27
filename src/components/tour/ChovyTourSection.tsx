@@ -117,9 +117,9 @@ export default function ChovyTourSection() {
               setActive(current => current === index ? current : index)
             }}
             onError={playbackError}>
-            <source src={`${BASE}Chovy_Portfolio_Guided_Tour_Web.mp4?v=2`} type="video/mp4" onError={playbackError}/>
+            <source src={`${BASE}Chovy_Portfolio_Guided_Tour_Web.mp4?v=2.1`} type="video/mp4" onError={playbackError}/>
             <track kind="captions" src={`${BASE}Chovy_Portfolio_Guided_Tour.vtt?v=2`} srcLang="en" label="English" default/>
-            Your browser does not support embedded video. <a href={`${BASE}Chovy_Portfolio_Guided_Tour_Web.mp4?v=2`}>Open the guided tour</a>.
+            Your browser does not support embedded video. <a href={`${BASE}Chovy_Portfolio_Guided_Tour_Web.mp4?v=2.1`}>Open the guided tour</a>.
           </video>
         </div>
         <div className="chovy-tour-caption-bar">

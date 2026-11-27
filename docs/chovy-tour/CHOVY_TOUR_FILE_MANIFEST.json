@@ -1,28 +1,25 @@
 {
-  "revision": "Chovy Tour V2.0",
-  "baseline_sha256": "479da4eef6cde5ed90117bc9dc955fefcde10ae356dc15cf9abf8466fe88d406",
+  "revision": "Chovy Tour V2.1",
+  "baseline_sha256": "d942ca9cb0feed5f33b2ef329d066193c1903f93e7af949e022b4032da30ae7e",
   "modified": [
     "docs/chovy-tour/CHOVY_TOUR_CHANGELOG.md",
     "docs/chovy-tour/CHOVY_TOUR_FILE_MANIFEST.json",
     "docs/chovy-tour/CHOVY_TOUR_INSTALLATION.md",
     "docs/chovy-tour/CHOVY_TOUR_VERIFICATION_REPORT.md",
-    "public/assets/chovy-tour/Chovy_Portfolio_Guided_Tour.vtt",
     "public/assets/chovy-tour/Chovy_Portfolio_Guided_Tour_Web.mp4",
-    "public/assets/chovy-tour/chovy-tour-poster.webp",
-    "src/components/mascot/GreetingArt.tsx",
+    "src/components/mascot/PlaybackController.ts",
     "src/components/mascot/TalkingMascot.css",
-    "src/components/tour/ChovyTourSection.css",
+    "src/components/mascot/TalkingMascot.tsx",
     "src/components/tour/ChovyTourSection.tsx",
-    "src/pages/Home.tsx",
-    "tests/chovy-capture-plan.json",
-    "tests/chovy-capture.html",
-    "tests/chovy-tour-qa.html"
+    "tests/chovy-tour-qa.html",
+    "tests/mascot-audio.test.mjs",
+    "tests/mascot-browser.html",
+    "tests/mascot-fixture.tsx",
+    "tests/v16-2-layout.html"
   ],
-  "added": [
-    "src/pages/ContactClosing.css"
-  ],
+  "added": [],
   "deleted": [],
-  "unchanged_count": 287,
+  "unchanged_count": 289,
   "files": [
     {
       "path": ".gitignore",
@@ -36,18 +33,18 @@
     },
     {
       "path": "docs/chovy-tour/CHOVY_TOUR_CHANGELOG.md",
-      "bytes": 2555,
-      "sha256": "4f820f1be8b7cc442e630e1cf1f998ab603cb81e30ca681cd9222f4404cf5a53"
+      "bytes": 1848,
+      "sha256": "5807d1725fc6130c4a938bebf9a3cc08d6295c5b5e036818de16e3fbfa41cf7e"
     },
     {
       "path": "docs/chovy-tour/CHOVY_TOUR_INSTALLATION.md",
-      "bytes": 2098,
-      "sha256": "1c9af1171bc5241fa6b16032f49253899c506b4c2d6e103f7b26d3b21df1f007"
+      "bytes": 1555,
+      "sha256": "b7f7918428e17be0ce356ff347702b25dc0fa2a6f0023dfdeb2dbb1d001f469e"
     },
     {
       "path": "docs/chovy-tour/CHOVY_TOUR_VERIFICATION_REPORT.md",
-      "bytes": 8680,
-      "sha256": "fb8880fc7a1809c7c0d2c59574a3934255562a9e75fc6daee722a7b836f1e434"
+      "bytes": 4112,
+      "sha256": "76f449c1a3f5bcac6363124a8f6a55d46b026ed133d45ccddf8b2ed59681e40d"
     },
     {
       "path": "docs/v16.1/V16_1_CHANGELOG.md",
@@ -196,8 +193,8 @@
     },
     {
       "path": "public/assets/chovy-tour/Chovy_Portfolio_Guided_Tour_Web.mp4",
-      "bytes": 29699092,
-      "sha256": "e9727da15ff55caed94181f9f21ec4576dec498ef53bc5bdef578cdc6de49a03"
+      "bytes": 35683731,
+      "sha256": "8a5de7ec410497b7d9669159c348dec414115157c50435f69328964e0850791b"
     },
     {
       "path": "public/assets/chovy-tour/chovy-tour-poster.webp",
@@ -1251,18 +1248,18 @@
     },
     {
       "path": "src/components/mascot/PlaybackController.ts",
-      "bytes": 8059,
-      "sha256": "16b3d4920b3fb8819aee39567df6d0349c2be7b01142844291e683b51e6bd335"
+      "bytes": 8397,
+      "sha256": "4ecf0318e29694901b1615efa5526240432d9c0a5c69eae1db6606d3332a6796"
     },
     {
       "path": "src/components/mascot/TalkingMascot.css",
-      "bytes": 9852,
-      "sha256": "b4ecb0eb5259917c353cf8ca6aef8912482ad9e80ecc1e8b15997f56e752d4d4"
+      "bytes": 9837,
+      "sha256": "753dd181e83f1183425dc8f438735caac79b6f10b5c51ba1302ca73a07d60702"
     },
     {
       "path": "src/components/mascot/TalkingMascot.tsx",
-      "bytes": 9663,
-      "sha256": "2120ffc0758d6704bf62c9d61fd4e374a79b02ae1613dd616163d9d2cbf2fdbd"
+      "bytes": 10038,
+      "sha256": "18d132462c14ce3b010bba76d7d17f4f4bd7f5b485545253652b11d7a9b17a63"
     },
     {
       "path": "src/components/mascot/audioManifest.ts",
@@ -1286,8 +1283,8 @@
     },
     {
       "path": "src/components/tour/ChovyTourSection.tsx",
-      "bytes": 8586,
-      "sha256": "256e47a2d5718759950cf4e5e95f2353fb568824341c872dc1b2a45ea02e01e0"
+      "bytes": 8590,
+      "sha256": "cdf4d6b3740223f06e10e7b9eb41f8952c2f485556486f472534e9a591842492"
     },
     {
       "path": "src/components/tour/tourAudioPriority.ts",
@@ -1471,18 +1468,18 @@
     },
     {
       "path": "tests/chovy-tour-qa.html",
-      "bytes": 12382,
-      "sha256": "9193e45fa2a9db23239c46049588d34f5f266e764bd7455ca2fc986c630ca629"
+      "bytes": 12424,
+      "sha256": "3a46c33f0dfbca4a4e5711e05a00226d703b48aeee71e24d98e27fef095e5899"
     },
     {
       "path": "tests/mascot-audio.test.mjs",
-      "bytes": 9504,
-      "sha256": "4c2089d61489d0ccba019daccad6f218d1a559fabd7703cd0ab27b63bb6129b6"
+      "bytes": 11083,
+      "sha256": "93e9db40cdf484574168f6e22be383afa96dcc7363f8618904e07baa8e735f22"
     },
     {
       "path": "tests/mascot-browser.html",
-      "bytes": 7761,
-      "sha256": "d3a198362eecf4f7b4f88853cf087390ff8f197041265d7856939e660b022a93"
+      "bytes": 8457,
+      "sha256": "5913f42fdaa36e543b3dc5ca142e23df92e2f86bc39101a5c1cc4c27aef45fc8"
     },
     {
       "path": "tests/mascot-fixture.html",
@@ -1491,8 +1488,8 @@
     },
     {
       "path": "tests/mascot-fixture.tsx",
-      "bytes": 3485,
-      "sha256": "85d35ba20349aebbdd537e284e48d486f941430858cc7fe9c7af88e6ce0540b9"
+      "bytes": 3631,
+      "sha256": "eb91b725685bfd3896d64c15ae810ffeca23315ce5a018fa1fcc2b36356f41b2"
     },
     {
       "path": "tests/mascot-model.test.mjs",
@@ -1501,8 +1498,8 @@
     },
     {
       "path": "tests/v16-2-layout.html",
-      "bytes": 12084,
-      "sha256": "f4c5bcb987e8fc9c451c3c9ad89e4d1531a9acce194741eaf48785f7055a65ac"
+      "bytes": 12244,
+      "sha256": "46291ca2560cf40a43728d904039cbbc2963aa53170693d5cb180a1c0a760d5d"
     },
     {
       "path": "tsconfig.app.json",
@@ -1534,6 +1531,5 @@
       "bytes": 133,
       "sha256": "6dc0ce25c4170ac9fbadb4dbd19ca5c2ceb57b9c5efc5090b82e2923f53dd679"
     }
-  ],
-  "note": "This manifest is listed as changed but omits its own recursive content hash."
+  ]
 }

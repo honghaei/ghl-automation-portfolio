@@ -1,70 +1,32 @@
-# Chovy Portfolio Tour V2.0 — Verification report
+# Chovy Portfolio Tour V2.1 verification
 
-Date: 2026-11-04. Local implementation and downloadable exports only; no deployment, Git push or remote commit.
+## Finished videos
 
-## Authoritative baseline
-
-Recovered the immediately preceding delivered Complete Source ZIP (SHA-256 479da4eef6cde5ed90117bc9dc955fefcde10ae356dc15cf9abf8466fe88d406) and Production Source ZIP (SHA-256 99b5e8494fa7a5e7711f03470047487943710f666bb3f5e63eace56633a94411). Both archives passed CRC checks. No older V15/V16 baseline was substituted.
-
-## Actual technical results
-
-| Check | Actual result |
+| Check | Result |
 |---|---|
-| Complete TypeScript project check | PASS: `npx tsc -b --force` |
-| Mascot fixture TypeScript check | PASS: TSX fixture with ES2022/DOM/bundler resolution, no emit |
-| Production build | PASS: `npm run build`, Vite 5.4.21, 449 modules |
-| Existing model/audio/priority Node tests | PASS: 29 tests, 0 failures |
-| Existing controlled-media browser mascot regressions | PASS: 36 assertions |
-| Actual homepage mobile narration/chrome stability | PASS: 116 assertions |
-| Final responsive tour/contact/card matrix | PASS: 1,326 assertions across 56 combinations |
-| Final native MP4/MP3, VTT, CC, chapters and priority checks | PASS: 47 assertions using the finalized local video |
-| Production mask/cue/hash/compositing checks | PASS: 533 assertions in the sibling-project integration (531 when run standalone without homepage mask comparison) |
-| Actual encoded cue frames | PASS: all 79 first cue frames compared to the V2 composition; maximum mean RGB difference 1.7003/255, threshold 4 |
-| MP4 full video/audio decode | PASS for both exports with FFmpeg `-xerror` |
-| Audio timeline | PASS: original eleven MP3 hashes unchanged, no speed changes; all eleven zero-lag waveform windows in both exports correlate at least 0.999386 |
-| Container structure | PASS: moov precedes mdat in both files for progressive playback |
+| Both exports | Fully decoded every audio and video frame with FFmpeg and no decoding errors. Each export is 1920×1080, 30 fps, H.264/AAC, 7,032 frames, and 234.400 seconds. |
+| Original narration | All 11 source MP3 hashes match the production baseline. Decoded audio in both V2.1 exports is sample-identical to the V2.0 Web export. Across the 11 scene windows in each export, the minimum zero-lag waveform correlation to the narration master was 0.99938. |
+| Cue coverage | Compared 158 actual encoded frames at the start and midpoint of all 79 visual cues to the V2.1 renderer. Maximum mean RGB error was 1.763 on a 0–255 scale. Reviewed contact sheets across all 11 scenes and full-size standalone samples from expertise, workflows, dense CRM evidence, LeadSense, Pengpeng, and contact. |
+| Focus and compositing | 548 assertions passed across cue boundaries, assets, wave isolation, focus timing, and viewport bounds. At eight crossing samples, replacing all presenter pixels left the foreground viewport and caption rail pixel-identical. |
+| FlowDesk | Workflow 03 starts at about 1:41.20, Workflow 04 at 1:42.10, and custom fields at 1:42.83 in the encoded video. Each uses its own authentic capture at the existing cue. |
+| Captions | The standalone export burns captions into the bottom rail. Chrome loaded the Web export's 87-cue English VTT and switched captions on and off. The VTT, SRT, and poster are byte-identical to V2.0. |
 
-The build retains a bundle-size advisory (560.92 kB main JS, above Vite's 500 kB advisory). This is not a build or TypeScript failure. Existing React Router future-flag notices were observed. No unexpected portfolio JavaScript error was observed in the exercised flows; the unavailable-video test intentionally generated a missing-resource error. Browser extension metadata errors are outside the portfolio.
+Large interface panels receive less enlargement to protect nearby content. Small targets can scale by up to 13%. The smallest labels already embedded in the source CRM screenshots still depend on the original capture resolution.
 
-## Final media
+## Website
 
-Both exports are 1920×1080, 16:9, 30 fps, H.264/yuv420p with AAC audio, exactly 7,032 frames and 234.400 seconds. Video starts at 0.000000 seconds. The source recording timeline is 234.396735 seconds; the difference is final-frame rounding. Video-only segments are joined before the complete master narration is muxed once, avoiding per-segment AAC priming drift.
+| Check | Result |
+|---|---|
+| TypeScript and production bundle | `npx tsc -b` and `npm run build` completed successfully. Vite reported a non-blocking bundle size warning. |
+| Automated regressions | All 32 Node tests passed, including one-shot autoplay, denial with manual restart, mute, inquiry gating, and video priority. |
+| Chrome autoplay and keyboard | A fresh homepage visit was blocked by Chrome's autoplay policy. The fallback stayed visible and pressing Enter started the real intro MP3 at the greeting. The permitted path and timing near one second were exercised through a controlled media transport. |
+| Real MP3 playback | Both approved MP3s played in Chrome. Verified restart from zero, scroll-away and return, mute and resting mouth, one-click replay, post-intro inquiry, dismissal without audio interruption, and route cleanup. Controlled tests covered rapid toggling, simulated touch, missing audio, and saved mute on remount. |
+| Real tour playback | Chrome played the new V2.1 Web MP4 and sought through all 11 chapters. Verified inline captions and toggle, volume and mute, retry after a deliberate missing-video fixture, and priority over both intro and inquiry. Pausing or ending the video did not restart Chovy. |
+| Responsive layouts | 72 homepage layout combinations and 56 tour layout combinations passed. Checks included portrait and landscape sizes, mobile cloud separation, card alignment, chapter labels, the contact section, and 80%, 90%, 100%, and 125% CSS zoom simulations. |
+| Baseline preservation and ZIP integrity | All three ZIPs passed CRC validation. Merging the Changed Files ZIP into the exact V2.0 baseline reproduces all 303 website files by SHA-256. The original case studies, contact implementation, mascot artwork and MP3s, and background files are unchanged. |
 
-The Final MP4 has burned subtitles in a reserved bottom rail. The Web MP4 uses the same revised footage and selectable English VTT. Inline captions occupy their own stable row below the player, with CC on/off. Native fullscreen uses the same VTT track, but fullscreen permission was not granted in this browser session, so its final visual placement remains unverified.
+## Limits
 
-Both new sections appear in the new tour. Twenty-two updated/replacement browser views include the refreshed hero, matching poster, AI Voice section, Contact CTA, exact workflow evidence, academic/finance features and HRMS Employee Directory. The AI Voice player remains paused on the updated poster during capture, preventing recursive playback. Unaffected authentic project footage is reused.
-
-## Website and interaction checks
-
-The 56 layout combinations used 14 viewport sizes (1920×1080, 1440×900, 1280×800, 1100×800, 1024×768, 834×900, 768×900, 600×700, 430×760, 393×652, 390×724, 375×667, 320×568 and 844×390) with CSS zoom simulations at 80%, 90%, 100% and 125%. These are not native browser-zoom tests. Native zoom shortcuts produced no change in browser metrics, so actual zoom is not claimed.
-
-Checks covered player/chapter top alignment, 16:9 sizing, caption row below the video, no horizontal overflow, chapter wrapping, Contact text/button containment, four/two/one expertise columns, equal card heights and aligned icons/headings/descriptions/bottom tags. Live mobile playback at 393×652 showed readable, unclipped captions in the reserved row while audio continued during scrolling.
-
-The 47 native media assertions exercised all 11 chapter seeks and active states, actual 1080p decoding, CC off/on, preventing duplicate native/inline captions, play/pause/resume, mute/volume, scroll continuity, natural end, real missing-video error/retry, homepage intro/inquiry suppression while the tour plays, no automatic mascot restart and media cleanup when leaving the homepage.
-
-The 36 controlled-media mascot checks cover autoplay denial, voice restart at zero, state/caption progress, early-inquiry blocking, hover/focus/tap interactions, repeated activation, mute/unmute, scrolling, errors and cleanup. They use a controlled transport; the separate native media checks exercise real local audio/video. The 116 homepage checks retain the original mobile speech-cloud layout stability across changing heights and scrolling.
-
-Contact was also checked directly in Chrome: Email Me retains `mailto:latcharlesjacob@gmail.com`; WhatsApp opens the existing number/copy dialog and closes correctly. The #contact anchor and navbar/footer actions remain intact.
-
-## Animation and synchronization evidence
-
-The arm mask excludes the ear, face, hair and torso. Pixel comparisons in the rig coordinate space prove those regions do not inherit arm motion; the arm itself moves. Original blue strokes have an independent transform layer. Homepage and production arm masks match. Rendered, encoded wave frames were visually inspected; the approved appearance, mouth movement and rigid breathing/lean remain.
-
-The final map contains 79 visual cues and 87 caption cues. Each visual row identifies audio time, phrase, route, actual screenshot, scroll position, target, transition and Chovy's side/direction. Workflow 03 and Workflow 04 have separate, settled browser captures, verified visually, and separate cuts. Capture waits for the requested scroll panel instead of recording its previous sticky state.
-
-The approved FlowDesk recording describes workflow functions without speaking workflow numbers. The map uses 01/02 for intake/category routing, 06/08 for resolution/reopening and distinct 03/04 examples during the controlled-workflows phrase. No new voice content was added. Pipeline, custom-field, LeadSense, Velora, CSQUARED, Lakbay, CampusFlow, Pengpeng, HRMS and Contact views follow their corresponding script topics.
-
-Eight crossing samples kept the opaque website content in front of Chovy. Maximum changed viewport fraction was 0.2960% (thin target outline), below the 1.5% threshold. Encoded cue frames/contact sheets were reviewed across all eleven scenes, with specific review of the wave, workflow changes and updated section/HRMS views.
-
-## Preservation and remaining limits
-
-The exact website diff and per-file hashes are in CHOVY_TOUR_FILE_MANIFEST.json. All baseline case-study implementations, project screenshots, original mascot images, introduction/inquiry MP3s, blue-wave CSS, navigation, App scroll restoration and scroll-memory implementation are preserved. No new dependency, API key or recurring ElevenLabs service was introduced. Tour narration is prerecorded ElevenLabs audio served as local static files, not a live conversational agent.
-
-- Physical iOS Safari, Messenger and other embedded browsers were unavailable. Local device validation is still needed.
-- Native browser zoom and native fullscreen caption placement were not verified in this session; CSS zoom simulations are explicitly identified above.
-- Phrase cues use measured recording pauses and estimated subdivisions within phrases. Long caption splits use word weighting inside those anchors. This is not forced word/phoneme alignment, and no zero-error word synchronization is claimed.
-- Mouth movement uses the recording amplitude envelope with approximate text-derived shapes. It is not phoneme-accurate lip sync.
-- The footage uses authentic browser captures with measured scroll interpolation and animated compositing, not a continuous OS screen recording.
-- No human listening audit of pronunciation/timbre or continuous audiovisual semantic review was available. Original approved recordings were preserved; full decode, waveform timing, cue-frame comparisons and sampled visual/browser review were performed.
-
-These limits prevent a blanket claim that every device and every spoken word was verified. The implementation, tests and deliverables are concrete and complete within the documented checks.
+- Chrome was the available browser. Physical iOS Safari, Messenger's embedded browser, native browser zoom, and native fullscreen were outside this verification. The viewport and zoom matrices ran in Chrome with simulated sizes and CSS zoom.
+- Waveform comparison verifies preserved audio and timing. A complete real-time listening review was outside this run. Phrase subdivisions and mouth shapes use the inherited approximate timing.
+- The work was performed locally. No GitHub push or deployment was made.

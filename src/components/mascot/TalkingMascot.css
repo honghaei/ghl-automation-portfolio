@@ -32,7 +32,7 @@
 .mascot-bubble-label { display: block; margin-bottom: 8px; font-size: .65rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; color: #8addff; }
 .portfolio-home :is(.mascot-bubble, .mascot-cloud-sizer) p { margin: 0; font-size: .9rem; line-height: 1.5; overflow-wrap: anywhere; color: #edf7ff; }
 .mascot-cloud-sizer { visibility: hidden; pointer-events: none; animation: none; }
-.mascot-playback-feedback { flex-basis: 100%; margin: 0; min-height: 2.8em; font-size: .75rem; line-height: 1.4; color: #ffd4b4; text-align: center; }
+.mascot-playback-feedback { width: 100%; margin: 0; min-height: 2.8em; font-size: .75rem; line-height: 1.4; color: #ffd4b4; text-align: center; }
 .mascot-bubble--inquiry .mascot-cloud-art { stroke: #65e8d3; }
 .mascot-bubble--inquiry .mascot-bubble-label { color: #8bf1dd; }
 .mascot-contact, .mascot-contact-reserve { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; padding: 8px 12px; margin-top: 12px; border-radius: 30px; background: #68edd8; color: #062a31; font-size: .8rem; font-weight: 800; line-height: 1.4; text-decoration: none; }
@@ -47,9 +47,9 @@
 .talking-mascot[data-state="greeting"] .mascot-body { animation: mascot-greet 1.45s ease-in-out infinite; }
 .talking-mascot[data-state="closing"] .mascot-body { animation: mascot-close 3s ease-in-out infinite; }
 .mascot-platform { position: absolute; z-index: 0; bottom: 2%; left: 9%; width: 82%; height: 7%; border: 2px solid #37c2ff99; border-radius: 50%; box-shadow: 0 0 18px #14b4ff70, inset 0 0 22px #087cf130; background: radial-gradient(ellipse, #12aeff25, transparent 70%); }
-.mascot-controls { grid-column: 1 / -1; grid-row: 2; display: flex; min-height: 40px; align-items: center; justify-content: center; flex-wrap: wrap; gap: 5px 16px; padding: 10px 0 0; }
-.mascot-hint { font-size: .7rem; color: #9db7ce; }
-.mascot-audio-toggle { min-height: 32px; border: 1px solid #72c9ff30; border-radius: 20px; background: #12345360; color: #bceaff; padding: 5px 11px; font: inherit; font-size: .7rem; cursor: pointer; }
+.mascot-controls { grid-column: 1; grid-row: 2; display: grid; justify-items: center; gap: 5px; padding: 10px 0 0; }
+.mascot-hint { min-height: 1.5em; text-align: center; font-size: .7rem; color: #9db7ce; }
+.mascot-audio-toggle { min-height: 44px; border: 1px solid #72c9ff30; border-radius: 20px; background: #12345360; color: #bceaff; padding: 5px 11px; font: inherit; font-size: .72rem; font-weight: 600; cursor: pointer; }
 .mascot-audio-toggle:hover { border-color: #72c9ff; }
 .mascot-contact:focus-visible, .mascot-audio-toggle:focus-visible { outline: 2px solid #b5f5ff; outline-offset: 4px; }
 .mascot-voice-bars { display: flex; gap: 3px; height: 12px; align-items: center; margin-top: 10px; }

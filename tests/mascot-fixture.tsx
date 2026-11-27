@@ -3,8 +3,9 @@ import React from 'react'
 import { createRoot } from 'react-dom/client'
 import TalkingMascot from '../src/components/mascot/TalkingMascot'
 import { AUDIO_TRACKS } from '../src/components/mascot/audioTimeline'
+const initializedAt = performance.now()
 const mode = new URLSearchParams(location.search).get('mode') || 'allowed'
-const stats = { plays: 0, pauses: 0, active: 0, maxActive: 0, elements: 0 }
+const stats = { plays: 0, pauses: 0, active: 0, firstPlayAt: 0, maxActive: 0, elements: 0 }
 type State = { at: number; start: number; paused: boolean; ended: boolean; error: {code:number}|null; timer?: number }
 const map = new WeakMap<HTMLMediaElement, State>()
 const state = (e: HTMLMediaElement) => {
@@ -29,7 +30,8 @@ if (!mode.startsWith('native')) {
   proto.load=function(){const s=state(this);window.clearInterval(s.timer);s.at=0;s.start=performance.now();s.paused=true;s.ended=false;s.error=null;stats.active=0}
   proto.pause=function(){const s=state(this);s.at=time(this);s.paused=true;window.clearInterval(s.timer);stats.pauses++;stats.active=0;this.dispatchEvent(new Event('pause'))}
   proto.play=function(){const e=this,s=state(e);stats.plays++;
-    if(mode==='denied')return Promise.reject(Object.assign(new Error('policy'),{name:'NotAllowedError'}))
+    if(stats.plays===1)stats.firstPlayAt=performance.now()-initializedAt
+    if(mode==='denied'&&stats.plays===1)return Promise.reject(Object.assign(new Error('policy'),{name:'NotAllowedError'}))
     if(mode==='broken'){s.error={code:4};e.dispatchEvent(new Event('error'));return Promise.reject(new Error('missing file'))}
     s.paused=false;s.ended=false;s.start=performance.now();stats.active++;stats.maxActive=Math.max(stats.maxActive,stats.active)
     window.clearInterval(s.timer)

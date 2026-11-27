@@ -7,6 +7,19 @@ import { INITIAL_PLAYBACK, PlaybackController } from './PlaybackController'
 import './TalkingMascot.css'
 import { isTourPlaying, subscribeTourPriority } from '../tour/tourAudioPriority'
 
+const MUTE_KEY = 'chovy-mascot-muted'
+
+function voiceWasMuted() {
+  try { return localStorage.getItem(MUTE_KEY) === 'true' } catch { return false }
+}
+
+function rememberMute(muted: boolean) {
+  try {
+    if (muted) localStorage.setItem(MUTE_KEY, 'true')
+    else localStorage.removeItem(MUTE_KEY)
+  } catch { /* Playback still works when storage is unavailable. */ }
+}
+
 const ASSETS = '/assets/mascot/'
 const POSES: Pose[] = ['idle', 'greeting', 'explaining', 'closing', 'thinking']
 const CROP: Record<Pose, [number, number]> = { idle: [-270, 9], greeting: [-800, 9], explaining: [-270, -530], closing: [-800, -530], thinking: [66.7, -1] }
@@ -15,7 +28,6 @@ type Props = { contactHref?: string }
 export default function TalkingMascot({ contactHref = '#contact' }: Props) {
   const [playback, setPlayback] = useState(INITIAL_PLAYBACK)
   const [tourPlaying, setTourPlaying] = useState(isTourPlaying)
-  const [ready, setReady] = useState(false)
   const [inquiryOpen, setInquiryOpen] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   const media = useRef<HTMLAudioElement>(null)
@@ -31,6 +43,10 @@ export default function TalkingMascot({ contactHref = '#contact' }: Props) {
   const line = introActive ? INTRO_LINES[Math.min(playback.cueIndex, 3)].text : inquiryVisible ? INQUIRY : ''
   const pose: Pose = introActive ? INTRO_LINES[Math.min(playback.cueIndex, 3)].pose : inquiryVisible ? 'thinking' : 'idle'
   const speaking = playback.phase === 'playing'
+  const pendingVoice = playback.phase === 'starting' || playback.phase === 'buffering'
+  const voiceLabel = speaking ? 'Mute voice' : pendingVoice ? 'Cancel voice'
+    : inquiryVisible ? 'Hear Chovy’s Reply'
+    : playback.introPlayed ? 'Replay Chovy’s Introduction' : 'Hear Chovy’s Introduction'
 
   useEffect(() => {
     if (!media.current) return
@@ -43,25 +59,19 @@ export default function TalkingMascot({ contactHref = '#contact' }: Props) {
       setTourPlaying(active)
       if (active) c.mute()
     })
+    const timer = window.setTimeout(() => {
+      if (voiceWasMuted() || isTourPlaying()) c.startSilentIntro()
+      else c.attemptIntro()
+    }, 1000)
     const leavePage = () => c.mute()
     window.addEventListener('pagehide', leavePage)
     return () => {
       window.removeEventListener('pagehide', leavePage)
+      window.clearTimeout(timer)
       unsubscribeTour(); unsubscribe(); window.clearTimeout(hoverTimer.current); c.destroy()
       controller.current = null; readFrame.current = () => frameAt('intro', 0, false)
     }
   }, [])
-  useEffect(() => {
-    let alive = true
-    const img = new Image(); img.src = `${ASSETS}approved-poses.png`
-    img.decode().catch(() => undefined).then(() => { if (alive) setReady(true) })
-    return () => { alive = false }
-  }, [])
-  useEffect(() => {
-    if (!ready) return
-    const timer = window.setTimeout(() => controller.current?.startSilentIntro(), 650)
-    return () => window.clearTimeout(timer)
-  }, [ready])
   useEffect(() => {
     if (playback.cueIndex < 2) return
     const img = new Image(); img.src = `${ASSETS}think-cutout.png`
@@ -76,8 +86,9 @@ export default function TalkingMascot({ contactHref = '#contact' }: Props) {
     const c = controller.current
     if (!c?.snapshot().introComplete || openRef.current) return
     openRef.current = true; setInquiryOpen(true)
-    if (source === 'hover') hoverTimer.current = window.setTimeout(() => c.activateInquiry(), 220)
-    else c.activateInquiry()
+    const speak = () => { if (!isTourPlaying()) c.activateInquiry() }
+    if (source === 'hover') hoverTimer.current = window.setTimeout(speak, 220)
+    else speak()
   }
   useEffect(() => {
     if (!inquiryVisible) return
@@ -88,8 +99,14 @@ export default function TalkingMascot({ contactHref = '#contact' }: Props) {
   const toggleVoice = () => {
     const c = controller.current
     if (!c || isTourPlaying()) return
-    if (c.snapshot().voiceEnabled) { c.mute(); return }
     window.clearTimeout(hoverTimer.current)
+    const { phase } = c.snapshot()
+    if (phase === 'starting' || phase === 'playing' || phase === 'buffering') {
+      rememberMute(true)
+      c.mute()
+      return
+    }
+    rememberMute(false)
     if (inquiryVisible) c.enableVoice('inquiry')
     else {
       openRef.current = false; setInquiryOpen(false)
@@ -146,9 +163,8 @@ export default function TalkingMascot({ contactHref = '#contact' }: Props) {
       </button>
       <div className="mascot-controls">
         <span className="mascot-hint">{tourPlaying ? 'Chovy’s tour is playing below' : playback.phase === 'starting' ? 'Loading voice…' : playback.phase === 'buffering' ? 'Voice is buffering…' : complete ? 'Hover, focus or tap to chat' : 'A quick hello from Charles'}</span>
-        <button className="mascot-audio-toggle" type="button" disabled={tourPlaying} aria-pressed={playback.voiceEnabled}
-          title={inquiryVisible ? 'Play inquiry from the beginning' : 'Play introduction from the beginning'} onClick={toggleVoice}>
-          {playback.voiceEnabled ? '◖ Mute voice' : '♪ Voice on'}
+        <button className="mascot-audio-toggle" type="button" disabled={tourPlaying} onClick={toggleVoice}>
+          {voiceLabel}
         </button>
         <p className="mascot-playback-feedback" role="status" aria-live="polite">{playback.error}</p>
       </div>

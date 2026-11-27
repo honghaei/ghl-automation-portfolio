@@ -8,8 +8,8 @@ export interface MediaTransport {
   removeEventListener(type: string, listener: EventListener): void
 }
 export type PlaybackPhase = 'idle' | 'silent' | 'starting' | 'playing' | 'buffering' | 'ended'
-export type PlaybackSnapshot = { kind: AudioKind; phase: PlaybackPhase; cueIndex: number; introComplete: boolean; voiceEnabled: boolean; error: string; runId: number }
-export const INITIAL_PLAYBACK: PlaybackSnapshot = { kind: 'intro', phase: 'idle', cueIndex: -1, introComplete: false, voiceEnabled: false, error: '', runId: 0 }
+export type PlaybackSnapshot = { kind: AudioKind; phase: PlaybackPhase; cueIndex: number; introComplete: boolean; introPlayed: boolean; voiceEnabled: boolean; error: string; runId: number }
+export const INITIAL_PLAYBACK: PlaybackSnapshot = { kind: 'intro', phase: 'idle', cueIndex: -1, introComplete: false, introPlayed: false, voiceEnabled: false, error: '', runId: 0 }
 
 /** One transport, one timeline. Only explicit playback actions/unmount affect audio.
  * No scroll, intersection, viewport, focus-layout or visibility listeners live here. */
@@ -33,7 +33,7 @@ export class PlaybackController {
     this.now = options.now ?? (() => performance.now())
     this.autoTick = options.autoTick !== false
     this.events = [
-      ['playing', () => { if (this.liveAudio() && !this.media.paused) { this.change({ phase: 'playing' }); this.sample() } }],
+      ['playing', () => { if (this.liveAudio() && !this.media.paused) { this.markPlaying() } }],
       ['waiting', () => { if (this.liveAudio()) { this.change({ phase: 'buffering' }); this.sample() } }],
       ['timeupdate', () => this.sample()], ['seeked', () => this.sample()],
       ['ended', () => { if (this.liveAudio() && this.media.ended) this.finish() }],
@@ -63,7 +63,10 @@ export class PlaybackController {
     this.change({ kind: 'intro', phase: 'silent', cueIndex: 0, runId: this.state.runId + 1 })
     this.loop()
   }
-  /** Called directly in the Voice on click/tap handler, never after await. */
+  attemptIntro() {
+    if (!this.initialStarted) this.play('intro')
+  }
+  /** Called directly in the click/tap handler, never after await. */
   enableVoice(context: AudioKind = 'intro') { this.play(context === 'inquiry' && this.state.introComplete ? 'inquiry' : 'intro') }
   activateInquiry(): boolean {
     if (this.disposed || !this.state.introComplete || !this.state.voiceEnabled) return false
@@ -80,23 +83,28 @@ export class PlaybackController {
     try { this.media.currentTime = 0 } catch { /* a newly loaded source starts at zero */ }
     this.frame = frameAt(kind, 0, false)
     if (kind === 'inquiry') this.lastInquiryAt = this.now()
-    this.change({ kind, phase: 'starting', cueIndex: kind === 'intro' ? 0 : 4, introComplete: kind === 'inquiry', voiceEnabled: true, error: '', runId: this.state.runId + 1 })
+    this.change({ kind, phase: 'starting', cueIndex: kind === 'intro' ? -1 : 4, introComplete: kind === 'inquiry', voiceEnabled: true, error: '', runId: this.state.runId + 1 })
     this.loop()
     // play() itself stays synchronous with user activation, including on iOS.
     try {
       const promise = this.media.play()
       Promise.resolve(promise).then(() => {
         if (this.disposed || token !== this.token || !this.state.voiceEnabled) return
-        if (!this.media.paused) { this.change({ phase: 'playing' }); this.sample() }
+        if (!this.media.paused) { this.markPlaying() }
       }).catch(error => this.fail(token, error))
     } catch (error) { this.fail(token, error) }
   }
+  private markPlaying() {
+    this.change({ phase: 'playing', introPlayed: this.state.introPlayed || this.state.kind === 'intro' })
+    this.sample()
+  }
   mute() {
     if (this.disposed) return
+    this.initialStarted = true
     const time = this.liveAudio() ? this.media.currentTime || 0 : this.frame.seconds
     ++this.token
     const silent = !this.state.introComplete && this.state.kind === 'intro'
-    this.change({ voiceEnabled: false, phase: silent ? 'silent' : 'ended', error: '' })
+    this.change({ voiceEnabled: false, phase: silent ? 'silent' : 'ended', cueIndex: silent ? cueAt(time) : 4, error: '' })
     this.replacing = true; this.media.pause(); this.replacing = false
     this.frame = frameAt(this.state.kind, time, false)
     this.silentAt = this.now(); this.silentSeconds = time
@@ -107,19 +115,19 @@ export class PlaybackController {
     const time = this.media.currentTime || 0
     const name = error instanceof Error ? error.name : ''
     const message = error instanceof Error ? error.message : ''
-    const text = name === 'NotAllowedError' ? 'Audio was blocked. Tap Voice on to restart.'
-      : message === 'browser-paused' ? 'Playback paused by your browser. Tap Voice on to restart.'
-      : 'Voice file could not be played. Tap Voice on to retry.'
+    const text = name === 'NotAllowedError' ? 'Autoplay was blocked. Use the voice button to listen.'
+      : message === 'browser-paused' ? 'Playback paused. Use the voice button to restart.'
+      : 'Voice could not play. Use the voice button to retry.'
     const silent = this.state.kind === 'intro' && !this.state.introComplete
     ++this.token
-    this.change({ voiceEnabled: false, phase: silent ? 'silent' : 'ended', error: text })
+    this.change({ voiceEnabled: false, phase: silent ? 'silent' : 'ended', cueIndex: silent ? cueAt(time) : 4, error: text })
     this.replacing = true; this.media.pause(); this.replacing = false
     this.frame = frameAt(this.state.kind, time, false)
     this.silentAt = this.now(); this.silentSeconds = time
     if (silent) this.loop(); else this.stopLoop()
   }
   sample() {
-    if (this.disposed || this.state.phase === 'idle' || this.state.phase === 'ended') return
+    if (this.disposed || this.state.phase === 'idle' || this.state.phase === 'starting' || this.state.phase === 'ended') return
     const silent = this.state.phase === 'silent'
     const time = silent ? this.silentSeconds + (this.now() - this.silentAt) / 1000 : this.media.currentTime || 0
     const duration = AUDIO_TRACKS[this.state.kind].duration

@@ -1,18 +1,16 @@
-# Chovy Portfolio Tour V2.0 — Local installation
+# Install Chovy Portfolio Tour V2.1
 
-Nothing was deployed, pushed or committed to a remote repository.
+## Update an existing V2.0 checkout in GitHub Desktop
 
-1. In GitHub Desktop, select your existing portfolio repository and create a local backup or commit your current work.
-2. Extract Portfolio_Chovy_Tour_V2_Changed_Files.zip to a temporary folder. Its paths are relative to your repository root (the folder containing package.json).
-3. Copy its contents into that repository, merging folders and replacing only matching files. Do not replace or delete your .git directory, environment files or unrelated local work. Review GitHub Desktop's diff before making a local commit.
-4. Run `npm ci`, `npx tsc -b --force`, and `npm run build`. No new dependencies or API credentials are required.
-5. Run `npm run dev`, then open the URL Vite prints. Hard-refresh to pick up the replacement Web MP4, VTT and poster.
-6. Review the AI Voice section, CC toggle, all 11 chapters, home mascot voice, contact actions and the existing case studies. Confirm physical iPhone/Messenger behavior locally; this environment provided Chrome viewport tests only.
+1. In GitHub Desktop, open your portfolio repository and choose **Repository → Show in Explorer** or **Show in Finder**.
+2. Extract `Portfolio_Chovy_Tour_V2_1_Changed_Files.zip` in a separate folder. It opens directly to `docs`, `public`, `src`, and `tests`.
+3. Copy those four folders into the repository root next to `package.json`. Merge the folders and replace their matching files. Review any existing local edits to those files in GitHub Desktop before replacing them.
+4. From the repository root, run `npm ci`, then `npm run build`. Run `npm run dev` and open the localhost address printed in the terminal. Refresh once if your browser cached the V2.0 tour. The V2.1 player requests the Web MP4 with a new cache key.
+5. Verify the homepage voice control and open a later chapter such as **FlowDesk** to see the new focus effect. GitHub Desktop shows the changed files for local review.
 
-Portfolio_Chovy_Tour_V2_Complete_Source.zip is a complete alternative for a separate local folder. Its top-level folder is ghl-automation-portfolio. Do not extract it over the parent of an existing Git repository and assume Git history has been merged; use the Changed Files ZIP for your current repository.
+## Use the other downloads
 
-The website assets are under public/assets/chovy-tour/. The Web MP4 has selectable captions; the standalone Final MP4 has burned subtitles. Keep the filenames, VTT and poster together when applying the patch.
-
-To reproduce the video, extract Chovy_Portfolio_Tour_V2_Production_Source.zip and follow its README.md. All 11 original MP3s, original approved character pixels, actual browser captures, phrase cues and scripts are included. The production package is an editing archive, not a runtime website dependency.
-
-Do not rerun the old V1 capture-plan generator over the V2 phrase map. See PHRASE_SYNC_MAP.md and phrase-sync-map.json for every visual cue and the timing limitations.
+- **Complete Source ZIP** contains the whole portfolio under `ghl-automation-portfolio`. Extract it separately and run the same commands from that folder.
+- **Web MP4** is already in both website ZIPs under `public/assets/chovy-tour/`. It uses the existing `Chovy_Portfolio_Guided_Tour.vtt` for selectable English captions.
+- **Standalone Final MP4** includes visible captions in the video. Play it directly.
+- **Production Source ZIP** contains the audio, authentic captures, cue map, and renderer. Its README gives the rebuild commands.
