@@ -105,7 +105,7 @@ export default function ProjectCaseStudy() {
               </div>
             )}
 
-            <small style={{ textAlign: 'center' }}>PROJECT STATUS</small>
+            <small style={{ textAlign: 'center' }}>PROJECT OVERVIEW</small>
             <strong style={{ textAlign: 'center' }}>{project.status}</strong>
             <p style={{ textAlign: 'center', maxWidth: 280 }}>
               {project.statusDescription ??

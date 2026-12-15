@@ -25,3 +25,10 @@
  .fd-case-page.portfolio-motion-enabled .fd-hero-visual.portfolio-motion-visible {transform:translate3d(0,0,0) scale(1);}
  .fd-case-page.portfolio-motion-enabled .fd-section-heading.portfolio-motion-item {transition-duration:.9s;}
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .studio-home.portfolio-motion-enabled .portfolio-motion-item {transition-duration:.72s;transform:translate3d(0,28px,0);}
+  .studio-home.portfolio-motion-enabled .portfolio-motion-item.portfolio-motion-visible,
+  .studio-home.portfolio-motion-enabled .portfolio-motion-item:focus-within {opacity:1;transform:none;}
+  .studio-home.portfolio-motion-enabled .studio-section-intro.portfolio-motion-item:not(.portfolio-motion-visible):not(:focus-within){transform:translate3d(-14px,20px,0);}
+}

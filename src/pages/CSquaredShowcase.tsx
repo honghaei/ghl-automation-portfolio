@@ -1,5 +1,6 @@
-import LeadSenseScrollShowcase, { ShowcaseProof } from '../components/LeadSenseScrollShowcase'
-import ScrollProcessTimeline from '../components/ScrollProcessTimeline'
+import WorkflowExplorer from '../components/workflow/WorkflowExplorer'
+import { csquaredWorkflow } from '../data/automationWorkflows'
+import CSquaredFlowStory from './CSquaredFlowStory'
 import { ghlProjects } from '../data/ghlProjects'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import './CSquaredShowcase.css'
@@ -11,14 +12,6 @@ const highlights = [
   { value: '02', label: 'CRM pipelines', note: 'sales + rental operations' },
   { value: '13', label: 'Workflow designs', note: '1 controlled intake test' },
   { value: '01', label: 'Validated inquiry', note: 'controlled synthetic test' },
-]
-
-const journey = [
-  { no: '01', label: 'Discover', title: 'Explore the rental offer', text: 'The branded landing page introduces the rental journey and leads the visitor to a request—not straight to payment.', state: 'Customer experience' },
-  { no: '02', label: 'Plan', title: 'Specify the rental', text: 'The form collects the rental duration, handover date and time, method, and a Meetup location when relevant.', state: 'Form configured' },
-  { no: '03', label: 'Submit', title: 'Receive an acknowledgement', text: 'The customer sees that the request was received. No availability, reservation, or payment is implied.', state: 'Synthetic test verified' },
-  { no: '04', label: 'Record', title: 'Create a trackable CRM inquiry', text: 'GoHighLevel records an opportunity in Sales & Booking → New Inquiry, with an identity the team can inspect.', state: 'Synthetic test verified' },
-  { no: '05', label: 'Review', title: 'Hold until evidence is trusted', text: 'Workflow 01 matches the approved synthetic identity and queues an internal validation task using the native opportunity ID.', state: 'Controlled HOLD path' },
 ]
 
 const architecture = [
@@ -99,30 +92,49 @@ const businessValue = [
   { title: 'An integration-ready data design', detail: 'Offline-tested exact-record checks and Supabase database foundations support a future, trustworthy connection without silently merging unrelated records.' },
 ]
 
-const stageNames = ['New Inquiry', 'Contacted / Booking Link Sent', 'Application In Progress', 'Verification Review', 'Deposit Pending', 'Payment Verification', 'Booking Confirmed']
+const salesStages = [
+  { title: 'New Inquiry', detail: 'Capture the rental request and create an open CRM opportunity with the customer and rental details.' },
+  { title: 'Contacted / Booking Link Sent', detail: 'Keep track of initial contact and the next-step link shared with the renter.' },
+  { title: 'Application In Progress', detail: 'Track the customer while the application and required rental information are being completed.' },
+  { title: 'Verification Review', detail: 'Give staff a place to review the renter, requested equipment, dates and handover arrangements.' },
+  { title: 'Deposit Pending', detail: 'Identify requests awaiting the deposit after the business has reviewed the proposed terms.' },
+  { title: 'Payment Verification', detail: 'Record the staff review of payment evidence before proceeding to a confirmed reservation.' },
+  { title: 'Booking Confirmed', detail: 'Represent a booking after explicit business approval, ready for the separate rental operations process.' },
+]
 const experienceShots = project.screenshots.filter((shot) => shot.group === 'experience')
 const operationsShots = project.screenshots.filter((shot) => shot.group === 'operations')
 const automationShots = project.screenshots.filter((shot) => shot.group === 'automation')
 
+type StoryStep = { title: string; detail: string; eyebrow: string; icon: string; value?: string }
+
+function ProcessStory({ steps, eyebrow, title, intro, note }: {
+  steps: StoryStep[]; eyebrow: string; title: string; intro: string; note?: string
+}) {
+  return <>
+    <CSquaredFlowStory kind="process" eyebrow={eyebrow} title={title} intro={intro}
+      steps={steps.map(step => ({ label: step.title, detail: step.eyebrow, icon: step.icon }))}
+      render={index => {
+        const step = steps[index]
+        return <div className="cq-process-detail"><p className="cq-kicker">{step.eyebrow}</p><h3>{step.title}</h3>
+          <p>{step.detail}</p>{step.value && <p className="cq-outcome"><span>Business value</span>{step.value}</p>}
+        </div>
+      }}/>
+    {note && <p className="cq-scope-note">{note}</p>}
+  </>
+}
+
 function EvidenceStory({ items, number, eyebrow, headline, value }: { items: typeof project.screenshots; number: string; eyebrow: string; headline: string; value: string }) {
   const available = items.filter(item => Boolean(item.image))
   if (!available.length) return null
-  return <section className="csq-evidence-story csq-lss-evidence">
-    <header className="csq-evidence-story-heading">
-      <span>{number} / {eyebrow}</span>
-      <h3>{headline}</h3>
-      <p>{value}</p>
-    </header>
-    <LeadSenseScrollShowcase
-      title={`CSQUARED / ${eyebrow}`}
-      steps={available.map(shot=>({title:shot.title,description:shot.description,eyebrow:shot.label ?? eyebrow}))}
-      renderContent={(_step,index)=>{
-        const shot=available[index]
-        return <ShowcaseProof image={shot.image ?? ''} title={shot.title}
-          eyebrow={`${shot.label ?? eyebrow} / ${String(index+1).padStart(2,'0')}`}
-          description={shot.description} />
-      }}
-    />
+  return <section className="csq-evidence-story cq-evidence-story">
+    <CSquaredFlowStory kind="evidence" eyebrow={`${number} / ${eyebrow}`} title={headline} intro={value}
+      steps={available.map(shot => ({label:shot.title,detail:shot.label ?? eyebrow,icon:shot.group === 'experience' ? 'form' : shot.group === 'operations' ? 'board' : 'engine'}))}
+      render={index => {
+        const shot = available[index]
+        return <figure className="cq-proof"><a className="cq-proof-image" href={shot.image} target="_blank" rel="noopener noreferrer" aria-label={`Inspect original screenshot: ${shot.title}`}><img src={shot.image} alt={shot.title} loading="eager"/></a>
+          <figcaption><div><p className="cq-kicker">{shot.label ?? eyebrow}</p><h3>{shot.title}</h3><p>{shot.description}</p></div><a href={shot.image} target="_blank" rel="noopener noreferrer">Open original ↗</a></figcaption>
+        </figure>
+      }}/>
   </section>
 }
 
@@ -143,7 +155,7 @@ export default function CSquaredShowcase() {
                 <a className="csq-button csq-button--primary" href="#journey">Explore the customer journey <span aria-hidden="true">↗</span></a>
                 <a className="csq-button csq-button--ghost" href="https://sites.leadconnectorhq.com/preview/TxW05UaeRCIABpcu6blp?notrack=true" target="_blank" rel="noopener noreferrer">Open funnel preview <span aria-hidden="true">↗</span></a>
               </div>
-              <p className="csq-hero-caveat"><span aria-hidden="true">●</span> Verified synthetic intake · Organized CRM pipelines · Human-reviewed decisions</p>
+              <p className="csq-hero-caveat"><span aria-hidden="true">●</span> Structured rental intake · Organized CRM pipelines · Human-reviewed decisions</p>
             </div>
             <div className="csq-hero-visual">
               <div className="csq-visual-toolbar"><span className="csq-visual-dots" aria-hidden="true">● ● ●</span><span>CSQUARED · project concept artwork</span><span className="csq-visual-label">SHOWCASE</span></div>
@@ -174,15 +186,16 @@ export default function CSquaredShowcase() {
         </section>
 
         <section className="csq-section csq-container" id="build-process">
-          <div className="csq-section-heading"><span className="csq-kicker">02 / THE BUILD PROCESS</span><h2>From rental requirements to <span>evidence-backed automation.</span></h2><p>My work covered more than page design: I translated the business process into customer screens, CRM data, guarded workflow behavior and a private integration architecture.</p></div>
-          <ScrollProcessTimeline title="CSQUARED / Build process" steps={buildMilestones.map(item=>({title:item.title,detail:item.detail,eyebrow:item.phase}))}/>
+          <ProcessStory eyebrow="02 / The build process" title="From rental requirements to a working blueprint."
+            intro="Four stages connect the rental experience, CRM structure and guarded automation."
+            steps={buildMilestones.map((item,i)=>({title:item.title,detail:item.detail,eyebrow:item.phase,icon:['form','board','engine','check'][i]}))}/>
         </section>
 
         <section className="csq-section csq-section--tint" id="journey">
           <div className="csq-container">
-            <div className="csq-section-heading"><span className="csq-kicker">03 / CUSTOMER JOURNEY</span><h2>From first click to a <span>traceable request.</span></h2><p>The customer-facing process sets expectations early, while the CRM turns a request into an organized internal review. This is how the verified synthetic intake is structured.</p></div>
-            <ScrollProcessTimeline title="CSQUARED / Customer journey" steps={journey.map(step=>({title:step.title,detail:step.text,eyebrow:`${step.no} / ${step.state} / ${step.label}`}))} note="Request ≠ approved booking. Human review controls commitments and payment."/>
-            <div className="csq-branch-note"><span className="csq-branch-pill">MEETUP / VERIFIED SOURCE MAPPINGS</span><span className="csq-branch-pill csq-branch-pill--muted">GRABEXPRESS / FUTURE HANDOVER BRANCH</span><p>The form distinguishes Meetup from delivery options. Five Meetup source fields were verified from the Forms API evidence, supporting a clear first-phase rental intake. Delivery mapping and full opportunity-value reconciliation remain future checks.</p></div>
+            <div className="csq-section-heading"><span className="csq-kicker">03 / CUSTOMER JOURNEY</span><h2>How CSQUARED works</h2><p>The customer-facing process sets expectations early, while the CRM turns a request into an organized internal review. Explore the guarded inquiry route and the proposed human-reviewed next steps.</p></div>
+            <WorkflowExplorer model={csquaredWorkflow} />
+            <div className="csq-branch-note"><span className="csq-branch-pill">MEETUP / INQUIRY DETAILS</span><span className="csq-branch-pill csq-branch-pill--muted">GRABEXPRESS / FUTURE HANDOVER BRANCH</span><p>The form distinguishes Meetup from delivery options. Five Meetup source fields were verified from the Forms API evidence, supporting a clear first-phase rental intake. Delivery mapping and full opportunity-value reconciliation remain future checks.</p></div>
             <div className="csq-human-review-intro">
               <span className="csq-kicker">WHERE AUTOMATION ENDS AND GOOD JUDGMENT STARTS</span>
               <h3>Automate the handoff. <span>Keep people in control of the commitment.</span></h3>
@@ -193,7 +206,7 @@ export default function CSquaredShowcase() {
                 <span className="csq-human-review-label">01 / CAPTURE &amp; ROUTE</span>
                 <h4>What the intake system handles</h4>
                 <p>In the controlled synthetic test, the form produced a CRM contact and New Inquiry opportunity. Workflow 01 checked the approved test conditions and created a traceable internal HOLD task against the native opportunity ID.</p>
-                <span className="csq-review-foot">Verified using one synthetic inquiry</span>
+                <span className="csq-review-foot">Example rental inquiry</span>
               </article>
               <article className="csq-human-review-card">
                 <span className="csq-human-review-label">02 / REVIEW &amp; DECIDE</span>
@@ -212,8 +225,10 @@ export default function CSquaredShowcase() {
         </section>
 
         <section className="csq-section csq-container" id="architecture">
-          <div className="csq-section-heading"><span className="csq-kicker">04 / SYSTEM ARCHITECTURE</span><h2>More than a funnel. <span>A controlled operating system.</span></h2><p>Each part answers a practical question: how does a renter submit a clear request, how does the team track it, who reviews it, and how can the same record stay consistent as the business grows?</p></div>
-            <ScrollProcessTimeline title="CSQUARED / Architecture layers" steps={architecture.map(layer=>({title:layer.title,eyebrow:layer.eyebrow,detail:`${layer.description} ${layer.value}`}))} note="System layers are distinct from executed bookings: approval, payments and fulfillment remain review-controlled or future-phase activities."/>
+          <ProcessStory eyebrow="04 / System architecture" title="More than a funnel. A connected rental operation."
+            intro="Follow the customer request into CRM, human review and a reliable data foundation."
+            steps={architecture.map((layer,i)=>({title:layer.title,eyebrow:layer.eyebrow,detail:layer.description,value:layer.value,icon:['form','board','engine','check','sheet'][i]}))}
+            note="System layers are distinct from executed bookings: approval, payments and fulfillment remain review-controlled or future-phase activities."/>
         </section>
 
         <section className="csq-section csq-section--tint" id="decisions">
@@ -227,9 +242,11 @@ export default function CSquaredShowcase() {
         </section>
 
         <section className="csq-section csq-container" id="operations">
-          <div className="csq-section-heading"><span className="csq-kicker">06 / CRM DESIGN</span><h2>A pipeline the team can <span>actually operate.</span></h2><p>The Sales & Booking pipeline gives the team a clear view of a request from first contact through manual review. A separate eight-stage Rental Operations pipeline maps what needs to happen once a rental is approved—so ownership and next steps do not get lost.</p></div>
-          <ScrollProcessTimeline title="CSQUARED / Sales & Booking pipeline" steps={stageNames.map((name,index)=>({title:name,eyebrow:`SALES & BOOKING / STAGE ${String(index+1).padStart(2,'0')}`,detail:index===0?'The only confirmed synthetic opportunity was recorded here as New Inquiry / Open.':`Configured Sales & Booking stage ${index+1}. This is a workflow stage, not evidence of an automatically completed customer booking.`}))} note="Separate pipeline: Rental Operations has eight configured stages. Manual approvals and real booking confirmation remain human-controlled."/>
-          <div className="csq-stage-foot"><span>● Verified synthetic opportunity: <strong>New Inquiry / Open</strong></span><span>Rental Operations: <strong>8 configured stages</strong></span></div>
+          <ProcessStory eyebrow="06 / CRM design" title="A pipeline the team can actually operate."
+            intro="Seven Sales & Booking stages organize inquiries before the separate eight-stage Rental Operations process."
+            steps={salesStages.map((stage,index)=>({...stage,eyebrow:`Sales & Booking / ${String(index+1).padStart(2,'0')}`,icon:['form','mail','board','check','sheet','check','check'][index]}))}
+            note="Configured CRM stages. Reservation and payment decisions remain human-controlled."/>
+          <div className="csq-stage-foot"><span>● Example opportunity: <strong>New Inquiry / Open</strong></span><span>Rental Operations: <strong>8 configured stages</strong></span></div>
         </section>
 
         <section className="csq-section csq-section--tint" id="evidence">

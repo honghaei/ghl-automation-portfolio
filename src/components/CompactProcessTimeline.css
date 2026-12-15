@@ -1,0 +1,81 @@
+/* Editorial process route: a numbered rail and a single feature area.
+   The pipeline and architecture variants use different visual structures. */
+.app-shell .compact-process {
+ --cp-line:rgba(115,175,224,.22); --cp-accent:#83d9ff; --cp-muted:#a5bfd3;
+ color:#e9f4ff; text-align:left; min-width:0; font-family:'DM Sans',system-ui,sans-serif;
+ border-block:1px solid var(--cp-line); background:linear-gradient(100deg,#0b20364d,transparent 80%);
+}
+.app-shell .compact-process-header {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid var(--cp-line)}
+.app-shell .compact-process-header h3 {font:700 .82rem/1.4 'DM Sans',system-ui,sans-serif;letter-spacing:.045em;color:#c9dfef;margin:0}
+.app-shell .compact-process-header>span {color:#90b3cb;font-size:.7rem;text-align:right}
+.app-shell .compact-process-body {display:grid;grid-template-columns:minmax(200px,.8fr) minmax(0,1.2fr);align-items:stretch;gap:clamp(16px,3vw,42px);padding:15px 0}
+.app-shell .compact-process-track {list-style:none;display:grid;align-content:start;gap:0;padding:0;margin:0;position:relative;min-width:0}
+.app-shell .compact-process-track:before {content:"";position:absolute;top:21px;bottom:21px;left:17px;width:1px;background:linear-gradient(#79bfea80,#45729725);pointer-events:none}
+.app-shell .compact-process-track li {min-width:0;margin:0;padding:0;position:relative}
+.app-shell .compact-process-stage {
+ display:grid;grid-template-columns:34px minmax(0,1fr) 14px;align-items:center;gap:11px;
+ width:100%;min-height:48px;padding:6px 9px 6px 0;border:0;border-radius:8px;background:transparent;
+ color:#bad0e2;text-align:left;font:inherit;cursor:pointer;transition:background .18s,color .18s;
+}
+.app-shell .compact-process-index {height:34px;width:34px;display:grid;place-items:center;z-index:1;border:1px solid #3f6382;border-radius:50%;background:#0c2036;color:#9bbcd5;font-size:.72rem;font-weight:750;font-variant-numeric:tabular-nums}
+.app-shell .compact-process-label {font-size:.88rem;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
+.app-shell .compact-process-indicator {color:#5a86a5;font-size:1rem}
+.app-shell .compact-process-stage:hover {color:#fff;background:#1536536b}
+.app-shell .compact-process-stage.is-active {color:#f0f8ff;background:linear-gradient(90deg,#163e5a7a,transparent)}
+.app-shell .compact-process-stage.is-active .compact-process-index {border-color:var(--cp-accent);background:#143c5a;color:var(--cp-accent);box-shadow:0 0 14px #73caff22}
+.app-shell .compact-process-stage.is-active .compact-process-indicator {color:var(--cp-accent)}
+.app-shell .compact-process-detail {
+ min-width:0;min-height:220px;display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate;
+ border-left:1px solid var(--cp-line);padding:clamp(16px,2.1vw,29px);
+ background:radial-gradient(ellipse at 100% 0%,#1943655c,transparent 72%);
+}
+.app-shell .compact-process-stage-mark {display:flex;align-items:baseline;gap:9px;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.app-shell .compact-process-stage-mark>span {font:750 clamp(2.8rem,5vw,5.2rem)/.9 'DM Sans',system-ui,sans-serif;letter-spacing:-.09em;color:#71bce9}
+.app-shell .compact-process-stage-mark>small {font-size:.78rem;color:#749bb8}
+.app-shell .compact-process-copy {animation:cp-enter .22s ease-out both}
+@keyframes cp-enter {from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.app-shell .compact-process-eyebrow {display:block;color:var(--cp-accent);font-size:.67rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px}
+.app-shell .compact-process-detail h4 {font:750 clamp(1.3rem,2.2vw,2.1rem)/1.2 'DM Sans',system-ui,sans-serif;color:#f0f8ff;letter-spacing:-.035em;margin:0 0 9px}
+.app-shell .compact-process-detail p {font-size:clamp(.88rem,1.1vw,1.04rem);line-height:1.65;color:#b9cfe0;margin:0;max-width:64ch}
+.app-shell .compact-process-controls {display:flex;align-items:center;gap:11px;margin-top:clamp(18px,3vh,30px);max-width:290px}
+.app-shell .compact-process-controls button {width:34px;height:34px;flex-shrink:0;border:1px solid var(--cp-line);border-radius:7px;background:#112b43;color:#dff4ff;font:inherit;font-size:1rem;cursor:pointer}
+.app-shell .compact-process-controls button:hover:not(:disabled) {border-color:var(--cp-accent)}
+.app-shell .compact-process-controls button:disabled {opacity:.3;cursor:default}
+.app-shell .compact-process-progress {display:flex;gap:4px;flex:1}
+.app-shell .compact-process-progress i {height:3px;background:#314e67;border-radius:3px;flex:1}
+.app-shell .compact-process-progress i.is-active {background:var(--cp-accent);box-shadow:0 0 10px #83d9ff33}
+.app-shell .compact-process-footer {border-top:1px solid var(--cp-line);padding:12px 2px;color:var(--cp-muted);font-size:.77rem;line-height:1.6}
+.app-shell .compact-process-link {display:inline-block;color:var(--cp-accent);margin-top:14px;font-size:.85rem;text-decoration:underline;text-underline-offset:4px}
+.app-shell .compact-process :is(a,button):focus-visible {outline:2px solid var(--cp-accent);outline-offset:3px}
+/* CRM pipeline: connected station grid, with one spacious detail area below. */
+.app-shell .cp-pipeline .compact-process-body {grid-template-columns:1fr;gap:14px}
+.app-shell .cp-pipeline .compact-process-track {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.app-shell .cp-pipeline .compact-process-track:before {display:none}
+.app-shell .cp-pipeline .compact-process-stage {display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:11px;min-height:100%;border:1px solid var(--cp-line);border-radius:8px;background:#0d2439;position:relative}
+.app-shell .cp-pipeline .compact-process-stage.is-active {border-color:var(--cp-accent);background:linear-gradient(145deg,#163e59,#0b253c)}
+.app-shell .cp-pipeline .compact-process-index {width:auto;height:auto;border:0;background:none;font-size:.76rem;box-shadow:none;color:#8eb9d9}
+.app-shell .cp-pipeline .compact-process-stage.is-active .compact-process-index {background:none;color:var(--cp-accent)}
+.app-shell .cp-pipeline .compact-process-indicator {position:absolute;right:10px;top:8px}
+.app-shell .cp-pipeline .compact-process-detail {min-height:0;border-left:0;border-top:1px solid var(--cp-line);display:grid;grid-template-columns:80px minmax(0,1fr);gap:12px 18px;align-items:start;padding:18px 14px}
+.app-shell .cp-pipeline .compact-process-stage-mark {margin-top:5px;flex-direction:column;gap:5px}
+.app-shell .cp-pipeline .compact-process-controls {grid-column:2;margin-top:0}
+/* Architecture layers: stacked bands rather than generic round stations. */
+.app-shell .cp-layers .compact-process-track {gap:6px}
+.app-shell .cp-layers .compact-process-track:before {display:none}
+.app-shell .cp-layers .compact-process-stage {border:1px solid var(--cp-line);border-radius:6px;background:#0d263d;padding:8px}
+.app-shell .cp-layers .compact-process-index {border-radius:4px}
+.app-shell .cp-layers .compact-process-stage.is-active {border-color:var(--cp-accent);background:linear-gradient(90deg,#123c59,#0b2338)}
+@media(max-width:760px){
+ .app-shell .compact-process-body {grid-template-columns:1fr;gap:10px}
+ .app-shell .compact-process-track {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .app-shell .compact-process-track:before {display:none}
+ .app-shell .compact-process-stage {min-height:50px;gap:7px;padding:5px;grid-template-columns:27px minmax(0,1fr);border:1px solid var(--cp-line)}
+ .app-shell .compact-process-index {height:27px;width:27px}
+ .app-shell .compact-process-indicator {display:none}
+ .app-shell .compact-process-detail {min-height:0;border-left:0;border-top:1px solid var(--cp-line);padding:18px 10px}
+ .app-shell .cp-pipeline .compact-process-track {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .app-shell .cp-pipeline .compact-process-detail {grid-template-columns:minmax(0,1fr);gap:10px}
+ .app-shell .cp-pipeline .compact-process-stage-mark {flex-direction:row;margin:0}
+ .app-shell .cp-pipeline .compact-process-controls {grid-column:1;margin-top:4px}
+}
+@media(prefers-reduced-motion:reduce){.app-shell .compact-process-copy{animation:none}.app-shell .compact-process-stage{transition:none}}

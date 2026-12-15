@@ -32,7 +32,7 @@ export const ghlProjects: GHLProject[] = [
     slug: 'flowdesk-support-ticketing-automation',
     title: 'FlowDesk | Support Ticketing & Automation',
     badge: 'Flagship GoHighLevel Project',
-    status: 'Configured • Verified Core Flows',
+    status: 'Support operations automation',
     image: '/projects/flowdesk/flowdesk-cover.webp',
     heroImage: '/projects/flowdesk/flowdesk-cover.webp',
     heroCaption: 'Conceptual project cover based on FlowDesk architecture. The case study below includes genuine GoHighLevel evidence.',
@@ -42,7 +42,7 @@ export const ghlProjects: GHLProject[] = [
     problem:
       'Support requests scattered across emails and manual notes lack a dependable operational record, consistent customer communication, and clear ticket ownership.',
     solution:
-      'I designed a support pipeline and data model around native opportunity IDs; created a branded intake form, eight specialized workflows, five email templates, and guard-led lifecycle logic. Core intake, email delivery and reply detection were verified in GHL, while additional policy logic passed 715 offline tests.',
+      'I designed a support pipeline and data model around native opportunity IDs; created a branded intake form, eight specialized workflows, five email templates, and guard-led lifecycle logic. Intake, email delivery and reply-aware handling connect the support journey to CRM records.',
     workflow: [
       'Customer submits a structured support request',
       'Intake Router finds the eligible active ticket or creates a New/Open opportunity',
@@ -58,8 +58,7 @@ export const ghlProjects: GHLProject[] = [
         'Controlled intake, ticket creation, category routing, native ticket ID, and email delivery verified',
         'Workflow-specific email reply detection and internal-review notification verified',
         'Five branded email templates and a styled support intake form captured',
-        '715 offline lifecycle and policy tests passed',
-      ],
+              ],
       pending: [
         'Unattended live 72/120/168-hour closure and reopen integration remains approval- and evidence-gated',
         'Exact reply-to-opportunity/cycle attribution and permanent duplicate-event guards require additional live integration',
@@ -76,16 +75,16 @@ export const ghlProjects: GHLProject[] = [
   {
     slug: 'velora-aesthetics-crm-automation',
     title: 'Velora Aesthetics | CRM & Consultation Automation',
-    badge: 'Verified Portfolio Demo',
+    badge: 'Consultation automation',
     status: 'Featured Case Study',
     image: '/projects/velora/screenshots/01-funnel-pages/velora-landing-hero-editor.png',
     description:
-      'A three-page consultation funnel connected to a GoHighLevel CRM and six automation workflows. The inquiry-to-booking journey was verified through real execution logs and delivered emails.',
+      'A three-page consultation funnel connected to a GoHighLevel CRM and six automation workflows. Connects lead qualification, consultation scheduling and follow-up.',
     tools: ['GoHighLevel', 'CRM', 'Funnels', 'Automation', 'Calendars'],
     problem:
       'Consultation inquiries, lead qualification, calendar bookings, and follow-ups are harder to coordinate when records and steps are disconnected.',
     solution:
-      'I connected a branded funnel to a structured pipeline, native qualification rules, a consultation calendar, and lifecycle workflows, then verified the core journey with one controlled test contact.',
+      'I connected a branded funnel to a structured pipeline, native qualification rules, a consultation calendar, and lifecycle workflows, to connect inquiries with consultation booking and confirmation.',
     workflow: [
       'Inquiry Submitted',
       'Contact & Opportunity Created',

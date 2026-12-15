@@ -142,3 +142,25 @@
     flex-direction: column;
   }
 }
+
+/* V3 compact, blue editorial footer. */
+.app-shell .studio-footer{margin-top:0;background:rgba(5,17,31,.78);border-top:1px solid #28516c80}
+.studio-footer .portfolio-footer-inner{padding:36px 0 24px}
+.studio-footer-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px;padding-bottom:16px;border-bottom:1px solid #294a60}
+.studio-footer-kicker{font-size:.73rem;letter-spacing:.14em;font-weight:750;color:#64cdfd}
+.studio-footer-back{color:#a8d4ed;font-size:.85rem;transition:color .2s}
+.studio-footer-back:hover{color:#effaff}
+.studio-footer .portfolio-footer-brand h2{font-size:clamp(1.5rem,2.7vw,2.5rem);letter-spacing:-.045em;color:#eef7ff}
+.studio-footer .portfolio-footer-brand h2 span,.studio-footer .portfolio-footer-role{color:#42c7ff}
+.studio-footer .portfolio-footer-brand>p,.studio-footer .portfolio-footer-links a{color:#a9bfd1}
+.studio-footer .portfolio-footer-links a:hover{color:#62d4ff}
+.studio-footer .portfolio-footer-bottom{margin-top:30px;color:#96aec2;border-color:#294a60}
+.studio-footer .portfolio-footer-status{color:#8ed9ff}
+
+/* V5: the fixed canvas is at z-index 0; the footer must be above it. */
+.app-shell > .portfolio-footer.studio-footer{position:relative;z-index:1;margin:0;background:#071625;border-top:1px solid #31546b}
+.studio-footer .portfolio-footer-inner{padding:30px 0 22px}
+.studio-footer .studio-footer-top{margin-bottom:22px;padding-bottom:12px}
+.studio-footer .portfolio-footer-main{gap:clamp(24px,4vw,52px)}
+.studio-footer .portfolio-footer-bottom{margin-top:24px;padding-top:18px}
+.studio-footer .portfolio-footer-status::before{background:#56ceff;box-shadow:0 0 10px #56ceff66}

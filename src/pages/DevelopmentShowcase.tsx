@@ -81,8 +81,8 @@ const details: Record<string, CaseNarrative> = {
       {eyebrow:'03 / Academic governance',title:'Enrollment before access',explanation:'The registrar verification interface documents the academic gate that connects enrollment eligibility to student subject access.',shots:[6]},
       {eyebrow:'04 / Records & communication',title:'Keep achievement and discussion in one place',explanation:'Certificates and instructor messaging extend the platform beyond a list of files into a coordinated student experience.',shots:[7,8,9,10]},
     ],
-    result:'A complete local demonstration of enrollment-aware LMS workflows, subject and module management, progress tracking, certificate handling and role-based communication.',
-    boundary:'Validated in an isolated local demonstration environment with fictional academic records; it is not described as a live institutional deployment.',
+    result:'An integrated academic workspace for enrollment, subject and module management, learning progress, certificates and role-based communication.',
+    boundary:'Uses fictional academic records in an owner-operated environment; institutional deployment is separate.',
   },
   'iparcel-hrms': {
     eyebrow:'Business operations / React + PHP + MySQL',
@@ -160,7 +160,7 @@ export default function DevelopmentShowcase({ project }: { project: Project }) {
           <p className="dev-lead">{story.subtitle}</p>
           <div className="dev-tag-row">{project.stack.slice(0,5).map(item=><span key={item}>{item}</span>)}</div>
           <div className="dev-action-row">{project.liveUrl&&<a className="dev-btn dev-btn--primary" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Open live project ↗</a>}{project.githubUrl&&<a className="dev-btn dev-btn--ghost" href={project.githubUrl} target="_blank" rel="noopener noreferrer">View source code ↗</a>}<a className="dev-btn dev-btn--ghost" href="#dev-evidence">Explore project evidence ↓</a></div>
-          <p className="dev-verified"><span>●</span> {project.status} · {story.boundary}</p>
+          <p className="dev-verified"><span>●</span> {story.boundary}</p>
         </div>
         <div className="dev-hero-visual"><div className="dev-window-chrome"><span>● ● ●</span><span>PROJECT / REAL APPLICATION SCREEN</span><span>SHOWCASE</span></div><img src={project.screenshots[0]?.image ?? project.coverImage} alt={`${project.title} interface screenshot`} /><div className="dev-hero-visual-foot"><span>{project.type}</span><span>Evidence from the project</span></div></div>
       </div>
@@ -181,6 +181,6 @@ export default function DevelopmentShowcase({ project }: { project: Project }) {
       <div className="dev-showcase-chapters">{story.evidence.map((chapter,index)=><DevelopmentEvidenceChapter chapter={chapter} screenshots={project.screenshots} index={index} key={chapter.title}/>)}</div>
     </section>
 
-    <section className="dev-section dev-case-shell"><div className="dev-summary-panel"><div><span className="dev-kicker">06 / The outcome</span><h2>Built to solve a real workflow—not just fill a gallery.</h2><p>{story.result}</p><p className="dev-scope-note">Scope and verification: {story.boundary}</p></div><div className="dev-summary-actions">{project.liveUrl&&<a className="dev-btn dev-btn--primary" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Explore the live project ↗</a>}<a className="dev-btn dev-btn--ghost" href="/#contact">Discuss a similar system ↗</a></div></div></section>
+    <section className="dev-section dev-case-shell"><div className="dev-summary-panel"><div><span className="dev-kicker">06 / The outcome</span><h2>Built to solve a real workflow—not just fill a gallery.</h2><p>{story.result}</p><p className="dev-scope-note">Deployment context: {story.boundary}</p></div><div className="dev-summary-actions">{project.liveUrl&&<a className="dev-btn dev-btn--primary" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Explore the live project ↗</a>}<a className="dev-btn dev-btn--ghost" href="/#contact">Discuss a similar system ↗</a></div></div></section>
   </main>
 }

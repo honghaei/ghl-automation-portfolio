@@ -102,3 +102,13 @@
 .mascot-pose:not(.is-active) .mascot-wave-accents { animation-play-state: paused; }
 @keyframes mascot-wave-accent { from { opacity: .65; transform: translateX(0); } to { opacity: 1; transform: translateX(-1px); } }
 @media(prefers-reduced-motion: reduce) { .mascot-wave-accents { animation: none; } }
+
+/* V4: keep the waveform in its own reserved, centered track inside the cloud.
+   It sits before the inquiry CTA so the outline never cuts across the bars. */
+.mascot-bubble,.mascot-cloud-sizer {padding-bottom:clamp(58px,5vw,76px)}
+.mascot-voice-bars {width:100%;justify-content:center;height:16px;min-height:16px;margin-top:10px;gap:4px;overflow:hidden}
+.mascot-voice-bars i {height:14px;width:3px;flex:0 0 3px;transform:scaleY(.24);transform-origin:center;box-shadow:0 0 4px #42beff55}
+.mascot-voice-bars.is-speaking i {animation:mascot-waveform .6s ease-in-out infinite alternate}
+@keyframes mascot-waveform {from{transform:scaleY(.24)}to{transform:scaleY(1)}}
+@media(max-width:540px){.mascot-bubble,.mascot-cloud-sizer{padding-bottom:62px}}
+@media(prefers-reduced-motion:reduce){.mascot-voice-bars.is-speaking i{animation:none!important}}

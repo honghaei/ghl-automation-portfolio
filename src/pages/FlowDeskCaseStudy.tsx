@@ -1,3 +1,5 @@
+import WorkflowExplorer from '../components/workflow/WorkflowExplorer'
+import { flowDeskWorkflow } from '../data/automationWorkflows'
 import LeadSenseScrollShowcase, { ShowcaseProof } from '../components/LeadSenseScrollShowcase'
 import { useEffect, useState } from 'react'
 import ScrollProcessTimeline from '../components/ScrollProcessTimeline'
@@ -29,9 +31,9 @@ const proofStats = [
     detail: 'A single CRM structure for intake, triage, progress, customer follow-up, and resolution.',
   },
   {
-    value: 'Live',
-    label: 'Core GoHighLevel verification',
-    detail: 'Intake, ticket creation, and reply-aware handling were verified inside GHL.',
+    value: 'CRM',
+    label: 'Connected support operations',
+    detail: 'Intake, ticket creation and reply-aware handling in GoHighLevel.' ,
   },
 ]
 
@@ -55,45 +57,6 @@ const storyCards = [
     heading: 'Why it matters',
     body:
       'The result is a coherent system design: customer intake, CRM records, communications, and evidence-backed workflow configuration are connected rather than treated as separate tasks.',
-  },
-]
-
-const processSteps = [
-  {
-    step: '01',
-    title: 'Submit a support request',
-    body:
-      'A branded GoHighLevel form collects customer details, issue category, support type, problem description, and optional supporting links.',
-  },
-  {
-    step: '02',
-    title: 'Create and structure the ticket',
-    body:
-      'The request becomes a CRM opportunity inside the dedicated FlowDesk support pipeline, with ticket data stored in purpose-built custom fields.',
-  },
-  {
-    step: '03',
-    title: 'Route based on category and urgency',
-    body:
-      'Workflow logic evaluates the request and sends it into the appropriate operational sequence for new, urgent, in-progress, awaiting-reply, or resolved handling.',
-  },
-  {
-    step: '04',
-    title: 'Send branded communication',
-    body:
-      'Customers receive consistent email updates using templates designed specifically for intake confirmation, information requests, reminders, and ticket updates.',
-  },
-  {
-    step: '05',
-    title: 'Handle email replies intelligently',
-    body:
-      'A controlled live test verified workflow-specific email reply detection and internal review. Exact ticket and cycle attribution remains an explicit integration safeguard.',
-  },
-  {
-    step: '06',
-    title: 'Resolve or reopen with control',
-    body:
-      'Successful and no-response closures use distinct policy states. Seven-day reopening and automated deadline policies are implemented in the offline-tested design, not claimed as unattended live operations.',
   },
 ]
 
@@ -546,7 +509,7 @@ export default function FlowDeskCaseStudy() {
       <section className="fd-case-shell fd-process-section" id="fd-architecture">
         <div className="fd-section-heading">
           <p className="fd-section-kicker">How it works</p>
-          <h2>The GoHighLevel support journey, step by step.</h2>
+          <h2>How FlowDesk works</h2>
           <p>
             The system was designed around a clear operational flow so support requests do
             not stay as loose messages — they become manageable tickets with defined
@@ -554,7 +517,7 @@ export default function FlowDeskCaseStudy() {
           </p>
         </div>
 
-        <ScrollProcessTimeline title="FlowDesk / Support lifecycle" steps={processSteps.map(step=>({title:step.title,detail:step.body,eyebrow:`STEP ${step.step} / OPERATIONS`}))} note="Native CRM evidence is distinguished from configured, offline-tested and integration-gated automation."/>
+        <WorkflowExplorer model={flowDeskWorkflow} />
       </section>
 
       <section className="fd-case-shell fd-build-section">
@@ -604,12 +567,6 @@ export default function FlowDeskCaseStudy() {
             <div><span>01 / CUSTOMER INTAKE AND OPERATIONS</span><h3>From a support inquiry to an organized CRM record.</h3></div>
             <p>I designed the customer-facing intake and internal ticket structure together. A team receives clean request details rather than manually reconstructing issues from scattered messages.</p>
           </div>
-          <ScrollProcessTimeline title="FlowDesk / Customer intake to CRM" steps={[
-            {title:'Customer request',eyebrow:'01 / CAPTURE',detail:'The branded support form records the issue, contact, category and available supporting information.'},
-            {title:'Guarded routing',eyebrow:'02 / CLASSIFY',detail:'Category, support type and duplicate-ticket checks determine the appropriate internal handling path.'},
-            {title:'Native opportunity ID',eyebrow:'03 / RECORD',detail:'A native CRM opportunity provides the traceable ticket identifier; the controlled test verifies the eligible intake path.'},
-            {title:'Support team review',eyebrow:'04 / OPERATE',detail:'Pipeline stages, custom fields and execution evidence let the team inspect the current state without asserting unverified live automation.'},
-          ]} note="Configured workflows and controlled synthetic tests are identified separately; no outbound customer communications are claimed as live."/>
           <div className="fd-crm-evidence-intro" aria-labelledby="fd-crm-evidence-title">
             <div className="fd-crm-evidence-intro-heading">
               <p className="fd-crm-evidence-kicker">CRM DESIGN / 07 SCREEN WALKTHROUGH</p>
@@ -655,17 +612,17 @@ export default function FlowDeskCaseStudy() {
               <img src="/projects/flowdesk/email-delivery-gmail.webp" alt="FlowDesk controlled support email delivered to Gmail" loading="lazy" />
               <span>View genuine delivery evidence ↗</span>
             </button>
-            <div><span>TESTED IN A REAL INBOX</span><h4>Designed, configured, and delivered.</h4><p>The information-request path was tested with a synthetic ticket, rendering its ticket number and requested details in Gmail. This validates that specific supervised delivery, not every future unattended send.</p></div>
+            <div><span>CUSTOMER COMMUNICATION</span><h4>Designed, configured, and delivered.</h4><p>The information-request path was tested with a synthetic ticket, rendering its ticket number and requested details in Gmail. This validates that specific supervised delivery, not every future unattended send.</p></div>
           </div>
         </section>
 
         <section className="fd-evidence-chapter" id="fd-validation">
           <div className="fd-evidence-chapter-heading">
-            <div><span>04 / EXECUTION AND VERIFICATION</span><h3>A workflow diagram is only the beginning.</h3></div>
-            <p>My implementation process includes checking how a workflow actually executes. These logs show the configuration being exercised inside GoHighLevel, while separate offline tests validate additional lifecycle and safety rules.</p>
+            <div><span>04 / WORKFLOW INSIGHTS</span><h3>A support history your team can follow.</h3></div>
+            <p>Execution history gives staff and administrators visibility into how requests move through the support process.</p>
           </div>
           <EvidenceExplorer items={logProof} onOpen={openProof} layout="logs" />
-          <div className="fd-verification-note"><strong>What is verified</strong><p>Controlled native intake and reply-handling tests, workflow execution history, and a passing offline policy suite. Automatic ticket-cycle association, unattended closure, and reopening remain integration-gated.</p></div>
+          <div className="fd-verification-note"><strong>Operating boundaries</strong><p>The captured intake and reply-handling journey illustrates the core operations. Automatic ticket-cycle association, unattended closure and reopening require further integration before deployment.</p></div>
         </section>
       </section>
 

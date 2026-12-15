@@ -28,17 +28,23 @@ export default function LeadSenseScrollShowcase({
   note?: string
 }) {
   const [active, setActive] = useState(0)
+  const [compact, setCompact] = useState(false)
   const rootRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const root = rootRef.current
     if (!root || !steps.length) return
     let frame = 0
+    const layout = window.matchMedia('(max-width: 760px), (prefers-reduced-motion: reduce)')
+    const updateLayout = () => setCompact(layout.matches)
+    updateLayout()
+    layout.addEventListener('change', updateLayout)
     const update = () => {
       frame = 0
       const nav = document.querySelector<HTMLElement>('.portfolio-navbar-wrap')
-      const navHeight = nav?.getBoundingClientRect().height ?? 100
+      const navHeight = Math.max(0, nav?.getBoundingClientRect().bottom ?? 100)
       root.style.setProperty('--lss-nav-offset', `${Math.ceil(navHeight) + 12}px`)
+      if (layout.matches) return
       const focus = navHeight + (window.innerHeight - navHeight) * 0.5
       const stageNodes = root.querySelectorAll<HTMLElement>('[data-lss-index]')
       let nearest = 0
@@ -66,20 +72,58 @@ export default function LeadSenseScrollShowcase({
     return () => {
       if (frame) window.cancelAnimationFrame(frame)
       resize?.disconnect()
+      layout.removeEventListener('change', updateLayout)
       window.removeEventListener('scroll', queue)
       window.removeEventListener('resize', queue)
       window.removeEventListener('pageshow', queue)
     }
   }, [steps.length])
 
+  useEffect(() => {
+    const root = rootRef.current
+    const view = root?.querySelector<HTMLElement>('.lss-view')
+    const image = root?.querySelector<HTMLImageElement>('.lss-proof-image img')
+    if (!root || !view || !image || compact) return
+    let frame = 0
+    let previous = -1
+    const measure = () => {
+      frame = 0
+      const navOffset = parseFloat(getComputedStyle(root).getPropertyValue('--lss-nav-offset')) || 110
+      const room = Math.max(220, window.innerHeight - navOffset - 18)
+      // Reserve the real caption, toolbar, padding and optional expanded details.
+      // Keep the complete text in normal page flow even on exceptionally short screens.
+      const chrome = Math.max(0, view.getBoundingClientRect().height - image.getBoundingClientRect().height)
+      const max = Math.max(80, Math.min(465, Math.floor(room - chrome - 4)))
+      if (max !== previous) {
+        previous = max
+        root.style.setProperty('--lss-proof-max', `${max}px`)
+      }
+    }
+    const queue = () => { if (!frame) frame = requestAnimationFrame(measure) }
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(queue)
+    observer?.observe(view)
+    observer?.observe(image)
+    image.addEventListener('load', queue)
+    window.addEventListener('resize', queue)
+    queue()
+    return () => {
+      if (frame) cancelAnimationFrame(frame)
+      observer?.disconnect()
+      image.removeEventListener('load', queue)
+      window.removeEventListener('resize', queue)
+      root.style.removeProperty('--lss-proof-max')
+    }
+  }, [active, compact, steps.length])
+
   if (!steps.length) return null
   const goTo = (index: number) => {
     const root = rootRef.current
     const target = root?.querySelectorAll<HTMLElement>('[data-lss-index]')[index]
     if (!target) return
+    if (compact || steps.length === 1) { setActive(index); return }
     // The native scrolling interaction is independent of pointer position.
     // No wheel handlers, preventDefault or nested overflow containers.
-    const navHeight = document.querySelector<HTMLElement>('.portfolio-navbar-wrap')?.getBoundingClientRect().height ?? 100
+    const navHeight = document.querySelector<HTMLElement>('.portfolio-navbar-wrap')?.getBoundingClientRect().bottom ?? 100
     const viewportHeight = Math.max(0, window.innerHeight - navHeight)
     const targetMiddle = target.getBoundingClientRect().top + window.scrollY + target.offsetHeight / 2
     window.scrollTo({
@@ -100,10 +144,10 @@ export default function LeadSenseScrollShowcase({
               {step.eyebrow && <small>{step.eyebrow}</small>}
               <strong>{step.title}</strong>
               {step.description && <span>{step.description}</span>}
-              <em>Scroll to explore this step</em>
+              <em>{compact ? 'Select to explore' : 'Scroll to explore this step'}</em>
             </span>
           </button>
-          <div className="lss-mobile-content">{renderContent(step, index)}</div>
+
         </article>
       )}
     </div>
@@ -117,8 +161,8 @@ export default function LeadSenseScrollShowcase({
           {renderContent(steps[active], active)}
         </div>
         <footer className="lss-view-footer">
-          <span>{note ?? 'Scroll the page to explore · scroll upward to revisit'}</span>
-          <div aria-label={`Step ${active + 1} of ${steps.length}`} className="lss-progress">
+          <span>{note ?? (compact ? 'Choose a chapter to explore' : 'Scroll to explore · select a chapter to jump')}</span>
+          <div className="lss-controls"><button type="button" aria-label="Previous chapter" disabled={active === 0} onClick={() => goTo(active - 1)}>←</button><div aria-label={`Step ${active + 1} of ${steps.length}`} className="lss-progress">
             {steps.map((step, index) =>
               <button type="button" key={`${index}-${step.title}`}
                 className={index === active ? 'is-active' : ''}
@@ -126,7 +170,7 @@ export default function LeadSenseScrollShowcase({
                 aria-label={`Go to ${step.title}`}
                 aria-current={index === active ? 'step' : undefined}/>
             )}
-          </div>
+          </div><button type="button" aria-label="Next chapter" disabled={active === steps.length - 1} onClick={() => goTo(active + 1)}>→</button></div>
         </footer>
       </div>
     </div>

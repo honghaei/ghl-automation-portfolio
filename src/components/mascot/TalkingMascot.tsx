@@ -127,8 +127,8 @@ export default function TalkingMascot({ contactHref = '#contact' }: Props) {
         {MESSAGES.map((message, i) => <div key={i} className="mascot-cloud-sizer" aria-hidden="true">
           <span className="mascot-bubble-label">{i === 4 ? "Let's talk" : 'Meet Charles'}</span>
           <p>{message}</p>
-          {i === 4 && <span className="mascot-contact-reserve">Send me a message <span>↗</span></span>}
           <span className="mascot-voice-bars"><i/><i/><i/><i/><i/><i/><i/></span>
+          {i === 4 && <span className="mascot-contact-reserve">Send me a message <span>↗</span></span>}
         </div>)}
         {line && <div className={`mascot-bubble ${inquiryVisible ? 'mascot-bubble--inquiry' : ''}`} id="mascot-caption" role="status" aria-live="polite" aria-atomic="true">
           <svg className="mascot-cloud-art" viewBox="0 0 320 240" preserveAspectRatio="none" aria-hidden="true">
@@ -138,8 +138,8 @@ export default function TalkingMascot({ contactHref = '#contact' }: Props) {
           </svg>
           <span className="mascot-bubble-label">{inquiryVisible ? "Let's talk" : 'Meet Charles'}</span>
           <p>{line}</p>
-          {inquiryVisible && <a href={contactHref} className="mascot-contact" onClick={closeInquiry}>Send me a message <span aria-hidden="true">↗</span></a>}
           <span className={`mascot-voice-bars ${speaking ? 'is-speaking' : ''}`} aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/></span>
+          {inquiryVisible && <a href={contactHref} className="mascot-contact" onClick={closeInquiry}>Send me a message <span aria-hidden="true">↗</span></a>}
         </div>}
       </div>
       <button type="button" className="mascot-character" aria-label={complete ? 'Ask Charles about a project' : 'Charles is introducing himself'}

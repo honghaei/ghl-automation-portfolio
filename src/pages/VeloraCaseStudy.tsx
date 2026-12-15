@@ -1,5 +1,6 @@
+import WorkflowExplorer from '../components/workflow/WorkflowExplorer'
+import { veloraWorkflow } from '../data/automationWorkflows'
 import { useEffect, useState } from 'react'
-import ScrollProcessTimeline from '../components/ScrollProcessTimeline'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import './VeloraCaseStudy.css'
 
@@ -214,40 +215,6 @@ const workflowMaps: Record<string, FlowMap> = {
   },
 }
 
-function WorkflowPreview({ flow, onOpen }: { flow: Workflow; onOpen: () => void }) {
-  const preview = workflowMaps[flow.number].preview
-  return <button type="button" className="velora-flow-preview" onClick={onOpen} aria-label={`Open complete process map for Workflow ${flow.number}`}>
-    <span className="velora-flow-preview-top"><strong>WORKFLOW MAP</strong><span>Documented configuration · Not a screenshot</span></span>
-    <span className="velora-flow-preview-steps">{preview.map((item, index) => <span key={item} className="velora-flow-preview-step"><small>{String(index + 1).padStart(2,'0')}</small><b>{item}</b></span>)}</span>
-    <span className="velora-flow-preview-bottom">Open complete workflow map <span aria-hidden="true">↗</span></span>
-  </button>
-}
-
-function WorkflowFullMap({ flow, onClose, onEvidence }: { flow: Workflow; onClose: () => void; onEvidence: () => void }) {
-  const map = workflowMaps[flow.number]
-  return <div className="velora-flow-overlay" role="presentation" onClick={onClose}>
-    <section className="velora-flow-dialog" role="dialog" aria-modal="true" aria-labelledby="velora-flow-dialog-title" onClick={event => event.stopPropagation()}>
-      <header className="velora-flow-dialog-head">
-        <div><small>VELORA / AUTOMATION {flow.number}</small><h2 id="velora-flow-dialog-title">{flow.name}</h2><p>Documented process diagram reconstructed from the saved GoHighLevel configuration. Not an original builder screenshot.</p></div>
-        <button type="button" onClick={onClose} aria-label="Close process map">✕</button>
-      </header>
-      <div className="velora-flow-dialog-content">
-        <div><p className="velora-flow-lane-heading">{map.mainLabel}</p><ol className="velora-flow-full-steps">
-          {map.steps.map((step, i) => <li className={`velora-flow-full-step velora-flow-type-${step.type ?? 'action'}`} key={i}>
-            <span className="velora-flow-node-index">{step.type === 'end' ? '✓' : String(i+1).padStart(2,'0')}</span>
-            <div><strong>{step.title}</strong>{step.note && <p>{step.note}</p>}</div>
-          </li>)}
-        </ol></div>
-        <aside className="velora-flow-alternatives"><p className="velora-flow-lane-heading">Branches and safeguards</p>
-          {map.branches.map(branch => <section key={branch.title} className="velora-flow-branch"><strong>{branch.title}</strong><ul>{branch.steps.map(s=><li key={s}>{s}</li>)}</ul>{branch.note && <p>{branch.note}</p>}</section>)}
-          <div className="velora-flow-map-note"><strong>Verification context</strong><p>{map.footnote}</p></div>
-        </aside>
-      </div>
-      <footer className="velora-flow-dialog-footer"><span>Workflow documentation · October 2026</span><button type="button" onClick={onEvidence}>View actual GoHighLevel capture ↗</button></footer>
-    </section>
-  </div>
-}
-
 const testEvidence: Media[] = [
   {src:screen('05-testing-evidence','velora-phase1-workflow01-success.png'),title:'Workflow 01 execution',caption:'Recorded opportunity creation after the inquiry was submitted.'},
   {src:screen('05-testing-evidence','velora-phase1-workflow02-success.png'),title:'Workflow 02 qualification',caption:'Successful qualifying branch and invitation actions, executed once.'},
@@ -257,7 +224,6 @@ const testEvidence: Media[] = [
   {src:screen('06-email-automation','velora-phase2-gmail-inbox-user.png'),title:'Confirmed email receipt',caption:'Booking confirmation received in the approved Gmail test inbox.'},
 ]
 
-const stages = ['New Lead', 'Qualified for Consultation', 'Consultation Booked', 'Consultation Completed', 'Treatment Consideration']
 const viewerMedia: Media[] = [
   landing, booking, thanks, pipelineEvidence, calendarEvidence, calendarMonth, workflowList, leadCaptureBuilder, slotEvidence,
   ...testEvidence,
@@ -269,14 +235,13 @@ const viewerMedia: Media[] = [
 
 export default function VeloraCaseStudy() {
   const [opened, setOpened] = useState<Media | null>(null)
-  const [activeFlow, setActiveFlow] = useState<Workflow | null>(null)
   const [showCrmProof, setShowCrmProof] = useState(false)
   useScrollReveal('velora-case', '.velora-hero-text, .velora-hero-picture, .velora-facts > div, .velora-two-col > div, .velora-heading-row, .velora-problem-card, .velora-funnel-item, .velora-stage-list > li, .velora-crm-evidence-main, .velora-crm-execution-card, .velora-workflow-card, .velora-results-grid > article, .velora-evidence-gallery, .velora-learnings article, .velora-finale .velora-case-shell')
 
   useEffect(() => {
-    if (!opened && !activeFlow && !showCrmProof) return
+    if (!opened && !showCrmProof) return
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') { setOpened(null); setActiveFlow(null); setShowCrmProof(false); return }
+      if (event.key === 'Escape') { setOpened(null); setShowCrmProof(false); return }
       if (!opened) return
       if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
         const index = viewerMedia.findIndex(item => item.src === opened.src)
@@ -288,7 +253,7 @@ export default function VeloraCaseStudy() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [opened, activeFlow, showCrmProof])
+  }, [opened, showCrmProof])
 
   const openMedia = (item: Media) => setOpened(item)
 
@@ -303,7 +268,7 @@ export default function VeloraCaseStudy() {
             <h1>From first inquiry to <em>confirmed consultation.</em></h1>
             <p className="velora-intro">A branded three-page funnel, structured CRM pipeline and six connected automations built for a fictional aesthetics clinic — with the core inquiry-to-booking journey validated through real test executions.</p>
             <div className="velora-hero-links">
-              <a href="#velora-evidence" className="velora-btn velora-btn-primary">Explore the evidence <span>↘</span></a>
+              <a href="#velora-evidence" className="velora-btn velora-btn-primary">Explore the customer journey <span>↘</span></a>
               <a href="https://sites.leadconnectorhq.com/preview/9LiLqC8xcpYr0i7ZtACM?notrack=true" target="_blank" rel="noopener noreferrer" className="velora-btn velora-btn-outline">Preview the funnel ↗</a>
             </div>
             <p className="velora-demo-note">Independent portfolio demonstration · No real clinic or client performance claims · Preview form policies are not production-ready.</p>
@@ -316,8 +281,8 @@ export default function VeloraCaseStudy() {
         <div className="velora-facts" aria-label="Project at a glance">
           <div><strong>03</strong><span>Connected funnel pages</span></div>
           <div><strong>06</strong><span>Automation workflows</span></div>
-          <div><strong>02</strong><span>Core test phases verified</span></div>
-          <div><strong>01</strong><span>End-to-end test contact</span></div>
+          <div><strong>CRM</strong><span>Lead qualification &amp; routing</span></div>
+          <div><strong>30m</strong><span>Consultation appointment</span></div>
         </div>
       </div>
 
@@ -368,18 +333,14 @@ export default function VeloraCaseStudy() {
         <div className="velora-case-shell">
           <p className="velora-eyebrow">04 / CRM Architecture</p>
           <div className="velora-heading-row"><h2>One opportunity. A visible lifecycle.</h2><p>The inquiry form creates or updates the contact; Workflow 01 creates the opportunity; qualification and booking update the same Open record.</p></div>
-          <ScrollProcessTimeline title="Velora / CRM opportunity lifecycle" steps={stages.map((stage, i) => ({
-            title: stage,
-            eyebrow: `STAGE ${String(i + 1).padStart(2, '0')} / ${i < 3 ? 'CONTROLLED TEST EVIDENCE' : 'CONFIGURED ONLY'}`,
-            detail: i === 0 ? 'One inquiry created the native CRM opportunity during Phase 1.' : i === 1 ? 'The qualifying branch moved that same opportunity to Qualified for Consultation.' : i === 2 ? 'The controlled calendar booking moved the same Open opportunity to Consultation Booked in Phase 2.' : 'This stage is configured in the pipeline, but an end-to-end customer progression through it was not verified.',
-          }))} note="The first three stages were exercised in controlled testing. The remaining stages are configured, not represented as executed client outcomes."/>
+
           <div className="velora-crm-evidence">
             <div className="velora-crm-evidence-main">
               <button type="button" className="velora-proof-image velora-media-button" onClick={()=>openMedia(pipelineEvidence)} aria-label="View actual Velora CRM pipeline full size"><img src={pipelineEvidence.src} alt="Actual five-column Velora pipeline board showing the booked IntegrationTest opportunity" loading="lazy"/><span>Enlarge pipeline ↗</span></button>
               <div><small>THE ACTUAL PIPELINE</small><h3>Five stages. One visible customer journey.</h3><p>Real pipeline board with the booked test opportunity visible. The first three stages were exercised during the two controlled test phases.</p></div>
             </div>
             <div className="velora-crm-execution-card">
-              <div className="velora-crm-execution-kicker"><span>CRM EXECUTION</span><span className="velora-crm-execution-verified">✓ PHASES 1 &amp; 2 VERIFIED</span></div>
+              <div className="velora-crm-execution-kicker"><span>CRM EXECUTION</span><span className="velora-crm-execution-verified">INQUIRY → CONSULTATION</span></div>
               <h3>Same record. Clear progress.</h3>
               <p>The inquiry created one Open opportunity. Qualification and the confirmed booking moved that same opportunity forward.</p>
               <ol className="velora-crm-execution-timeline" aria-label="Verified Velora opportunity lifecycle">
@@ -402,20 +363,20 @@ export default function VeloraCaseStudy() {
 
       <section className="velora-section velora-section-cream" id="velora-workflows">
         <div className="velora-case-shell">
-          <div className="velora-heading-row"><div><p className="velora-eyebrow">05 / Automation architecture</p><h2>Six workflows, built around the customer.</h2></div><p>Complete, readable process maps reconstructed from saved workflow settings; actual builder screenshots remain accessible as evidence. Testing status is identified per workflow.</p></div>
-          <div className="velora-workflow-grid">
+          <div className="velora-heading-row"><div><p className="velora-eyebrow">05 / Automation architecture</p><h2>How Velora Aesthetics works</h2></div><p>Explore qualification, booking and follow-up scenarios. The explorer illustrates configured behavior, including guarded invitation delivery and later appointment events.</p></div>
+          <WorkflowExplorer model={veloraWorkflow} />
+          <div className="velora-workflow-grid" style={{marginTop:24}}>
             {workflows.map(flow=>{
               const screenshot: Media={src:flow.overview,title:`Workflow ${flow.number} — ${flow.name}`,caption:flow.purpose}
               const detail: Media={src:flow.detail,title:`Workflow ${flow.number} — details`,caption:flow.result}
               return <article className="velora-workflow-card" key={flow.number}>
-                <WorkflowPreview flow={flow} onOpen={()=>setActiveFlow(flow)} />
-                <div className="velora-workflow-body"><div className="velora-workflow-top"><span>WORKFLOW {flow.number}</span><span className={`velora-status velora-status-${flow.state}`}>{flow.state === 'verified' ? 'Core path verified' : flow.state === 'partial'?'Partially verified':'Configured'}</span></div><h3>{flow.name}</h3><p>{flow.purpose}</p><div className="velora-workflow-result">{flow.result}</div><div className="velora-workflow-links"><button className="velora-detail-link" type="button" onClick={()=>setActiveFlow(flow)}>Complete workflow map <span>↗</span></button><button className="velora-detail-link" type="button" onClick={()=>openMedia(detail)}>Actual configuration <span>↗</span></button><button className="velora-detail-link velora-detail-secondary" type="button" onClick={()=>openMedia(screenshot)}>Original builder capture <span>↗</span></button></div></div>
+                <div className="velora-workflow-body"><div className="velora-workflow-top"><span>WORKFLOW {flow.number}</span><span className={`velora-status velora-status-${flow.state}`}>{flow.state === 'verified' ? 'Core workflow' : flow.state === 'partial'?'Further integration':'Configured'}</span></div><h3>{flow.name}</h3><p>{flow.purpose}</p><div className="velora-workflow-result">{flow.result}</div><details className="velora-workflow-notes"><summary>Configuration details</summary><ol>{workflowMaps[flow.number].steps.map((step,i)=><li key={i}><strong>{step.title}</strong>{step.note && <span> — {step.note}</span>}</li>)}</ol>{workflowMaps[flow.number].branches.map(branch=><div key={branch.title}><strong>{branch.title}</strong><ul>{branch.steps.map(step=><li key={step}>{step}</li>)}</ul>{branch.note && <p>{branch.note}</p>}</div>)}<p>{workflowMaps[flow.number].footnote}</p></details><div className="velora-workflow-links"><button className="velora-detail-link" type="button" onClick={()=>openMedia(detail)}>Actual configuration <span>↗</span></button><button className="velora-detail-link velora-detail-secondary" type="button" onClick={()=>openMedia(screenshot)}>Original builder capture <span>↗</span></button></div></div>
               </article>
             })}
           </div>
           <div className="velora-implementation-evidence">
             <button type="button" className="velora-proof-image velora-media-button" onClick={()=>openMedia(leadCaptureBuilder)} aria-label="View Workflow 01 complete builder path"><img src={leadCaptureBuilder.src} alt="Actual GoHighLevel workflow 01 showing Form Submitted trigger, Create Velora New Lead action, and End" loading="lazy"/><span>View builder ↗</span></button>
-            <div><small>ORIGINAL GHL BUILDER</small><h3>Lead Capture — trigger to opportunity.</h3><p>The original Workflow 01 capture now includes its complete compact trigger → action → end sequence. The map above explains the logic; this screenshot proves it is configured in GoHighLevel.</p><button type="button" onClick={()=>openMedia(workflowList)} className="velora-detail-link">View all six published workflows ↗</button></div>
+            <div><small>ORIGINAL GHL BUILDER</small><h3>Lead Capture — trigger to opportunity.</h3><p>The original Workflow 01 capture now includes its complete compact trigger → action → end sequence. The explorer above explains the logic; this screenshot shows its actual GoHighLevel configuration.</p><button type="button" onClick={()=>openMedia(workflowList)} className="velora-detail-link">View all six published workflows ↗</button></div>
           </div>
           <div className="velora-inline-warning"><strong>Workflow 02 demo safeguard:</strong> Invitations were restricted to one approved test inbox; the queued-tag, invitation-email and sent-tag actions were disabled after the supervised test. The system does not claim a production-grade appointment access gate.</div>
         </div>
@@ -423,7 +384,7 @@ export default function VeloraCaseStudy() {
 
       <section className="velora-section velora-section-dark" id="velora-evidence">
         <div className="velora-case-shell">
-          <div className="velora-heading-row"><div><p className="velora-eyebrow">06 / Testing and results</p><h2>Built, then verified.</h2></div><p>These are observed outcomes from one controlled October 2026 demonstration—not sales conversions or estimates of time saved.</p></div>
+          <div className="velora-heading-row"><div><p className="velora-eyebrow">06 / Customer journey in practice</p><h2>Connect inquiries to confirmed consultations.</h2></div><p>The October 2026 example illustrates inquiry handling and booking; it is not a sales conversion or time-saving measurement.</p></div>
           <div className="velora-results-grid">
             <article><span className="velora-result-index">PHASE 01</span><h3>Inquiry to invitation</h3><p>One form submission. One matching contact and opportunity. Correct qualification and pipeline movement. One invitation sent and received in Gmail.</p><div className="velora-result-facts"><span>1 inquiry</span><span>1 delivered invitation</span><span>0 failed actions reported</span></div><button type="button" onClick={()=>openMedia(testEvidence[1])}>View execution evidence ↗</button></article>
             <article><span className="velora-result-index">PHASE 02</span><h3>Booking to confirmation</h3><p>One consultation booked for October 20, 2026 at 10:00 AM Manila time. Original CRM records reused, Thank You redirect confirmed, and email received.</p><div className="velora-result-facts"><span>1 appointment</span><span>CRM stage updated</span><span>Confirmation delivered</span></div><button type="button" onClick={()=>openMedia(testEvidence[3])}>View execution evidence ↗</button></article>
@@ -456,7 +417,7 @@ export default function VeloraCaseStudy() {
                 <figcaption>Original GoHighLevel record evidence · private contact information excluded</figcaption>
               </figure>
               <aside className="velora-crm-proof-record">
-                <span className="velora-crm-execution-verified">✓ VERIFIED DURING PHASE 2</span>
+                <span className="velora-crm-execution-verified">CONSULTATION BOOKED</span>
                 <h3>What this proves</h3>
                 <dl>
                   <div><dt>Pipeline</dt><dd>Velora Aesthetics | Lead-to-Client</dd></div>
@@ -471,7 +432,6 @@ export default function VeloraCaseStudy() {
           </section>
         </div>
       )}
-      {activeFlow && <WorkflowFullMap flow={activeFlow} onClose={()=>setActiveFlow(null)} onEvidence={()=>{const f = activeFlow;setActiveFlow(null);openMedia({src:f.detail,title:`Workflow ${f.number} — actual configuration capture`,caption:`Original GoHighLevel screenshot (captured viewport, not necessarily a full-workflow view). ${f.result}`})}} />}
       {opened && <div className="velora-lightbox" role="presentation" onClick={()=>setOpened(null)}><div className="velora-lightbox-content" role="dialog" aria-modal="true" aria-label={opened.title} onClick={event=>event.stopPropagation()}><div className="velora-lightbox-bar"><div><strong>{opened.title}</strong><small>{opened.caption}</small></div><button type="button" onClick={()=>setOpened(null)} aria-label="Close screenshot">✕</button></div><img src={opened.src} alt={opened.title}/><div className="velora-lightbox-actions"><button type="button" onClick={()=>{const idx=viewerMedia.findIndex(m=>m.src===opened.src);setOpened(viewerMedia[(idx-1+viewerMedia.length)%viewerMedia.length])}}>← Previous</button><span>Actual project evidence · Redacted</span><button type="button" onClick={()=>{const idx=viewerMedia.findIndex(m=>m.src===opened.src);setOpened(viewerMedia[(idx+1)%viewerMedia.length])}}>Next →</button></div></div></div>}
     </div>
   )

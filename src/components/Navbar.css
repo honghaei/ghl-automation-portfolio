@@ -269,3 +269,32 @@ body,
     background: #6df5b7;
   }
 }
+/* V3 larger interactive navigation; active state stays visible on hash routes. */
+body:has(.app-shell) .portfolio-nav-links{gap:clamp(8px,1.4vw,23px)}
+body:has(.app-shell) .portfolio-nav-link{font-size:1rem;min-height:44px;padding:12px 9px;border-radius:9px;transition:color .2s,background .2s,box-shadow .2s;white-space:nowrap}
+body:has(.app-shell) .portfolio-nav-link.is-active{color:#78d9ff;background:#12324b;box-shadow:inset 0 0 0 1px #3784ae66}
+body:has(.app-shell) .portfolio-nav-link.is-active::after{bottom:4px;width:5px;height:5px;background:#5dd4ff}
+body:has(.app-shell) .portfolio-nav-link:hover{color:#8bdfff;background:#102a40}
+body:has(.app-shell) .portfolio-contact-link.is-active{outline:2px solid #b3edff;outline-offset:3px}
+body:has(.app-shell) .portfolio-mobile-menu .portfolio-nav-link.is-active{color:#78d9ff;background:#12324b}
+@media(max-width:1200px){body:has(.app-shell) .portfolio-nav-links{gap:6px}body:has(.app-shell) .portfolio-nav-link{padding-inline:6px;font-size:.97rem}}
+
+/* V5: clean active underline instead of a filled rectangle and glowing dot. */
+body:has(.app-shell) .portfolio-nav-link,
+body:has(.app-shell) .portfolio-nav-link.is-active,
+body:has(.app-shell) .portfolio-nav-link:hover{background:transparent;box-shadow:none;border-radius:0}
+body:has(.app-shell) .portfolio-nav-link.is-active{color:#b3edff}
+body:has(.app-shell) .portfolio-nav-link::after,
+body:has(.app-shell) .portfolio-nav-link.is-active::after{
+ content:"";position:absolute;left:12%;bottom:4px;width:76%;height:2px;border-radius:2px;
+ background:#56ceff;box-shadow:0 0 8px #42beff8c;transform:scaleX(0);transform-origin:center;
+ opacity:0;transition:transform .23s ease,opacity .23s ease;
+}
+body:has(.app-shell) .portfolio-nav-link.is-active::after{transform:scaleX(1);opacity:1}
+body:has(.app-shell) .portfolio-nav-link:hover::after{transform:scaleX(.55);opacity:.6}
+body:has(.app-shell) .portfolio-nav-link.is-active:hover::after{transform:scaleX(1);opacity:1}
+body:has(.app-shell) .portfolio-contact-link.is-active{outline:none;box-shadow:0 0 0 2px #9cdeff,0 0 20px #42beff44}
+body:has(.app-shell) .portfolio-mobile-menu .portfolio-nav-link.is-active{background:transparent;color:#b3edff;box-shadow:inset 3px 0 #56ceff}
+body:has(.app-shell) .portfolio-mobile-menu .portfolio-nav-link::after{display:none}
+body:has(.app-shell) .portfolio-mobile-menu .portfolio-mobile-contact.is-active{box-shadow:inset 0 0 0 2px #a9eaff}
+@media(prefers-reduced-motion:reduce){body:has(.app-shell) .portfolio-nav-link::after{transition:none}}

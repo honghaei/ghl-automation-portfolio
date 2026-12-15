@@ -4,6 +4,9 @@ import { useEffect } from 'react'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
+import PortfolioArchive from './pages/PortfolioArchive'
+import DentalFlowCaseStudy from './pages/DentalFlowCaseStudy'
+import SupportFlowCaseStudy from './pages/SupportFlowCaseStudy'
 import ProjectCaseStudy from './pages/ProjectCaseStudy'
 import LeadSenseCaseStudy from './pages/LeadSenseCaseStudy'
 import GHLProjectCaseStudy from './pages/GHLProjectCaseStudy'
@@ -18,10 +21,12 @@ import PortfolioScrollMemory, {
 
 // Shared background for every portfolio route
 import HomeWaveBackground from './components/HomeWaveBackground'
+import PointerHalo from './components/PointerHalo'
 import './pages/HomeBlueWave.css'
 
 function ScrollToTop() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, key } = useLocation()
+  const homeNavigationKey = pathname === '/' ? key : null
 
   useEffect(() => {
     const isCaseStudy =
@@ -84,7 +89,8 @@ function ScrollToTop() {
     }
 
     if (hash) {
-      const target = document.getElementById(hash.slice(1))
+      const id = hash.slice(1)
+      const target = document.getElementById(id) || (pathname === '/' && ['funnels','development-projects'].includes(id) ? document.getElementById('projects') : null)
 
       if (target) {
         target.scrollIntoView({ behavior: 'instant' })
@@ -93,7 +99,7 @@ function ScrollToTop() {
     }
 
     window.scrollTo({ top: 0, behavior: 'instant' })
-  }, [pathname, hash])
+  }, [pathname, hash, homeNavigationKey])
 
   return null
 }
@@ -103,6 +109,7 @@ export default function App() {
     <div className="app-shell">
       {/* Fixed blue-wave background shared by every page */}
       <HomeWaveBackground />
+      <PointerHalo />
 
       <ScrollToTop />
       <PortfolioScrollMemory />
@@ -111,6 +118,9 @@ export default function App() {
 
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/work" element={<PortfolioArchive />} />
+        <Route path="/project/dentalflow-ai" element={<DentalFlowCaseStudy />} />
+        <Route path="/project/supportflow" element={<SupportFlowCaseStudy />} />
 
         {/* Web and app project case studies */}
         <Route

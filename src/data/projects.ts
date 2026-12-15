@@ -328,7 +328,7 @@ export const projects: Project[] = [
     title: 'CampusFlow — Learning Management System',
     category: 'Web Development',
     type: 'Full-Stack Learning Management System',
-    status: 'Completed Local Demo Build',
+    status: 'Academic management platform',
     summary:
       'A role-based academic platform that combines registrar-verified enrollment, student and instructor workspaces, subject modules, file previews, learning progress, certificates, and messaging in one responsive system.',
     problem:

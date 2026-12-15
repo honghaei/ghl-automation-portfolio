@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import avatar from '../assets/charles-avatar.png'
 import './Navbar.css'
+import { portfolioCaseVisitKey } from './PortfolioScrollMemory'
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -19,21 +20,48 @@ export default function Navbar() {
   const location = useLocation()
 
   const closeMenu = () => setMenuOpen(false)
+  const onNavigate = () => {
+    closeMenu()
+    try { window.sessionStorage.removeItem(portfolioCaseVisitKey) } catch { /* storage unavailable */ }
+  }
 
   const isProjectPage =
+    location.pathname === '/work' ||
     location.pathname.startsWith('/project/') ||
     location.pathname.startsWith('/projects/') ||
     location.pathname.startsWith('/ghl-project/') ||
     location.pathname.startsWith('/funnel/')
 
-  const activeHash = location.hash || '#home'
+  const [visibleSection, setVisibleSection] = useState(location.hash.slice(1) || 'home')
+  useEffect(() => {
+    if (location.pathname !== '/') return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const threshold = (navWrap.current?.getBoundingClientRect().bottom ?? 100) + Math.min(window.innerHeight * .25, 180)
+      const sections = ['services','projects','about','faqs','contact']
+      let current = 'home'
+      for (const id of sections) {
+        const section = document.getElementById(id)
+        if (section && section.getBoundingClientRect().top <= threshold) current = id
+      }
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) current = 'contact'
+      setVisibleSection(current)
+    }
+    const schedule = () => { if (!frame) frame = window.requestAnimationFrame(update) }
+    // Wait until the route's scroll restoration has run, then track the actual viewport.
+    schedule()
+    window.addEventListener('scroll',schedule,{passive:true})
+    window.addEventListener('resize',schedule)
+    return () => {window.cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule)}
+  }, [location.pathname,location.hash,location.key])
 
   const isActive = (section: string) => {
     if (isProjectPage) {
-      return section === (location.pathname.startsWith('/funnel/') ? 'funnels' : 'projects')
+      return section === 'projects'
     }
 
-    return activeHash === `#${section}`
+    return visibleSection === section
   }
 
   const navClass = (section: string) =>
@@ -41,8 +69,8 @@ export default function Navbar() {
 
   return (
     <header className="portfolio-navbar-wrap" ref={navWrap}>
-      <nav className="portfolio-navbar" aria-label="Primary navigation">
-        <a className="portfolio-brand" href="/#home" onClick={closeMenu}>
+      <nav className="portfolio-navbar" aria-label="Primary navigation" onClick={e=>{if((e.target as Element).closest('a'))onNavigate()}}>
+        <Link className="portfolio-brand" to="/#home" onClick={onNavigate}>
           <span className="portfolio-avatar-shell">
             <img
               className="portfolio-avatar"
@@ -54,43 +82,39 @@ export default function Navbar() {
           <span className="portfolio-brand-copy">
             <span className="portfolio-brand-name">Charles Jacob Lat</span>
             <span className="portfolio-brand-role">
-              GHL Specialist · Automation · Web Dev · App Dev
+              Automation · GHL · Web & App Development
             </span>
           </span>
-        </a>
+        </Link>
 
         <div className="portfolio-nav-links">
-          <a className={navClass('home')} href="/#home">
+          <Link className={navClass('home')} aria-current={isActive('home') ? 'page' : undefined} to="/#home">
             Home
-          </a>
+          </Link>
 
-          <a className={navClass('about')} href="/#about">
+          <Link className={navClass('about')} aria-current={isActive('about') ? 'page' : undefined} to="/#about">
             About
-          </a>
+          </Link>
 
-          <a className={navClass('projects')} href="/#projects">
+          <Link className={navClass('projects')} aria-current={isActive('projects') ? 'page' : undefined} to="/work">
             Projects
-          </a>
+          </Link>
 
-          <a className={navClass('funnels')} href="/#funnels">
-            Funnels
-          </a>
+          <Link className={navClass('services')} aria-current={isActive('services') ? 'page' : undefined} to="/#services">
+            Services
+          </Link>
 
-          <a className={navClass('skills')} href="/#skills">
-            Skills
-          </a>
-
-          <a className={navClass('faqs')} href="/#faqs">
+          <Link className={navClass('faqs')} aria-current={isActive('faqs') ? 'page' : undefined} to="/#faqs">
             FAQs
-          </a>
+          </Link>
         </div>
 
-        <a className="portfolio-contact-link" href="/#contact">
+        <Link className={`portfolio-contact-link${isActive('contact') ? ' is-active' : ''}`} to="/#contact" aria-current={isActive('contact') ? 'page' : undefined}>
           Contact Me
           <span className="portfolio-contact-arrow" aria-hidden="true">
             ↗
           </span>
-        </a>
+        </Link>
 
         <button
           className="portfolio-mobile-toggle"
@@ -107,32 +131,30 @@ export default function Navbar() {
         className={`portfolio-mobile-menu${menuOpen ? ' is-open' : ''}`}
         aria-hidden={!menuOpen}
       >
-        <a href="/#home" onClick={closeMenu}>
+        <Link to="/#home" onClick={onNavigate} className={navClass('home')} aria-current={isActive('home') ? 'page' : undefined}>
           Home
-        </a>
-        <a href="/#about" onClick={closeMenu}>
+        </Link>
+        <Link to="/#about" onClick={onNavigate} className={navClass('about')} aria-current={isActive('about') ? 'page' : undefined}>
           About
-        </a>
-        <a href="/#projects" onClick={closeMenu}>
+        </Link>
+        <Link to="/work" onClick={onNavigate} className={navClass('projects')} aria-current={isActive('projects') ? 'page' : undefined}>
           Projects
-        </a>
-        <a href="/#funnels" onClick={closeMenu}>
-          Funnels
-        </a>
-        <a href="/#skills" onClick={closeMenu}>
-          Skills
-        </a>
-        <a href="/#faqs" onClick={closeMenu}>
+        </Link>
+        <Link to="/#services" onClick={onNavigate} className={navClass('services')} aria-current={isActive('services') ? 'page' : undefined}>
+          Services
+        </Link>
+        <Link to="/#faqs" onClick={onNavigate} className={navClass('faqs')} aria-current={isActive('faqs') ? 'page' : undefined}>
           FAQs
-        </a>
+        </Link>
 
-        <a
-          className="portfolio-mobile-contact"
-          href="/#contact"
-          onClick={closeMenu}
+        <Link
+          className={`portfolio-mobile-contact${isActive('contact') ? ' is-active' : ''}`}
+          aria-current={isActive('contact') ? 'page' : undefined}
+          to="/#contact"
+          onClick={onNavigate}
         >
           Contact Me ↗
-        </a>
+        </Link>
       </div>
     </header>
   )

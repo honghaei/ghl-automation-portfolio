@@ -33,11 +33,11 @@ export default function ProjectScrollMotion() {
         '.fd-evidence-selector, .fd-workflow-chapter-head, .fd-workflow-chapter-info, ' +
         '.fd-workflow-chapter-screens, .fd-communication-stages, .fd-delivery-evidence, ' +
         '.fd-verification-note, .fd-closing-card'
+    } else if (pathname === '/project/supportflow') {
+      selector = '.sf-back, .sf-hero-copy, .sf-hero-visual, .sf-reveal'
     } else if (pathname === '/') {
-      selector = '.portfolio-hero-copy, .portfolio-focus-card, .portfolio-ghl-head, ' +
-        '.portfolio-ghl-flagship, .portfolio-ghl-card--support, .portfolio-funnel-heading, ' +
-        '.portfolio-funnel-grid > *, .portfolio-section-head, .portfolio-project-grid > *, ' +
-        '.portfolio-about-copy, .portfolio-skills-grid > *, .portfolio-faq-shell, .portfolio-contact-panel'
+      selector = '.portfolio-hero-copy, .studio-mascot-stage, .studio-tour-toggle, ' +
+        '.studio-section-intro, .studio-service-panel, .studio-work-mosaic > *, .studio-about-portrait, .studio-capabilities, .studio-faq-list, .studio-contact-form'
     } else if (pathname.startsWith('/funnel/')) {
       selector = '.funnel-case-hero-copy, .funnel-case-hero-art, .funnel-case-proof-row > div, ' +
         '.funnel-case-section-title, .funnel-case-brief-grid > article, .funnel-case-journey-step'
@@ -63,9 +63,12 @@ export default function ProjectScrollMotion() {
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        entry.target.classList.toggle('portfolio-motion-visible', entry.isIntersecting)
+        if (pathname === '/') {
+          if (entry.isIntersecting) { entry.target.classList.add('portfolio-motion-visible') }
+          else if (entry.boundingClientRect.top >= window.innerHeight) { entry.target.classList.remove('portfolio-motion-visible') }
+        } else entry.target.classList.toggle('portfolio-motion-visible', entry.isIntersecting)
       })
-    }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' })
+    }, { threshold: 0.04, rootMargin: '0px 0px 0px 0px' })
 
     targets.forEach(node => observer.observe(node))
     return () => {

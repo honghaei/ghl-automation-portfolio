@@ -110,7 +110,7 @@ export default function FunnelCaseStudy() {
           <div><strong>03</strong><span>Connected funnel steps</span></div>
           <div><strong>GHL</strong><span>Native platform builder</span></div>
           <div><strong>Responsive</strong><span>Desktop and mobile</span></div>
-          <div><strong>Tested</strong><span>Sample journey verification</span></div>
+          <div><strong>CRM</strong><span>Customer acquisition journey</span></div>
         </div>
       </section>
 
@@ -128,10 +128,7 @@ export default function FunnelCaseStudy() {
       <section className="funnel-case-section funnel-case-section--process" id="funnel-experience">
         <div className="funnel-case-shell">
           <div className="funnel-case-section-title"><span className="funnel-case-eyebrow">02 / Journey architecture</span><h2>Three connected stages. <em>One clear direction.</em></h2><p>Each step is designed to earn the next action. Open the live pages to inspect the working demo—not only these screenshots.</p></div>
-          <ScrollProcessTimeline title={`${funnel.name} / Funnel journey`} steps={funnel.steps.map((step,i)=>({title:step,detail:story.captions[i] ?? 'A step in the visitor journey.',eyebrow:`FUNNEL STEP ${String(i+1).padStart(2,'0')}`}))} note="Use the original page links below to explore the actual saved funnel previews."/>
-          <nav className="funnel-case-journey" aria-label="Open the three funnel preview pages">
-            {funnel.steps.map((step, i) => <a href={urls[i]} key={step} target="_blank" rel="noopener noreferrer" className="funnel-case-journey-step"><span>{String(i + 1).padStart(2,'0')} / LIVE PAGE</span><h3>{step}</h3><p>{story.captions[i]}</p><b>Explore step ↗</b></a>)}
-          </nav>
+          <ScrollProcessTimeline title={`${funnel.name} / Funnel journey`} steps={funnel.steps.map((step,i)=>({title:step,detail:story.captions[i] ?? 'A step in the visitor journey.',eyebrow:`FUNNEL STEP ${String(i+1).padStart(2,'0')}`,href:urls[i]}))} note="Select a stage and explore its original saved funnel preview."/>
         </div>
       </section>
 

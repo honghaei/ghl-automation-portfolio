@@ -54,8 +54,7 @@ export default function GHLProjectCaseStudy({
           </a>
 
           <div className="ghl-case-badge-row">
-            <span className="ghl-case-badge">{project.badge}</span>
-            <span className="ghl-case-status">{project.status}</span>
+            <span className="ghl-case-badge">GoHighLevel &amp; CRM automation</span>
           </div>
 
           <h1 className="ghl-case-title">{project.title}</h1>
@@ -115,17 +114,17 @@ export default function GHLProjectCaseStudy({
           <section className="ghl-case-section" aria-labelledby="ghl-case-verification-title">
             <div className="ghl-case-shell">
               <div className="ghl-case-section-head">
-                <p className="ghl-case-kicker">Implementation Status</p>
-                <h2 id="ghl-case-verification-title">Verified work vs. remaining integration.</h2>
-                <p>What has been built and checked, without presenting unfinished booking capabilities as live.</p>
+                <p className="ghl-case-kicker">Capabilities &amp; deployment</p>
+                <h2 id="ghl-case-verification-title">What the system offers and how it can expand.</h2>
+                <p>Explore the core workflows and the additional integration needed for business deployment.</p>
               </div>
               <div className="ghl-case-verification-grid">
                 <article className="ghl-case-verification-panel">
-                  <h3><span aria-hidden="true">✓</span> Built &amp; evidenced</h3>
+                  <h3><span aria-hidden="true">✓</span> Core implementation</h3>
                   <ul>{project.verification.completed.map((item) => <li key={item}>{item}</li>)}</ul>
                 </article>
                 <article className="ghl-case-verification-panel ghl-case-verification-panel--pending">
-                  <h3><span aria-hidden="true">○</span> Not yet verified / operational</h3>
+                  <h3><span aria-hidden="true">○</span> Further integration</h3>
                   <ul>{project.verification.pending.map((item) => <li key={item}>{item}</li>)}</ul>
                 </article>
               </div>

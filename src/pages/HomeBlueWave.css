@@ -342,3 +342,68 @@ body:has(.app-shell) .portfolio-contact-link {
     will-change: auto;
   }
 }
+
+/* V16 — shared navy backdrop across every dark project section.
+   Keep cream sections, authentic screenshot backgrounds, artwork and semantic
+   status colors intact. Transparent full-width bands reveal the shared canvas. */
+html, body, #root {
+  background: #050e1c;
+}
+.app-shell :is(
+  .csq-section--tint, .csq-section--cta, .csq-proof-band,
+  .dev-section--surface, .dev-case-band,
+  .peng-section--tint, .funnel-case-section--process,
+  .funnel-case-section--work, .funnel-case-proof-band, .funnel-case-bottom,
+  .fd-impact-band, .lsp-impact, .portfolio-footer,
+  .ls-case-study, .velora-proof-strip,
+  .portfolio-ghl-section
+) {
+  background: transparent !important;
+}
+.app-shell .csq-hero::before {
+  background: radial-gradient(circle,rgba(37,131,220,.12),transparent 68%);
+}
+.app-shell :is(
+  .csq-hero-visual, .csq-problem-grid article, .csq-solution-banner,
+  .csq-journey-step, .csq-architecture-card, .csq-architecture-index,
+  .csq-stage, .csq-gallery-card, .csq-status-card, .csq-build-step,
+  .csq-audit-item, .csq-demo-panel, .csq-evidence-story-feature,
+  .fd-feature-evidence, .fd-email-delivery-proof, .fd-story-spotlight,
+  .fd-story-chapters, .fd-process-timeline, .fd-build-feature, .fd-build-list,
+  .fd-evidence-jump, .fd-evidence-showcase,
+  .dev-hero-visual, .dev-summary-panel, .dev-problem-grid article:first-child,
+  .dev-tech-grid article, .dev-showcase-thumb,
+  .lsp-workflow-item, .lsp-capability, .lsp-architecture > div,
+  .lsp-journey-story, .lsp-roadmap-index, .lsp-capability-selector,
+  .lsp-evidence-main, .lsp-evidence-tab, .lsp-live-invite,
+  .peng-signal, .peng-walkthrough, .funnel-case-hero-art, .funnel-case-scene,
+  .ghl-case-panel, .ghl-case-cta, .ghl-case-hero-media,
+  .ls-feature, .ls-main-evidence, .process-story-panel,
+  .velora-evidence-card, .velora-crm-evidence-main, .velora-crm-evidence-side,
+  .velora-crm-execution-card
+) {
+  background: linear-gradient(145deg,rgba(14,34,55,.91),rgba(7,21,37,.92)) !important;
+}
+/* These evidence layouts intentionally use transparent editorial panels. */
+.app-shell :is(.fd-evidence-explorer .fd-evidence-showcase,
+  .peng-case .peng-walkthrough.scroll-story,
+  .csq-page .csq-evidence-story-feature) { background: transparent !important; }
+.app-shell .fd-impact-lead {
+  background: radial-gradient(circle at 0 0,rgba(64,157,238,.13),transparent 70%);
+}
+.app-shell .fd-evidence-value-strip {
+  background: linear-gradient(90deg,rgba(55,147,224,.12),transparent);
+}
+.app-shell .lsp-capability-selector.is-active {
+  background: linear-gradient(125deg,rgba(28,91,148,.55),rgba(12,39,67,.75)) !important;
+}
+.app-shell :is(.csq-stage--current,.csq-audit-item--tested) {
+  background: linear-gradient(145deg,rgba(35,113,177,.25),rgba(7,21,37,.92)) !important;
+}
+.app-shell .portfolio-mobile-menu { background:#08182c; }
+.app-shell .portfolio-mobile-menu a:hover { background:rgba(66,190,255,.07); }
+.app-shell .portfolio-mobile-menu .portfolio-mobile-contact { background:linear-gradient(110deg,#087cf1,#14b9f3);color:white; }
+.app-shell .portfolio-mobile-menu .portfolio-mobile-contact:hover { background:#14a8ef; }
+.app-shell .project-case-flow .workflow-node {
+  background:linear-gradient(145deg,rgba(29,105,169,.15),rgba(7,21,37,.78));
+}
