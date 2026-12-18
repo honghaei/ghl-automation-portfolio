@@ -7,7 +7,7 @@ const palette: Record<NodeKind, string> = {
   start: '#67d9ed', process: '#67d9ed', decision: '#b5a4f5',
   success: '#6ce1b0', waiting: '#f1c47c', exception: '#f49ba5',
 }
-const kindLabel: Record<NodeKind, string> = {
+const defaultKindLabel: Record<NodeKind, string> = {
   start: 'Intake', process: 'Automation', decision: 'Decision',
   success: 'Outcome', waiting: 'Waiting / recovery', exception: 'Exception',
 }
@@ -15,7 +15,8 @@ const clamp = (n: number, low: number, high: number) => Math.max(low, Math.min(h
 type Camera = { cx: number; cy: number; scale: number }
 const speeds = [0.5, 1, 1.5, 2] as const
 
-export default function WorkflowExplorer({ model, hideStepArrows = false }: { model: WorkflowModel; hideStepArrows?: boolean }) {
+export default function WorkflowExplorer({ model, hideStepArrows = false, stageMedia, disclaimer }: { model: WorkflowModel; hideStepArrows?: boolean; stageMedia?:Record<string,{src:string;alt:string}>; disclaimer?:string }) {
+  const kindLabel={...defaultKindLabel,...model.kindLabels}
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const [scenarioId, setScenarioId] = useState(model.scenarios[0].id)
   const scenario = model.scenarios.find(s => s.id === scenarioId) ?? model.scenarios[0]
@@ -288,8 +289,9 @@ export default function WorkflowExplorer({ model, hideStepArrows = false }: { mo
         </dl>
         </>}
       </div>
+      {stageMedia?.[active.id] && <figure className="wf-stage-media"><a href={stageMedia[active.id].src} target="_blank" rel="noopener noreferrer"><img src={stageMedia[active.id].src} alt={stageMedia[active.id].alt} loading="lazy"/></a><figcaption>Actual SiteProof application capture · fictional demonstration data · open full image ↗</figcaption></figure>}
       <div className="wf-outcome"><span>{last&&!inspected&&!overviewMode?'Scenario outcome':'Expected outcome'}</span><p>{scenario.outcome}</p></div>
-      <p className="wf-disclaimer">Interactive simulation of {model.title}’s business logic. No live customer records, provider requests or emails are created.</p>
+      <p className="wf-disclaimer">{disclaimer ?? <>Interactive simulation of {model.title}’s business logic. No live customer records, provider requests or emails are created.</>}</p>
     </div>
   }
   return <div className="wf-explorer">

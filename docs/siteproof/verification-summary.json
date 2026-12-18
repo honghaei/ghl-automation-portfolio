@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-16",
+  "preview": "http://127.0.0.1:5177/project/siteproof",
+  "browser_passes": 19,
+  "browser_skips": 2,
+  "browser_failures": 0,
+  "legacy_regressions_passed": 32,
+  "distinct_passing_checks": 51,
+  "extra_mobile_retest_passed": 1,
+  "console_errors": 0,
+  "unhandled_errors": 0,
+  "standalone_api_requests": 0,
+  "screenshots": 15,
+  "original_screenshot_bytes": 1050966,
+  "optimized_screenshot_bytes": 653272,
+  "screenshot_saving_percent": 37.84,
+  "actual_native_zoom": [
+    90,
+    100,
+    125
+  ],
+  "published": false,
+  "standalone_source_changed": false
+}

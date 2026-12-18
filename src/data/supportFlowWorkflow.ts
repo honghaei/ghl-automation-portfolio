@@ -14,6 +14,7 @@ export type FlowScenario = {
   request: string; steps: FlowStep[]
 }
 export type WorkflowModel = {
+  kindLabels?: Partial<Record<NodeKind,string>>
   title: string; width: number; height: number; nodeWidth: number; nodeHeight: number
   nodes: FlowNode[]; edges: FlowEdge[]; scenarios: FlowScenario[]
   lanes?: { label: string; x: number; y: number; line: string }[]

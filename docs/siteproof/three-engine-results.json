@@ -1,0 +1,992 @@
+{
+  "config": {
+    "configFile": "C:\\Users\\CHOVY\\Documents\\ghl-automation-portfolio\\playwright.siteproof.config.cjs",
+    "rootDir": "C:/Users/CHOVY/Documents/ghl-automation-portfolio/tests",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/CHOVY/Documents/ghl-automation-portfolio/.local/siteproof-test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/CHOVY/Documents/ghl-automation-portfolio/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "siteproof.spec.cjs"
+        ],
+        "timeout": 150000
+      },
+      {
+        "outputDir": "C:/Users/CHOVY/Documents/ghl-automation-portfolio/.local/siteproof-test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "C:/Users/CHOVY/Documents/ghl-automation-portfolio/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "siteproof.spec.cjs"
+        ],
+        "timeout": 150000
+      },
+      {
+        "outputDir": "C:/Users/CHOVY/Documents/ghl-automation-portfolio/.local/siteproof-test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "C:/Users/CHOVY/Documents/ghl-automation-portfolio/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "siteproof.spec.cjs"
+        ],
+        "timeout": 150000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\CHOVY\\Documents\\ghl-automation-portfolio\\docs\\siteproof\\browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "runAgents": "none",
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.58.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "siteproof.spec.cjs",
+      "file": "siteproof.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Actual portal gallery: every captured view loads and opens its full image",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14020,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:40:55.183Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "audit",
+                      "contentType": "application/json",
+                      "body": "eyJlcnJvcnMiOltdLCJiYWQiOltdLCJhcGkiOltdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ac0f0bb6226f3e0e3fe-b177ffe0d0277d06f46c",
+          "file": "siteproof.spec.cjs",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "title": "Plan: selection, filters, empty state, pointer and keyboard pan, zoom and reset",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2624,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:41:09.386Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "audit",
+                      "contentType": "application/json",
+                      "body": "eyJlcnJvcnMiOltdLCJiYWQiOltdLCJhcGkiOltdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ac0f0bb6226f3e0e3fe-73996d99d4b2e0d5208f",
+          "file": "siteproof.spec.cjs",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "Readiness, architecture and engineering disclosure interactions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5090,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:41:12.025Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "audit",
+                      "contentType": "application/json",
+                      "body": "eyJlcnJvcnMiOltdLCJiYWQiOltdLCJhcGkiOltdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ac0f0bb6226f3e0e3fe-eb4ca3f8f3bb37db55af",
+          "file": "siteproof.spec.cjs",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "Workflow: twelve stages, both scenarios, screenshots, transport and expanded diagram",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4617,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:41:17.132Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "audit",
+                      "contentType": "application/json",
+                      "body": "eyJlcnJvcnMiOltdLCJiYWQiOltdLCJhcGkiOltdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ac0f0bb6226f3e0e3fe-435bfea23049841a2752",
+          "file": "siteproof.spec.cjs",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "Project archive, technology filters, navigation and existing project regression",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8313,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:41:21.768Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "audit",
+                      "contentType": "application/json",
+                      "body": "eyJlcnJvcnMiOltdLCJiYWQiOltdLCJhcGkiOltdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ac0f0bb6226f3e0e3fe-5daebc5b9a16dcadeb65",
+          "file": "siteproof.spec.cjs",
+          "line": 36,
+          "column": 1
+        },
+        {
+          "title": "Responsive geometry and reduced motion across desktop, tablet and mobile",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6922,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:41:30.099Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "audit",
+                      "contentType": "application/json",
+                      "body": "eyJlcnJvcnMiOltdLCJiYWQiOltdLCJhcGkiOltdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ac0f0bb6226f3e0e3fe-d80f13624666a3bb8ff5",
+          "file": "siteproof.spec.cjs",
+          "line": 41,
+          "column": 1
+        },
+        {
+          "title": "Actual native Chromium zoom 90, 100 and 125 percent",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3783,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:41:37.041Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "audit",
+                      "contentType": "application/json",
+                      "body": "eyJlcnJvcnMiOltdLCJiYWQiOltdLCJhcGkiOltdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ac0f0bb6226f3e0e3fe-7f209d0b32b3dfb078be",
+          "file": "siteproof.spec.cjs",
+          "line": 44,
+          "column": 1
+        },
+        {
+          "title": "Actual portal gallery: every captured view loads and opens its full image",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11564,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:41:43.059Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "audit",
+                      "contentType": "application/json",
+                      "body": "eyJlcnJvcnMiOltdLCJiYWQiOltdLCJhcGkiOltdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ac0f0bb6226f3e0e3fe-679324ccfd3b4296264b",
+          "file": "siteproof.spec.cjs",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "title": "Plan: selection, filters, empty state, pointer and keyboard pan, zoom and reset",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2379,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:41:55.448Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "audit",
+                      "contentType": "application/json",
+                      "body": "eyJlcnJvcnMiOltdLCJiYWQiOltdLCJhcGkiOltdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ac0f0bb6226f3e0e3fe-93f135f6c5e91fea2303",
+          "file": "siteproof.spec.cjs",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "Readiness, architecture and engineering disclosure interactions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4405,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:41:57.842Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "audit",
+                      "contentType": "application/json",
+                      "body": "eyJlcnJvcnMiOltdLCJiYWQiOltdLCJhcGkiOltdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ac0f0bb6226f3e0e3fe-0e77e598442a87c3f837",
+          "file": "siteproof.spec.cjs",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "Workflow: twelve stages, both scenarios, screenshots, transport and expanded diagram",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4777,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:42:02.260Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "audit",
+                      "contentType": "application/json",
+                      "body": "eyJlcnJvcnMiOltdLCJiYWQiOltdLCJhcGkiOltdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ac0f0bb6226f3e0e3fe-23e6f631f0bde17e83fe",
+          "file": "siteproof.spec.cjs",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "Project archive, technology filters, navigation and existing project regression",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9877,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:42:07.047Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "audit",
+                      "contentType": "application/json",
+                      "body": "eyJlcnJvcnMiOltdLCJiYWQiOltdLCJhcGkiOltdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ac0f0bb6226f3e0e3fe-3cadf774e557a5af1140",
+          "file": "siteproof.spec.cjs",
+          "line": 36,
+          "column": 1
+        },
+        {
+          "title": "Responsive geometry and reduced motion across desktop, tablet and mobile",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5589,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:42:16.940Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "audit",
+                      "contentType": "application/json",
+                      "body": "eyJlcnJvcnMiOltdLCJiYWQiOltdLCJhcGkiOltdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ac0f0bb6226f3e0e3fe-15f9b7e01208c7744080",
+          "file": "siteproof.spec.cjs",
+          "line": 41,
+          "column": 1
+        },
+        {
+          "title": "Actual native Chromium zoom 90, 100 and 125 percent",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "Native tab zoom uses Chromium extension API. Layout matrix covers all engines.",
+                  "location": {
+                    "file": "C:\\Users\\CHOVY\\Documents\\ghl-automation-portfolio\\tests\\siteproof.spec.cjs",
+                    "line": 45,
+                    "column": 7
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 35,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:42:22.550Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Native tab zoom uses Chromium extension API. Layout matrix covers all engines.",
+                      "location": {
+                        "file": "C:\\Users\\CHOVY\\Documents\\ghl-automation-portfolio\\tests\\siteproof.spec.cjs",
+                        "line": 45,
+                        "column": 7
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "audit",
+                      "contentType": "application/json",
+                      "body": "eyJlcnJvcnMiOltdLCJiYWQiOltdLCJhcGkiOltdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "4ac0f0bb6226f3e0e3fe-72b8d67b41a89a495718",
+          "file": "siteproof.spec.cjs",
+          "line": 44,
+          "column": 1
+        },
+        {
+          "title": "Actual portal gallery: every captured view loads and opens its full image",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 32129,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:42:25.454Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "audit",
+                      "contentType": "application/json",
+                      "body": "eyJlcnJvcnMiOltdLCJiYWQiOltdLCJhcGkiOltdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ac0f0bb6226f3e0e3fe-1bac1a8e41e947f22c77",
+          "file": "siteproof.spec.cjs",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "title": "Plan: selection, filters, empty state, pointer and keyboard pan, zoom and reset",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5852,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:42:57.713Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "audit",
+                      "contentType": "application/json",
+                      "body": "eyJlcnJvcnMiOltdLCJiYWQiOltdLCJhcGkiOltdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ac0f0bb6226f3e0e3fe-f20f89ed239758ff74bc",
+          "file": "siteproof.spec.cjs",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "Readiness, architecture and engineering disclosure interactions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16813,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:43:03.579Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "audit",
+                      "contentType": "application/json",
+                      "body": "eyJlcnJvcnMiOltdLCJiYWQiOltdLCJhcGkiOltdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ac0f0bb6226f3e0e3fe-8277f4a831d053d7f635",
+          "file": "siteproof.spec.cjs",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "Workflow: twelve stages, both scenarios, screenshots, transport and expanded diagram",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11970,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:43:20.408Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "audit",
+                      "contentType": "application/json",
+                      "body": "eyJlcnJvcnMiOltdLCJiYWQiOltdLCJhcGkiOltdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ac0f0bb6226f3e0e3fe-36c420606d8884cf51db",
+          "file": "siteproof.spec.cjs",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "Project archive, technology filters, navigation and existing project regression",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14246,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:43:32.394Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "audit",
+                      "contentType": "application/json",
+                      "body": "eyJlcnJvcnMiOltdLCJiYWQiOltdLCJhcGkiOltdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ac0f0bb6226f3e0e3fe-a7d05db6069f798c8071",
+          "file": "siteproof.spec.cjs",
+          "line": 36,
+          "column": 1
+        },
+        {
+          "title": "Responsive geometry and reduced motion across desktop, tablet and mobile",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11104,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:43:46.656Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "audit",
+                      "contentType": "application/json",
+                      "body": "eyJlcnJvcnMiOltdLCJiYWQiOltdLCJhcGkiOltdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ac0f0bb6226f3e0e3fe-9268283306191bcdea7b",
+          "file": "siteproof.spec.cjs",
+          "line": 41,
+          "column": 1
+        },
+        {
+          "title": "Actual native Chromium zoom 90, 100 and 125 percent",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "Native tab zoom uses Chromium extension API. Layout matrix covers all engines.",
+                  "location": {
+                    "file": "C:\\Users\\CHOVY\\Documents\\ghl-automation-portfolio\\tests\\siteproof.spec.cjs",
+                    "line": 45,
+                    "column": 7
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 37,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:43:57.786Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Native tab zoom uses Chromium extension API. Layout matrix covers all engines.",
+                      "location": {
+                        "file": "C:\\Users\\CHOVY\\Documents\\ghl-automation-portfolio\\tests\\siteproof.spec.cjs",
+                        "line": 45,
+                        "column": 7
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "audit",
+                      "contentType": "application/json",
+                      "body": "eyJlcnJvcnMiOltdLCJiYWQiOltdLCJhcGkiOltdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "4ac0f0bb6226f3e0e3fe-db1a30b80417c7e03a3f",
+          "file": "siteproof.spec.cjs",
+          "line": 44,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T04:40:53.240Z",
+    "duration": 184857.177,
+    "expected": 19,
+    "skipped": 2,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

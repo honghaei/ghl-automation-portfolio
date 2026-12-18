@@ -44,3 +44,7 @@ This project works well with Vercel or Netlify. Push it to GitHub, import the re
 - About Me section
 - Capabilities section
 - Contact section with email and WhatsApp links
+
+## SiteProof product showcase
+
+SiteProof is available at `/project/siteproof` (also `/projects/siteproof`) and in the development archive/technology filters. It combines actual Angular/Vue captures with clearly labelled, backend-independent React simulations. Run `npm run build`, then `npm run preview:siteproof` for a private preview at http://127.0.0.1:5177/project/siteproof . Run `npm run test:siteproof` for the three-engine checks. See [the integration report](docs/siteproof/INTEGRATION_REPORT.md) and [reviewed screenshots](docs/siteproof/SCREENSHOTS.html) for results, provenance and limitations.

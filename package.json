@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:siteproof": "playwright test -c playwright.siteproof.config.cjs",
+    "preview:siteproof": "vite preview --host 127.0.0.1 --port 5177 --strictPort"
   },
   "dependencies": {
     "framer-motion": "^11.11.17",
@@ -15,6 +17,7 @@
     "react-router-dom": "^6.28.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.58.2",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",

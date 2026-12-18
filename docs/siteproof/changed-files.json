@@ -1,0 +1,21 @@
+[
+  ".gitignore",
+  "README.md",
+  "package.json",
+  "package-lock.json",
+  "playwright.siteproof.config.cjs",
+  "src/data/projects.ts",
+  "src/data/portfolioWork.ts",
+  "src/data/siteproof.ts",
+  "src/data/supportFlowWorkflow.ts",
+  "src/pages/ProjectCaseStudy.tsx",
+  "src/pages/SiteProofShowcase.tsx",
+  "src/pages/SiteProofShowcase.css",
+  "src/pages/Home.tsx",
+  "src/pages/PortfolioArchive.tsx",
+  "src/pages/StudioPortfolio.css",
+  "src/components/workflow/WorkflowExplorer.tsx",
+  "tests/siteproof.spec.cjs",
+  "public/projects/siteproof/",
+  "docs/siteproof/"
+]

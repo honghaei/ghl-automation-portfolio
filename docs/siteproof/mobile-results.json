@@ -1,0 +1,152 @@
+{
+  "config": {
+    "configFile": "C:\\Users\\CHOVY\\Documents\\ghl-automation-portfolio\\playwright.siteproof.config.cjs",
+    "rootDir": "C:/Users/CHOVY/Documents/ghl-automation-portfolio/tests",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/CHOVY/Documents/ghl-automation-portfolio/.local/siteproof-test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/CHOVY/Documents/ghl-automation-portfolio/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "siteproof.spec.cjs"
+        ],
+        "timeout": 150000
+      },
+      {
+        "outputDir": "C:/Users/CHOVY/Documents/ghl-automation-portfolio/.local/siteproof-test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "C:/Users/CHOVY/Documents/ghl-automation-portfolio/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "siteproof.spec.cjs"
+        ],
+        "timeout": 150000
+      },
+      {
+        "outputDir": "C:/Users/CHOVY/Documents/ghl-automation-portfolio/.local/siteproof-test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "C:/Users/CHOVY/Documents/ghl-automation-portfolio/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "siteproof.spec.cjs"
+        ],
+        "timeout": 150000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\CHOVY\\Documents\\ghl-automation-portfolio\\docs\\siteproof\\browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "runAgents": "none",
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.58.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "siteproof.spec.cjs",
+      "file": "siteproof.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Responsive geometry and reduced motion across desktop, tablet and mobile",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7401,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:45:41.091Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "audit",
+                      "contentType": "application/json",
+                      "body": "eyJlcnJvcnMiOltdLCJiYWQiOltdLCJhcGkiOltdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ac0f0bb6226f3e0e3fe-d80f13624666a3bb8ff5",
+          "file": "siteproof.spec.cjs",
+          "line": 282,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T04:45:39.276Z",
+    "duration": 9480.42,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

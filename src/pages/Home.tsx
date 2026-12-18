@@ -28,7 +28,7 @@ const skills = [
   ['automation','AI & Workflow Automation','n8n, ElevenLabs, Python, APIs'],
   ['crm','GoHighLevel & CRM','Pipelines, workflows, lead management'],
   ['funnel','Funnels & Landing Pages','GoHighLevel, responsive interfaces'],
-  ['code','Web Development','React, TypeScript, Next.js, Laravel'],
+  ['code','Web Development','Angular, Vue.js, React, TypeScript, Next.js, Laravel'],
   ['code','App Development','React Native, Expo, AsyncStorage, RAG (Retrieval-Augmented Generation)'],
   ['automation','Data & Integrations','Google APIs, SQLite, Supabase, MySQL'],
 ]

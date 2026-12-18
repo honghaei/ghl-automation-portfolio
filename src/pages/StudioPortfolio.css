@@ -399,3 +399,5 @@
 
 .studio-archive .studio-archive-supportflow { background:#061424; }
 .studio-archive .studio-archive-supportflow img { object-fit:contain; object-position:center; }
+
+.studio-archive .studio-search select{font:inherit;color:#eaf5ff;background:#102b40;border:1px solid #45667b;border-radius:8px;padding:12px;min-height:46px;max-width:100%}.studio-archive .studio-archive-controls{flex-wrap:wrap}

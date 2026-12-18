@@ -1,0 +1,107 @@
+[
+  {
+    "source": "artifacts/uat-2026-12-15/screenshots/portfolio/01-angular-dashboard.png",
+    "asset": "public/projects/siteproof/01-angular-dashboard.webp",
+    "source_sha256": "a165f39841ad3451276bb23e789033bed9323729cb699940422e333decf9f915",
+    "original_bytes": 102924,
+    "optimized_bytes": 54744
+  },
+  {
+    "source": "artifacts/uat-2026-12-15/screenshots/portfolio/02-project-explorer.png",
+    "asset": "public/projects/siteproof/02-project-explorer.webp",
+    "source_sha256": "42c1d2d421fce01e3e2d96d966ee0c93b1cf7f3938e34933f4837872a86f6651",
+    "original_bytes": 78665,
+    "optimized_bytes": 48658
+  },
+  {
+    "source": "artifacts/uat-2026-12-15/screenshots/portfolio/03-interactive-floor-plan.png",
+    "asset": "public/projects/siteproof/03-interactive-floor-plan.webp",
+    "source_sha256": "1d56211bb7601d8f1a8c622c24af71f306292fd4a65155c310eafcc96ba35d85",
+    "original_bytes": 102129,
+    "optimized_bytes": 56256
+  },
+  {
+    "source": "artifacts/uat-2026-12-15/screenshots/portfolio/04-defect-details.png",
+    "asset": "public/projects/siteproof/04-defect-details.webp",
+    "source_sha256": "1fcc234ed4ee767049a074c6ab637e443cb5b4edcf2d4b89b7e0832f9623d9b3",
+    "original_bytes": 88055,
+    "optimized_bytes": 57684
+  },
+  {
+    "source": "artifacts/uat-2026-12-15/screenshots/portfolio/05-contractor-assignment.png",
+    "asset": "public/projects/siteproof/05-contractor-assignment.webp",
+    "source_sha256": "293f7693e8429dea259f0f711b255a692329cd92d3afd37701839796d6a50f7c",
+    "original_bytes": 85379,
+    "optimized_bytes": 55562
+  },
+  {
+    "source": "artifacts/uat-2026-12-15/screenshots/portfolio/06-verification-center.png",
+    "asset": "public/projects/siteproof/06-verification-center.webp",
+    "source_sha256": "d3f9448163e00d2f4ba071db52129170ac9ffb5aba1979cd11b6181d232d9a42",
+    "original_bytes": 83985,
+    "optimized_bytes": 50106
+  },
+  {
+    "source": "artifacts/uat-2026-12-15/screenshots/portfolio/07-before-and-after-evidence.png",
+    "asset": "public/projects/siteproof/07-before-and-after-evidence.webp",
+    "source_sha256": "049332324fecd7d809efe7ef8a94e8701a09c46e2784ee7ae18aff68d52db7c7",
+    "original_bytes": 96057,
+    "optimized_bytes": 64888
+  },
+  {
+    "source": "artifacts/uat-2026-12-15/screenshots/portfolio/08-turnover-readiness.png",
+    "asset": "public/projects/siteproof/08-turnover-readiness.webp",
+    "source_sha256": "d8686bb2f40ca3c180ce2a4ebb1ea462a0a684e0765ab47d88bbba0a07f1e01d",
+    "original_bytes": 61933,
+    "optimized_bytes": 37338
+  },
+  {
+    "source": "artifacts/uat-2026-12-15/screenshots/portfolio/09-activity-history.png",
+    "asset": "public/projects/siteproof/09-activity-history.webp",
+    "source_sha256": "eb9cae1b466b6f401e5f33b77e0fdaf9ed3a7db609140dca342a030687021860",
+    "original_bytes": 101568,
+    "optimized_bytes": 70816
+  },
+  {
+    "source": "artifacts/uat-2026-12-15/screenshots/portfolio/10-administration.png",
+    "asset": "public/projects/siteproof/10-administration.webp",
+    "source_sha256": "9f3ec4984c4f3f2d10af1c870a942560dfa9cdc8395b3c32bb97f8483b975d9d",
+    "original_bytes": 65590,
+    "optimized_bytes": 42560
+  },
+  {
+    "source": "artifacts/uat-2026-12-15/screenshots/portfolio/11-field-dashboard.png",
+    "asset": "public/projects/siteproof/11-field-dashboard.webp",
+    "source_sha256": "d6f72339979b036f5b6375f0333280c5cab91f68ba437924712347e825c78db7",
+    "original_bytes": 39056,
+    "optimized_bytes": 23398
+  },
+  {
+    "source": "artifacts/uat-2026-12-15/screenshots/portfolio/12-mobile-defect-reporting.png",
+    "asset": "public/projects/siteproof/12-mobile-defect-reporting.webp",
+    "source_sha256": "4884f5cdb402f29fcaed91034b3f8a08eda6a6c0d6dfe193a7839ad7530b8301",
+    "original_bytes": 34516,
+    "optimized_bytes": 23746
+  },
+  {
+    "source": "artifacts/uat-2026-12-15/screenshots/portfolio/13-mobile-floor-plan.png",
+    "asset": "public/projects/siteproof/13-mobile-floor-plan.webp",
+    "source_sha256": "0539360dfafb2643deb98d5f1811f819559db5636ffffd3ee15da358a57d1696",
+    "original_bytes": 42473,
+    "optimized_bytes": 21354
+  },
+  {
+    "source": "artifacts/uat-2026-12-15/screenshots/portfolio/14-contractor-task-details.png",
+    "asset": "public/projects/siteproof/14-contractor-task-details.webp",
+    "source_sha256": "8a5865d65198600e7549244630bd6cbac77abee59d559bd67fa36d48336227f0",
+    "original_bytes": 34744,
+    "optimized_bytes": 23540
+  },
+  {
+    "source": "artifacts/uat-2026-12-15/screenshots/portfolio/15-repair-submission.png",
+    "asset": "public/projects/siteproof/15-repair-submission.webp",
+    "source_sha256": "6092c19f876c3199ede3ceede2eea9e0bc2f5a175660dbf59a96d74d27cd7b0b",
+    "original_bytes": 33892,
+    "optimized_bytes": 22622
+  }
+]

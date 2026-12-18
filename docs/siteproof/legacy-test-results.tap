@@ -1,0 +1,170 @@
+TAP version 13
+# Subtest: tour priority stops an active real controller and releasing never resumes narration
+ok 1 - tour priority stops an active real controller and releasing never resumes narration
+  ---
+  duration_ms: 3.7977
+  ...
+# Subtest: mounting a listener during tour playback immediately suppresses mascot audio
+ok 2 - mounting a listener during tour playback immediately suppresses mascot audio
+  ---
+  duration_ms: 0.5931
+  ...
+# Subtest: rapid tour play/pause notifications do not restart or overlap the mascot transport
+ok 3 - rapid tour play/pause notifications do not restart or overlap the mascot transport
+  ---
+  duration_ms: 0.5264
+  ...
+# Subtest: unsubscribed mascot receives no further tour events after route cleanup
+ok 4 - unsubscribed mascot receives no further tour events after route cleanup
+  ---
+  duration_ms: 0.8618
+  ...
+# Subtest: initial visual visit never calls play and follows the recording cue clock
+ok 5 - initial visual visit never calls play and follows the recording cue clock
+  ---
+  duration_ms: 2.7146
+  ...
+# Subtest: Voice on during silent intro calls play synchronously and resets everything to zero
+ok 6 - Voice on during silent intro calls play synchronously and resets everything to zero
+  ---
+  duration_ms: 1.1138
+  ...
+# Subtest: audio cues advance from media.currentTime, not wall time or caption estimates
+ok 7 - audio cues advance from media.currentTime, not wall time or caption estimates
+  ---
+  duration_ms: 0.7545
+  ...
+# Subtest: Voice on after completion restarts the full intro
+ok 8 - Voice on after completion restarts the full intro
+  ---
+  duration_ms: 0.5105
+  ...
+# Subtest: mute halfway stops media/mouth and lets silent visuals finish from that point
+ok 9 - mute halfway stops media/mouth and lets silent visuals finish from that point
+  ---
+  duration_ms: 1.372
+  ...
+# Subtest: ordinary scrolling/viewport events cannot cancel this transport
+ok 10 - ordinary scrolling/viewport events cannot cancel this transport
+  ---
+  duration_ms: 0.4712
+  ...
+# Subtest: inquiry is guarded during the entire intro
+ok 11 - inquiry is guarded during the entire intro
+  ---
+  duration_ms: 0.4523
+  ...
+# Subtest: inquiry uses its MP3, never overlaps intro, and repeated activation cannot restart it
+ok 12 - inquiry uses its MP3, never overlaps intro, and repeated activation cannot restart it
+  ---
+  duration_ms: 0.4953
+  ...
+# Subtest: inquiry cooldown blocks repeated hover after ending but allows a later activation
+ok 13 - inquiry cooldown blocks repeated hover after ending but allows a later activation
+  ---
+  duration_ms: 0.5875
+  ...
+# Subtest: Voice on in an open inquiry explicitly starts inquiry at zero, including after mute
+ok 14 - Voice on in an open inquiry explicitly starts inquiry at zero, including after mute
+  ---
+  duration_ms: 0.6567
+  ...
+# Subtest: late rejection from an interrupted play cannot cancel a newer playback
+ok 15 - late rejection from an interrupted play cannot cancel a newer playback
+  ---
+  duration_ms: 20.3658
+  ...
+# Subtest: autoplay denial has a visible retry error and never runs a speaking mouth
+ok 16 - autoplay denial has a visible retry error and never runs a speaking mouth
+  ---
+  duration_ms: 15.0334
+  ...
+# Subtest: missing/unsupported file error falls back to silent captions with retry
+ok 17 - missing/unsupported file error falls back to silent captions with retry
+  ---
+  duration_ms: 15.8485
+  ...
+# Subtest: buffering stops the mouth, preserves time, and resumes on playing
+ok 18 - buffering stops the mouth, preserves time, and resumes on playing
+  ---
+  duration_ms: 0.4425
+  ...
+# Subtest: OS/browser pause is reported and requires a fresh user activation
+ok 19 - OS/browser pause is reported and requires a fresh user activation
+  ---
+  duration_ms: 0.4141
+  ...
+# Subtest: rapid toggles keep one media instance, reset at zero, and never leave a stuck mouth
+ok 20 - rapid toggles keep one media instance, reset at zero, and never leave a stuck mouth
+  ---
+  duration_ms: 4.0125
+  ...
+# Subtest: unmount cancels audio and ignores pending promises/events
+ok 21 - unmount cancels audio and ignores pending promises/events
+  ---
+  duration_ms: 10.8621
+  ...
+# Subtest: amplitude data closes the mouth in real pauses and cue boundaries follow measured pauses
+ok 22 - amplitude data closes the mouth in real pauses and cue boundaries follow measured pauses
+  ---
+  duration_ms: 0.3074
+  ...
+# Subtest: automatic intro attempts exactly once and remains visually idle until real playback
+ok 23 - automatic intro attempts exactly once and remains visually idle until real playback
+  ---
+  duration_ms: 1.2401
+  ...
+# Subtest: blocked autoplay falls back to captions and retries only from an explicit action
+ok 24 - blocked autoplay falls back to captions and retries only from an explicit action
+  ---
+  duration_ms: 0.8617
+  ...
+# Subtest: manual playback and priority mute each supersede a pending automatic attempt
+ok 25 - manual playback and priority mute each supersede a pending automatic attempt
+  ---
+  duration_ms: 0.3467
+  ...
+# Subtest: approved script is preserved word for word
+ok 26 - approved script is preserved word for word
+  ---
+  duration_ms: 1.1844
+  ...
+# Subtest: inquiry cannot open at any initial introduction step, including idle
+ok 27 - inquiry cannot open at any initial introduction step, including idle
+  ---
+  duration_ms: 0.7489
+  ...
+# Subtest: sequence completes in the approved order and returns to idle
+ok 28 - sequence completes in the approved order and returns to idle
+  ---
+  duration_ms: 1.3946
+  ...
+# Subtest: after completion, inquiry is opt-in and can be dismissed
+ok 29 - after completion, inquiry is opt-in and can be dismissed
+  ---
+  duration_ms: 0.2332
+  ...
+# Subtest: duplicate start does not restart an active introduction
+ok 30 - duplicate start does not restart an active introduction
+  ---
+  duration_ms: 0.2793
+  ...
+# Subtest: caption fallback is within requested 10–20 second range
+ok 31 - caption fallback is within requested 10–20 second range
+  ---
+  duration_ms: 0.3339
+  ...
+# Subtest: mouth rig covers multiple shapes and punctuation rests
+ok 32 - mouth rig covers multiple shapes and punctuation rests
+  ---
+  duration_ms: 0.912
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 216.8176

@@ -1,0 +1,133 @@
+{
+  "homepageLoadsSiteProofChunk": false,
+  "localTimeToRenderedHeroMs": 248,
+  "conditions": "Single unthrottled local Chromium run; not a capacity benchmark",
+  "navigation": [
+    {
+      "name": "http://127.0.0.1:5177/project/siteproof",
+      "entryType": "navigation",
+      "startTime": 0,
+      "duration": 37.10000002384186,
+      "initiatorType": "navigation",
+      "deliveryType": "",
+      "nextHopProtocol": "http/1.1",
+      "renderBlockingStatus": "non-blocking",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 0.10000002384185791,
+      "domainLookupStart": 0.10000002384185791,
+      "domainLookupEnd": 0.10000002384185791,
+      "connectStart": 0.10000002384185791,
+      "secureConnectionStart": 0,
+      "connectEnd": 0.10000002384185791,
+      "requestStart": 0.9000000357627869,
+      "responseStart": 3.300000011920929,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 3.300000011920929,
+      "responseEnd": 3.600000023841858,
+      "transferSize": 824,
+      "encodedBodySize": 524,
+      "decodedBodySize": 524,
+      "responseStatus": 200,
+      "serverTiming": [],
+      "unloadEventStart": 19.5,
+      "unloadEventEnd": 19.5,
+      "domInteractive": 30.19999998807907,
+      "domContentLoadedEventStart": 33.80000001192093,
+      "domContentLoadedEventEnd": 33.90000003576279,
+      "domComplete": 37.10000002384186,
+      "loadEventStart": 37.10000002384186,
+      "loadEventEnd": 37.10000002384186,
+      "type": "navigate",
+      "redirectCount": 0,
+      "activationStart": 0,
+      "criticalCHRestart": 0,
+      "notRestoredReasons": null,
+      "confidence": {
+        "randomizedTriggerRate": 0.4994798,
+        "value": "high"
+      }
+    }
+  ],
+  "paint": [
+    {
+      "name": "first-paint",
+      "entryType": "paint",
+      "startTime": 96,
+      "duration": 0,
+      "paintTime": 63.90000003576279,
+      "presentationTime": 96
+    },
+    {
+      "name": "first-contentful-paint",
+      "entryType": "paint",
+      "startTime": 96,
+      "duration": 0,
+      "paintTime": 63.90000003576279,
+      "presentationTime": 96
+    }
+  ],
+  "resources": [
+    {
+      "name": "/assets/index-BxrdxtaF.js",
+      "bytes": 0,
+      "duration": 2.400000035762787
+    },
+    {
+      "name": "/assets/index-JnNO7aU7.css",
+      "bytes": 0,
+      "duration": 3.199999988079071
+    },
+    {
+      "name": "/css2",
+      "bytes": 631,
+      "duration": 0
+    },
+    {
+      "name": "/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2",
+      "bytes": 36932,
+      "duration": 0
+    },
+    {
+      "name": "/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2",
+      "bytes": 22288,
+      "duration": 0
+    },
+    {
+      "name": "/assets/charles-avatar-CQpOjlOs.png",
+      "bytes": 0,
+      "duration": 2.300000011920929
+    },
+    {
+      "name": "/assets/SiteProofShowcase-3KRoixui.js",
+      "bytes": 9836,
+      "duration": 4.800000011920929
+    },
+    {
+      "name": "/assets/SiteProofShowcase-AVNFVZZU.css",
+      "bytes": 2724,
+      "duration": 4.099999964237213
+    },
+    {
+      "name": "/projects/siteproof/01-angular-dashboard.webp",
+      "bytes": 54744,
+      "duration": 3.300000011920929
+    },
+    {
+      "name": "/projects/siteproof/11-field-dashboard.webp",
+      "bytes": 23398,
+      "duration": 3.5
+    },
+    {
+      "name": "/projects/siteproof/floorplan.svg",
+      "bytes": 1241,
+      "duration": 3.899999976158142
+    }
+  ]
+}

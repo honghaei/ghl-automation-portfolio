@@ -13,8 +13,10 @@ export default function PortfolioArchive() {
   const selected = categories.find(c => c.id === raw)
   const filter: CategoryId | 'all' = selected?.id ?? 'all'
   const [search, setSearch] = useState('')
+  const technology=params.get('technology')||'all'
+  const technologies=Array.from(new Set(portfolioWork.flatMap(p=>[...p.tools]))).sort()
   const reduce = useReducedMotion()
-  const items = portfolioWork.filter(p => (filter === 'all' || p.category === filter) && `${p.title} ${p.description} ${p.tools.join(' ')}`.toLowerCase().includes(search.trim().toLowerCase()))
+  const items = portfolioWork.filter(p => (filter === 'all' || p.category === filter) && (technology==='all'||p.tools.includes(technology)) && `${p.title} ${p.description} ${p.tools.join(' ')}`.toLowerCase().includes(search.trim().toLowerCase()))
   return <main className="studio-archive">
     <div className="portfolio-home-section">
       <Link to="/#projects" className="studio-text-link">← Back to portfolio</Link>
@@ -29,6 +31,7 @@ export default function PortfolioArchive() {
           {categories.map(c => <button key={c.id} type="button" aria-pressed={filter === c.id} onClick={() => setParams({ category: c.id })}>{c.short}</button>)}
         </div>
         <label className="studio-search"><span>Search work</span><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search projects…" type="search"/></label>
+        <label className="studio-search"><span>Technology</span><select aria-label="Filter by technology" value={technology} onChange={e=>{const next=new URLSearchParams(params);if(e.target.value==='all')next.delete('technology');else next.set('technology',e.target.value);setParams(next)}}><option value="all">All technologies</option>{technologies.map(t=><option key={t} value={t}>{t}</option>)}</select></label>
       </div>
       <p className="studio-archive-count" aria-live="polite">{items.length} {items.length === 1 ? 'project' : 'projects'}</p>
       <motion.div layout={!reduce} className="studio-archive-list">

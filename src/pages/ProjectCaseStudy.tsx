@@ -1,3 +1,5 @@
+import {lazy,Suspense} from 'react'
+const SiteProofShowcase=lazy(()=>import('./SiteProofShowcase'))
 import { Link, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import Workflow from '../components/Workflow'
@@ -30,6 +32,8 @@ export default function ProjectCaseStudy() {
       </main>
     )
   }
+
+  if (project.slug === 'siteproof') return <Suspense fallback={<main className="section container" role="status">Loading SiteProof…</main>}><SiteProofShowcase/></Suspense>
 
   if (project.slug === 'pengpeng-ai-expense-tracker') return <PengpengShowcase />
 

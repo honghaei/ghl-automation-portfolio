@@ -27,6 +27,7 @@ export type Project = {
 }
 
 export const projects: Project[] = [
+  {slug:'siteproof',title:'SiteProof',category:'Web Development',type:'Construction Inspection & Defect Management System',status:'Working local product',summary:'Connect field inspections, exact floor-plan locations, contractor repairs and independent engineer verification in one accountable handover workflow.',problem:'Scattered findings, unclear ownership and unverified repairs complicate handovers.',solution:'Angular management and Vue field portals share a FastAPI API, persistent SQLite records and protected evidence.',stack:['Angular','Vue.js','TypeScript','FastAPI','SQLite','REST APIs'],automations:['Role-aware workflow','Derived readiness','Safe retries'],workflow:['Report','Locate','Assign','Repair','Verify','Turnover'],screenshots:[],coverImage:'/projects/siteproof/01-angular-dashboard.webp',heroIcon:'/projects/siteproof/favicon.svg',evidenceLayout:'desktop'},
   {
     slug: 'pengpeng-ai-expense-tracker',
     title: 'Pengpeng — The Smart AI Expense Tracker',

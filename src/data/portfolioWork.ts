@@ -6,7 +6,7 @@ export const categories = [
   { id: 'crm', title: 'GHL Automation & CRM Systems', short: 'GoHighLevel & CRM', description: 'Lead management, customer journeys, sales pipelines and support workflows.', icon: 'crm', feature: 'flowdesk-support-ticketing-automation' },
   { id: 'funnels', title: 'Funnel Design & Conversion Systems', short: 'Funnels', description: 'Branded, responsive customer acquisition experiences, from first click to inquiry.', icon: 'funnel', feature: 'aura-skin-studio' },
   { id: 'automation', title: 'AI & Workflow Automation', short: 'AI & n8n', description: 'Connect applications, conversational AI and business operations through reliable workflows.', icon: 'automation', feature: 'dentalflow-ai' },
-  { id: 'development', title: 'Web & App Development', short: 'Development', description: 'Custom websites, business platforms, cross-platform mobile apps and local RAG (Retrieval-Augmented Generation).', icon: 'code', feature: 'leadsense-ai' },
+  { id: 'development', title: 'Web & App Development', short: 'Development', description: 'Angular and Vue.js business platforms, custom websites, cross-platform mobile apps and local RAG (Retrieval-Augmented Generation).', icon: 'code', feature: 'leadsense-ai' },
 ] as const
 
 export type CategoryId = typeof categories[number]['id']
