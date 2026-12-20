@@ -18,55 +18,88 @@ const proofStats = [
   {
     value: '08',
     label: 'Configured GHL workflows',
-    detail: 'Lifecycle logic covering ticket intake, routing, communication, and reopening.',
+    detail: 'Separate rules for intake, urgency, replies and closure review.',
   },
   {
     value: '05',
     label: 'Branded email templates',
-    detail: 'Structured customer-facing email communication for updates and follow-ups.',
+    detail: 'Agents can ask for missing details without rewriting routine messages.',
   },
   {
     value: '01',
     label: 'Unified support pipeline',
-    detail: 'A single CRM structure for intake, triage, progress, customer follow-up, and resolution.',
+    detail: 'Managers can scan new, urgent and waiting tickets in one view.',
   },
   {
     value: 'CRM',
-    label: 'Connected support operations',
-    detail: 'Intake, ticket creation and reply-aware handling in GoHighLevel.' ,
+    label: 'Ticket references',
+    detail: 'A ticket number gives agents and customers a shared reference.' ,
   },
 ]
 
 const storyCards = [
   {
-    heading: 'Project purpose',
-    body:
-      'I designed FlowDesk to bring support operations into one accountable GoHighLevel workspace. Every inquiry becomes a structured ticket with a clear reference, stage, and next action.',
+    heading: 'In a shared inbox',
+    body: 'A customer sends a second message about a billing issue. Two agents can start the same work while an urgent request waits behind newer emails.',
   },
   {
-    heading: 'Problem',
-    body:
-      'Support teams lose time when requests, statuses, customer responses, and follow-ups are scattered across separate inboxes and manual trackers. Ownership becomes difficult to trace.',
+    heading: 'With FlowDesk',
+    body: 'Intake checks for a matching open ticket first. Category tags help staff sort new work. Urgent tickets trigger an owner alert, and agents check replies against the right ticket.',
   },
   {
-    heading: 'How I solved it',
-    body:
-      'I built a unified support pipeline with ticket-specific fields, category-aware routing, workflow guards, coordinated status handling, and branded customer communications.',
-  },
-  {
-    heading: 'Why it matters',
-    body:
-      'The result is a coherent system design: customer intake, CRM records, communications, and evidence-backed workflow configuration are connected rather than treated as separate tasks.',
+    heading: 'What a support lead could gain',
+    body: 'Less sorting leaves more time for first replies and difficult cases. Before expanding the team, compare handling time, time to first human reply and the number of aging tickets at similar volumes.',
   },
 ]
+
+const example = { tickets: 100, minutes: 3, share: 80 }
+
+function duration(minutes: number) {
+  const hours = Math.floor(minutes / 60)
+  const remainder = minutes % 60
+  if (!hours) return `${remainder} min`
+  return remainder ? `${hours} h ${remainder} min` : `${hours} h`
+}
+
+function IntakeEstimate() {
+  const [inputs, setInputs] = useState(example)
+  const manual = inputs.tickets * inputs.minutes
+  const recovered = Math.round(manual * inputs.share / 100)
+
+  return <div className="fd-story-spotlight">
+    <span>01 / Illustrative estimate</span>
+    <h3>Time you could recover</h3>
+    <p>Adjust the example for your team. Count only time spent logging and sorting requests.</p>
+    <div className="fd-estimate">
+      {([
+        ['tickets', 'Daily requests', 500],
+        ['minutes', 'Minutes per request', 15],
+        ['share', 'Share of admin time avoided', 100],
+      ] as const).map(([key, label, max]) => (
+        <label key={key}>
+          {label}<strong aria-hidden="true">{inputs[key]}{key === 'share' && '%'}</strong>
+          <input type="range" min="0" max={max} value={inputs[key]}
+            aria-valuetext={key === 'share' ? `${inputs[key]}%` : undefined}
+            onChange={event => setInputs({ ...inputs, [key]: event.currentTarget.valueAsNumber })} />
+        </label>
+      ))}
+      <output aria-live="polite">
+        <strong>{duration(recovered)} available per day</strong>
+        {duration(manual)} of admin work today → {duration(manual - recovered)} remaining
+      </output>
+      <small>Rounded to the nearest minute. This models staff capacity. Actual time and payroll savings have not been measured.</small>
+      <button type="button" onClick={() => setInputs(example)}>Reset example</button>
+    </div>
+  </div>
+}
 
 const buildFeatures = [
   'Built in GoHighLevel with a dedicated support pipeline and ticket-specific data model.',
   'Structured custom fields for ticket number, category, support type, issue description, attachment URL, and resolution data.',
   'Eight distinct workflows for routing, stage logic, reminders, reply handling, and controlled reopen logic.',
   'Five branded email templates aligned to ticket lifecycle communication.',
-  'Screenshot evidence grouped by task so clients can inspect the actual implementation, not only the final pitch.',
-  'Operational thinking applied to CRM structure, not just front-end funnel design.',
+  'A reply to the information request alerts staff to check the exact ticket before changing its status.',
+  'Separate outcomes for an issue staff resolved and one closed after no response keep resolution reporting meaningful.',
 ]
 
 const crmProof: ProofCard[] = [
@@ -321,8 +354,8 @@ function EvidenceExplorer({ items, onOpen, layout = 'regular' }: {
 
 const workflowChapters = [
   {
-    no: '01', phase: 'Intake and classification', title: 'Every request starts with a traceable ticket.',
-    pitch: 'A CRM is valuable only when the first record is reliable. These builders establish the ticket and organize it for the right operational team.',
+    no: '01', phase: 'Intake and classification', title: 'Start with the right ticket.',
+    pitch: 'The router checks for an eligible open request. If a new ticket is needed, the next workflow gives it a reference and category.',
     items: workflowProof.slice(0, 2),
     results: ['Approved inquiry validation', 'Existing-ticket lookup', 'Native ticket reference and category routing'],
   },
@@ -339,7 +372,7 @@ const workflowChapters = [
     results: ['Reply-versus-timeout branch', '72/120-hour review checkpoints', 'Distinct resolution and abandonment rules'],
   },
   {
-    no: '04', phase: 'Reply review and reopening', title: 'Follow-up needs evidence, not guesses.',
+    no: '04', phase: 'Reply review and reopening', title: 'Review a reply before reopening.',
     pitch: 'Customer replies and post-closure activity require safeguards. This final pair captures workflow-specific responses and preserves a controlled review window.',
     items: workflowProof.slice(6, 8),
     results: ['Workflow-specific email reply detection', 'Internal review notifications', 'Seven-day reopen review checkpoint'],
@@ -413,13 +446,12 @@ export default function FlowDeskCaseStudy() {
 
         <div className="fd-hero-grid">
           <div className="fd-hero-copy">
-            <p className="fd-eyebrow">Flagship case study / built in GoHighLevel</p>
-            <h1>Support operations, built as a system.</h1>
+            <p className="fd-eyebrow">FlowDesk / GoHighLevel support desk</p>
+            <h1>Less sorting. More time for support.</h1>
             <p className="fd-lead">
-              FlowDesk is my flagship GoHighLevel build — a support ticketing and
-              automation system designed to turn incoming requests into structured CRM
-              records, route them through defined operational stages, and keep communication
-              consistent through branded, reply-aware workflows.
+              For small service teams already using GoHighLevel, a busy inbox can hide
+              urgent requests. FlowDesk turns inquiries into numbered tickets, flags
+              priority work and shows agents which conversations need attention.
             </p>
 
             <div className="fd-hero-pills">
@@ -439,8 +471,8 @@ export default function FlowDeskCaseStudy() {
             </div>
 
             <p className="fd-note">
-              Marketed as a portfolio system, but grounded in real build evidence: workflow
-              configuration, pipeline structure, branded communication, and execution logs.
+              Eight draft workflows. Controlled tests covered intake, email delivery
+              and reply alerts. Staff still decide when to close or reopen a case.
             </p>
           </div>
 
@@ -457,19 +489,19 @@ export default function FlowDeskCaseStudy() {
       <section className="fd-case-shell fd-stats-section">
         <div className="fd-section-heading">
           <p className="fd-section-kicker">Why this project matters</p>
-          <h2>A stronger signal for clients who need systems, not just pages.</h2>
+          <h2>Which customers are still waiting?</h2>
           <p>
-            FlowDesk positions me as someone who can work at the process level: designing
-            CRM structures, workflow logic, communication flows, and operational handling
-            inside GoHighLevel.
+            A support lead can check the board at shift change. An urgent issue needs
+            an agent now. A ticket waiting for information needs a different follow-up.
+            Keeping those queues separate can prevent a customer from waiting through another shift.
           </p>
         </div>
 
         <div className="fd-impact-band">
           <div className="fd-impact-lead">
-            <span>ONE CONNECTED OPERATION</span>
-            <strong>Built beyond the funnel.</strong>
-            <p>Ticket intake, pipeline records, email communication, and lifecycle decisions were designed to work together.</p>
+            <span>AT SHIFT CHANGE</span>
+            <strong>Pick up where the last agent left off.</strong>
+            <p>The ticket keeps the issue, stage and resolution together, so the next agent can get to the question without asking the customer to start over.</p>
           </div>
           <div className="fd-impact-metrics">
             {proofStats.map((stat) => (
@@ -484,19 +516,14 @@ export default function FlowDeskCaseStudy() {
 
       <section className="fd-case-shell fd-story-section">
         <div className="fd-section-heading fd-story-intro">
-          <p className="fd-section-kicker">From business problem to system design</p>
-          <h2>A support operation designed with intent.</h2>
-          <p>Rather than adding disconnected automations, I mapped the customer request, the internal decision points, and the evidence needed at each stage.</p>
+          <p className="fd-section-kicker">Support capacity</p>
+          <h2>How much time goes into triage?</h2>
+          <p>Daily requests × minutes per request × the share of work avoided. Compare the value of that time with setup and running costs.</p>
         </div>
         <div className="fd-story-editorial">
-          <div className="fd-story-spotlight">
-            <span>01 / {storyCards[0].heading}</span>
-            <h3>One place for every support request.</h3>
-            <p>{storyCards[0].body}</p>
-            <div className="fd-story-route"><span>REQUEST</span><b>→</b><span>TICKET</span><b>→</b><span>RESOLUTION</span></div>
-          </div>
+          <IntakeEstimate />
           <div className="fd-story-chapters">
-            {storyCards.slice(1).map((card, index) => (
+            {storyCards.map((card, index) => (
               <article className="fd-story-chapter" key={card.heading}>
                 <span>{String(index + 2).padStart(2, '0')}</span>
                 <div><h3>{card.heading}</h3><p>{card.body}</p></div>
@@ -511,9 +538,8 @@ export default function FlowDeskCaseStudy() {
           <p className="fd-section-kicker">How it works</p>
           <h2>How FlowDesk works</h2>
           <p>
-            The system was designed around a clear operational flow so support requests do
-            not stay as loose messages — they become manageable tickets with defined
-            handling logic.
+            Try a new ticket, a repeat request or a customer reply. The simulation shows
+            when GoHighLevel can act and when an agent needs to review the case.
           </p>
         </div>
 
@@ -533,8 +559,8 @@ export default function FlowDeskCaseStudy() {
         <div className="fd-build-editorial">
           <aside className="fd-build-feature">
             <span>TECHNICAL APPROACH</span>
-            <h3>One platform. Multiple operational layers.</h3>
-            <p>GoHighLevel connects the visible customer experience with the behind-the-scenes ticketing decisions.</p>
+            <h3>One ticket number ties the steps together.</h3>
+            <p>I used the native opportunity ID as the ticket reference. Staff can look up the record a customer mentions without maintaining a separate numbering system.</p>
             <div className="fd-build-feature-tags"><span>CRM</span><span>WORKFLOWS</span><span>EMAIL</span><span>VALIDATION</span></div>
           </aside>
           <ol className="fd-build-list">
@@ -551,7 +577,7 @@ export default function FlowDeskCaseStudy() {
       <section className="fd-case-shell fd-evidence-section" id="fd-evidence">
         <div className="fd-section-heading">
           <p className="fd-section-kicker">Inside the build / GoHighLevel evidence</p>
-          <h2>Not just a concept. Here is how the system is built.</h2>
+          <h2>Follow a ticket through GoHighLevel.</h2>
           <p>Explore the actual CRM structure, automation builders, email communications, and execution history. Each chapter explains the business responsibility behind the implementation.</p>
         </div>
 
@@ -565,7 +591,7 @@ export default function FlowDeskCaseStudy() {
         <section className="fd-evidence-chapter" id="fd-intake">
           <div className="fd-evidence-chapter-heading">
             <div><span>01 / CUSTOMER INTAKE AND OPERATIONS</span><h3>From a support inquiry to an organized CRM record.</h3></div>
-            <p>I designed the customer-facing intake and internal ticket structure together. A team receives clean request details rather than manually reconstructing issues from scattered messages.</p>
+            <p>The intake design asks for the issue, category and supporting details. The CRM screens show how an agent sees that information once a ticket exists.</p>
           </div>
           <div className="fd-crm-evidence-intro" aria-labelledby="fd-crm-evidence-title">
             <div className="fd-crm-evidence-intro-heading">
@@ -573,10 +599,7 @@ export default function FlowDeskCaseStudy() {
               <h3 id="fd-crm-evidence-title">Inside the CRM: <span>Pipeline design &amp; configuration.</span></h3>
             </div>
             <p className="fd-crm-evidence-intro-copy">
-              The four intake steps above explain how a support request becomes a ticket.
-              Next is a <strong>separate seven-screen walkthrough</strong> of the actual
-              GoHighLevel CRM — beginning with <strong>01 / Pipeline design</strong>.
-              The numbering below identifies CRM screenshots, not a restart of the intake process.
+              Start with the queue, then open a ticket to see the fields agents use to assess the problem. The last screens show how a resolution is recorded and the setup preserved.
             </p>
           </div>
           <EvidenceExplorer items={crmProof.filter(item => item.title !== 'Configured workflow list' && item.title !== 'Branded support request form')} onOpen={openProof} />
@@ -629,9 +652,9 @@ export default function FlowDeskCaseStudy() {
       <section className="fd-case-shell fd-closing-section">
         <div className="fd-closing-card">
           <div>
-            <p className="fd-section-kicker">Have a business process you want to automate?</p>
-            <h2>Need a system like FlowDesk for your business?</h2>
-            <p>Tell me what your team handles today, where the manual work happens, and what you want to improve. I can help design and build a GoHighLevel solution around your actual process — from CRM pipelines and forms to workflows, customer communication, and operational handoffs.</p>
+            <p className="fd-section-kicker">Your support queue</p>
+            <h2>Where do tickets get stuck?</h2>
+            <p>Share your daily volume, urgent categories and follow-up rules. I can map a pilot around one queue and compare sorting time and unanswered requests with your current process.</p>
           </div>
           <a className="fd-btn fd-btn--primary" href="mailto:latcharlesjacob@gmail.com?subject=GoHighLevel%20System%20Inquiry">
             Discuss your project ↗

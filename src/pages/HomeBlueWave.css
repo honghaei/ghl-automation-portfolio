@@ -266,6 +266,16 @@ body:has(.portfolio-home) .portfolio-contact-link {
   z-index: 1;
 }
 
+/* The support hero images slide in from beyond the phone viewport. */
+.app-shell > :is(.fd-case-page, .sf-case) {
+  overflow-x: clip;
+}
+
+/* Lift open screenshot viewers above the sticky navigation and its controls. */
+.app-shell > :is(.fd-case-page, .velora-case):has(.fd-lightbox, .velora-lightbox, .velora-crm-proof-backdrop) {
+  z-index: 1001;
+}
+
 /* Remove opaque backgrounds from page-level wrappers.
    Individual cards, screenshots and branded previews
    retain their own backgrounds. */

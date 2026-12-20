@@ -44,7 +44,10 @@ function ScrollToTop() {
       let savedY: number | null = null
 
       try {
-        if (window.sessionStorage.getItem(portfolioCaseVisitKey) === '1') {
+        // Explicit inquiries take priority over returning to a selected-work tile.
+        if (hash === '#contact') {
+          window.sessionStorage.removeItem(portfolioCaseVisitKey)
+        } else if (window.sessionStorage.getItem(portfolioCaseVisitKey) === '1') {
           const saved = window.sessionStorage.getItem(portfolioScrollKey)
           const parsed = saved
             ? JSON.parse(saved) as { scrollY?: number; source?: string }

@@ -7,7 +7,8 @@ export type GHLProject = {
   tools: string[]
   problem: string
   solution: string
-  workflow: string[]
+  workflow: (string | { title: string; detail: string })[]
+  pilot?: { title: string; prompt: string }
   screenshots: {
     title: string
     description: string
@@ -37,7 +38,7 @@ export const ghlProjects: GHLProject[] = [
     heroImage: '/projects/flowdesk/flowdesk-cover.webp',
     heroCaption: 'Conceptual project cover based on FlowDesk architecture. The case study below includes genuine GoHighLevel evidence.',
     description:
-      'A GoHighLevel-native support operations architecture combining structured ticket intake, eight lifecycle workflows, opportunity-based records, category routing, branded emails, and controlled reply handling.',
+      'Support teams using GoHighLevel can group repeat requests, flag urgent tickets and see which customers are waiting for a reply.',
     tools: ['GoHighLevel', 'CRM', 'Workflows', 'Support Operations'],
     problem:
       'Support requests scattered across emails and manual notes lack a dependable operational record, consistent customer communication, and clear ticket ownership.',
@@ -79,7 +80,7 @@ export const ghlProjects: GHLProject[] = [
     status: 'Featured Case Study',
     image: '/projects/velora/screenshots/01-funnel-pages/velora-landing-hero-editor.png',
     description:
-      'A three-page consultation funnel connected to a GoHighLevel CRM and six automation workflows. Connects lead qualification, consultation scheduling and follow-up.',
+      'Aesthetics coordinators can see who is ready to book and who already has a consultation, so they can focus follow-up on open inquiries.',
     tools: ['GoHighLevel', 'CRM', 'Funnels', 'Automation', 'Calendars'],
     problem:
       'Consultation inquiries, lead qualification, calendar bookings, and follow-ups are harder to coordinate when records and steps are disconnected.',
@@ -102,46 +103,30 @@ export const ghlProjects: GHLProject[] = [
   {
     slug: 'camera-rental-booking-automation',
     title: 'Camera Rental Booking & Automation System',
-    badge: 'Real Business / In Progress',
-    status: 'Featured',
-    description:
-      'A customer journey for a camera rental business covering inquiry, booking, availability, payment validation, reminders, pickup coordination, and post-rental follow-up.',
+    badge: 'Workflow concept / Camera rentals',
+    status: 'System Design',
+    description: 'A proposed GoHighLevel process for owner-run rental counters. Separating a request from a confirmed pickup could spare renters a wasted trip and staff a last-minute scramble for gear.',
     tools: ['GoHighLevel', 'Forms', 'Calendars', 'Pipelines'],
-    problem:
-      'Rental inquiries, booking details, availability, payment confirmation, and customer follow-up can become difficult to manage manually as bookings increase.',
-    solution:
-      'The system is designed to centralize the rental journey inside GoHighLevel, from lead capture and booking to payment validation, reminders, pickup coordination, and post-rental follow-up.',
+    problem: 'One employee agrees to a weekend pickup in chat while another is still waiting for the previous renter to return the kit. A deposit receipt alone cannot tell the team whether the camera is ready.',
+    solution: 'Keep requests pending until staff check the equipment calendar and payment evidence. Only approved reservations would receive pickup details, giving the counter a reliable list to prepare from.',
+    flowIntro: 'Walk through a proposed rental from the first message to the return. These are design decisions for a future build.',
     workflow: [
-      'Inquiry / Lead Capture',
-      'Booking Form',
-      'Availability Check',
-      'Payment Validation',
-      'Booking Confirmation',
-      'Pickup Reminder',
-      'Post-Rental Follow-Up',
+      { title: 'Inquiry', detail: 'A renter names the kit and rental dates. Staff record the request without promising inventory.' },
+      { title: 'Rental form', detail: 'Collect a pickup time and return plan. Ask for missing details before moving on.' },
+      { title: 'Availability', detail: 'Staff check the planned return and turnaround time. If the kit is unavailable, offer a different date or camera.' },
+      { title: 'Payment review', detail: 'The counter checks the agreed deposit against payment records. A mismatch keeps the request pending.' },
+      { title: 'Confirmation', detail: 'An employee confirms the reservation only after the checks pass and records who approved it.' },
+      { title: 'Pickup reminder', detail: 'A reminder would use the confirmed time and location. A cancellation should stop the reminder.' },
+      { title: 'Return', detail: 'After the equipment comes back, staff check its condition and follow up on missing items before making it available again.' },
     ],
+    evidenceNote: 'No live booking, payment or inventory integration is demonstrated here. The separate CSQUARED project shows a controlled intake test.',
     screenshots: [
-      {
-        title: 'Rental Funnel',
-        description:
-          'Show the customer-facing booking or inquiry flow.',
-      },
-      {
-        title: 'Booking Form',
-        description:
-          'Show the form used to collect renter details and booking information.',
-      },
-      {
-        title: 'Rental Pipeline',
-        description:
-          'Show how rental leads and bookings move through the CRM.',
-      },
-      {
-        title: 'Automation Workflow',
-        description:
-          'Show confirmation, reminder, and follow-up automation logic.',
-      },
+      { title: 'Complete requests', description: 'Count how often staff must contact a renter again for missing dates or equipment details.' },
+      { title: 'Availability checks', description: 'Review requests changed because a kit was still on hire or under inspection.' },
+      { title: 'Deposit exceptions', description: 'Check whether staff can find unresolved payments before confirming pickup.' },
+      { title: 'Pickup changes', description: 'Compare last-minute corrections per confirmed rental with the current chat process.' },
     ],
+    pilot: { title: 'What has to happen before pickup?', prompt: 'Share your turnaround times, deposit rules and handover checklist. I can design a pilot for one equipment category.' },
   },
 
   {
@@ -150,7 +135,7 @@ export const ghlProjects: GHLProject[] = [
     badge: 'Camera Rental CRM & Automation',
     status: 'GHL CRM & Workflow Design',
     description:
-      'I designed a camera-rental intake and operations system that organizes customer inquiries, centralizes CRM records, and helps rental teams reduce repetitive administrative work—from the initial request to a guarded internal review process.',
+      'Camera rental staff can review dates and handover details in one CRM record before promising gear or requesting a deposit.',
     tools: ['GoHighLevel', 'CRM', 'Guarded Workflows', 'Supabase'],
     image: '/projects/csquared/csquared-card-preview.webp',
     heroImage: '/projects/csquared/csquared-hero-showcase.webp',
@@ -304,45 +289,28 @@ export const ghlProjects: GHLProject[] = [
   {
     slug: 'b2b-agency-sales-pipeline',
     title: 'B2B Agency Sales Pipeline',
-    badge: 'Demo Project',
+    badge: 'Workflow concept / Agency sales',
     status: 'System Design',
-    description:
-      'A sales automation system for lead capture, discovery calls, proposals, follow-ups, and closed-won or closed-lost outcomes.',
+    description: 'A proposed pipeline for small B2B agencies where founders sell alongside client work. Each open proposal would have an owner and a next action so promising conversations are less likely to go quiet.',
     tools: ['GoHighLevel', 'Pipelines', 'Email', 'Automation'],
-    problem:
-      'Agency leads can stall between initial contact, discovery calls, proposals, and follow-ups when there is no structured sales process.',
-    solution:
-      'The system creates a clear sales journey with pipeline movement, automated follow-ups, booking logic, proposal stages, and closed-won or closed-lost outcomes.',
+    problem: 'A founder sends a proposal and returns to delivery work. The account manager assumes someone else followed up. By the next sales meeting, nobody remembers the buyer’s decision date.',
+    solution: 'Record the owner, buyer’s timeline and next step together. A due reminder would bring an unanswered proposal back to the seller, who decides whether to call, revise the scope or close the deal.',
+    flowIntro: 'Follow one proposed agency sale. A reply should pause scheduled outreach so the seller can address the buyer’s actual question.',
     workflow: [
-      'New Lead',
-      'Initial Contact',
-      'Discovery Call',
-      'Proposal Sent',
-      'Follow-Up',
-      'Closed Won',
-      'Closed Lost',
+      { title: 'New lead', detail: 'Capture the company, point of contact and service requested. Check for an existing opportunity before assigning an owner.' },
+      { title: 'First contact', detail: 'The owner reviews fit and offers a discovery call. If the brief falls outside the agency’s scope, record why and stop.' },
+      { title: 'Discovery call', detail: 'The buyer chooses a time. The seller records scope, budget and who will make the decision.' },
+      { title: 'Proposal sent', detail: 'Add the proposal date, owner and agreed review date so a teammate can cover the next conversation.' },
+      { title: 'Follow-up', detail: 'If the review date passes without a reply, remind the owner. A reply or changed timeline should pause the reminder.' },
+      { title: 'Decision', detail: 'Mark the deal won or lost. A win prompts a delivery handoff. A loss records the reason and ends sales reminders.' },
     ],
+    evidenceNote: 'This is a proposed process. A pilot would need to confirm reminder timing, reply handling and the handoff to delivery.',
     screenshots: [
-      {
-        title: 'Sales Pipeline',
-        description:
-          'Show the stages used to manage agency opportunities.',
-      },
-      {
-        title: 'Contact Workflow',
-        description:
-          'Show the automation after initial outreach.',
-      },
-      {
-        title: 'Booking Workflow',
-        description:
-          'Show the logic used when a lead books a discovery call.',
-      },
-      {
-        title: 'Proposal Follow-Up',
-        description:
-          'Show the reminder and closing logic after a proposal is sent.',
-      },
+      { title: 'Ownership', description: 'Count open proposals without a named seller or review date.' },
+      { title: 'First contact', description: 'Compare how long a new inquiry waits for a personal reply.' },
+      { title: 'Discovery', description: 'Check whether each completed call leaves the seller with an agreed next step.' },
+      { title: 'Proposal follow-up', description: 'Track overdue follow-ups and any reminders sent after a buyer responded.' },
     ],
+    pilot: { title: 'Where do your proposals stall?', prompt: 'Show me your sales stages and how you agree on the next contact date. I can tailor a pipeline to the way your team sells.' },
   },
 ]

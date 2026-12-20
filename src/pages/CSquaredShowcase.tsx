@@ -58,7 +58,7 @@ const engineering = [
   {
     index: '02', concern: 'THE BUSINESS PROBLEM / UNCLEAR RENTAL NEXT STEPS',
     title: 'Give staff a repeatable process',
-    approach: 'I configured separate pipelines for initial sales inquiries and rental operations, with stages covering application review, payment review and eventual fulfillment. The structure helps the business define who should act next without pretending all stages are automatic.',
+    approach: 'I separated inquiries from rental operations. Sales staff can see which applications need review, while the operations board is reserved for work such as handover and return.',
     outcome: 'A consistent operational map that can support delegation and reduce follow-up confusion.',
   },
   {
@@ -149,13 +149,13 @@ export default function CSquaredShowcase() {
             <div className="csq-hero-content">
               <div className="csq-eyebrow"><span className="csq-glow-dot" /> FEATURED CASE STUDY <span className="csq-eyebrow-divider">/</span> GOHIGHLEVEL × POSTGRESQL</div>
               <p className="csq-project-name">CSQUARED <span> / Camera Rental Systems</span></p>
-              <h1 id="csq-main-title">From rental inquiry to a <em>more organized operation.</em></h1>
-              <p className="csq-hero-lede">I designed a camera-rental intake and operations system to structure inquiries, centralize CRM records, and reduce repetitive administrative work. From branded rental pages to a guarded internal review workflow, every step has a clear purpose: help staff work with organized information and avoid premature booking decisions.</p>
+              <h1 id="csq-main-title">Camera rentals with <em>less back-and-forth.</em></h1>
+              <p className="csq-hero-lede">CSQUARED collects rental dates, duration and pickup or delivery preferences in one request. Your team can check availability and give renters a clear answer without digging through chat threads.</p>
               <div className="csq-action-row">
                 <a className="csq-button csq-button--primary" href="#journey">Explore the customer journey <span aria-hidden="true">↗</span></a>
                 <a className="csq-button csq-button--ghost" href="https://sites.leadconnectorhq.com/preview/TxW05UaeRCIABpcu6blp?notrack=true" target="_blank" rel="noopener noreferrer">Open funnel preview <span aria-hidden="true">↗</span></a>
               </div>
-              <p className="csq-hero-caveat"><span aria-hidden="true">●</span> Structured rental intake · Organized CRM pipelines · Human-reviewed decisions</p>
+              <p className="csq-hero-caveat"><span aria-hidden="true">●</span> One test inquiry reached staff review. No camera was reserved or payment taken.</p>
             </div>
             <div className="csq-hero-visual">
               <div className="csq-visual-toolbar"><span className="csq-visual-dots" aria-hidden="true">● ● ●</span><span>CSQUARED · project concept artwork</span><span className="csq-visual-label">SHOWCASE</span></div>
@@ -176,13 +176,13 @@ export default function CSquaredShowcase() {
         </section>
 
         <section className="csq-section csq-container" id="challenge">
-          <div className="csq-section-heading"><span className="csq-kicker">01 / THE BUSINESS PROBLEM</span><h2>Every inquiry contains decisions a simple form <span>cannot safely make.</span></h2><p>Camera rentals require more than capturing a phone number. A customer has to choose equipment, dates, timing, and handover logistics. The business needs a clear operating record before it can promise availability or accept payment.</p></div>
+          <div className="csq-section-heading"><span className="csq-kicker">01 / THE BUSINESS PROBLEM</span><h2>A request for Saturday <span>still needs a staff decision.</span></h2><p>The owner needs to know which kit, for how long and where the handover will happen. Each missing detail means another message before the shop can give a reliable answer.</p></div>
           <div className="csq-problem-grid">
             <article><div className="csq-icon">01</div><h3>Fragmented information</h3><p>Rental details spread across messages and forms are difficult to reconcile into one actionable customer request.</p></article>
             <article><div className="csq-icon">02</div><h3>Premature confirmation</h3><p>A form submission must not automatically mean a camera is available, a deposit is due, or a reservation exists.</p></article>
             <article><div className="csq-icon">03</div><h3>Unreliable record matching</h3><p>CRM events and form APIs may describe the same event with different IDs. Linking the wrong records can trigger the wrong actions.</p></article>
           </div>
-          <div className="csq-solution-banner"><span className="csq-solution-star" aria-hidden="true">✳</span><div><span className="csq-kicker">THE DESIGN PRINCIPLE</span><h3>Capture first. Verify identity. Act only when the evidence is trustworthy.</h3><p>That principle shaped the customer-facing pages, CRM stages, guarded workflow, and private database integration.</p></div></div>
+          <div className="csq-solution-banner"><span className="csq-solution-star" aria-hidden="true">✳</span><div><span className="csq-kicker">THE DESIGN PRINCIPLE</span><h3>Give staff a request they can check.</h3><p>The form records handover preferences. In the test, GoHighLevel created a review task linked to the inquiry. Staff still check identity, inventory and payment evidence.</p></div></div>
         </section>
 
         <section className="csq-section csq-container" id="build-process">
@@ -232,7 +232,7 @@ export default function CSquaredShowcase() {
         </section>
 
         <section className="csq-section csq-section--tint" id="decisions">
-          <div className="csq-container"><div className="csq-section-heading"><span className="csq-kicker">05 / REDUCING ADMIN WORK</span><h2>How the system <span>reduces manual work.</span></h2><p>The goal was to simplify daily rental operations: less information chasing, clearer handoffs, fewer accidental commitments, and a reliable process for the team.</p></div>
+          <div className="csq-container"><div className="csq-section-heading"><span className="csq-kicker">05 / REDUCING ADMIN WORK</span><h2>Where the shop <span>could save time.</span></h2><p>Compare a request handled in chat with a structured inquiry. Count how often staff have to ask again for the date, duration or meetup location before checking the kit.</p></div>
             <div className="csq-decisions">
               {engineering.map((item) => (
                 <article className="csq-decision" key={item.index}><span className="csq-decision-index">CASE {item.index}</span><div><p className="csq-decision-problem">{item.concern}</p><h3>{item.title}</h3><p>{item.approach}</p><div className="csq-decision-outcome"><strong>Business value</strong><span>{item.outcome}</span></div></div></article>
@@ -284,7 +284,7 @@ export default function CSquaredShowcase() {
         </section>
 
         <section className="csq-section csq-container" id="status">
-          <div className="csq-section-heading"><span className="csq-kicker">09 / PROJECT VALUE</span><h2>Proof over promises. <span>What works—and what's next.</span></h2><p>Here is what the CSQUARED build gives a camera-rental team: a clearer customer experience, organized CRM records, and a solid foundation for automating more of the rental operation.</p></div>
+          <div className="csq-section-heading"><span className="csq-kicker">09 / PROJECT VALUE</span><h2>What would improve <span>on a busy weekend?</span></h2><p>A shop owner could pilot Meetup requests first. Track time to a reliable availability answer alongside requests missing key details. Keep the inventory check with staff until live availability is connected.</p></div>
           <div className="csq-value-grid">
             {businessValue.map((item, index) => (
               <article className="csq-value-item" key={item.title}>
@@ -296,7 +296,7 @@ export default function CSquaredShowcase() {
         </section>
 
         <section className="csq-section csq-section--cta">
-          <div className="csq-container csq-bottom-cta"><div><span className="csq-kicker">LET'S BUILD SOMETHING RELIABLE</span><h2>Your business needs more than connected tools. <em>It needs a system you can trust.</em></h2><p>I build GoHighLevel funnels, CRM pipelines, operational workflows, and integration logic—with attention to how data moves, what happens on failure, and what should never run without approval.</p></div><a className="csq-button csq-button--primary" href="/#contact">Discuss your project <span aria-hidden="true">↗</span></a></div>
+          <div className="csq-container csq-bottom-cta"><div><span className="csq-kicker">YOUR RENTAL POLICIES</span><h2>When does your shop <em>commit the gear?</em></h2><p>Show me a typical request and the checks your team makes before accepting a deposit. I can adapt the form, review queue and approval rules around your pickup, delivery and return policies.</p></div><a className="csq-button csq-button--primary" href="/#contact">Discuss your project <span aria-hidden="true">↗</span></a></div>
         </section>
       </main>
     </div>

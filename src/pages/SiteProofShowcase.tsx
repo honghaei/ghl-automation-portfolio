@@ -564,9 +564,9 @@ export default function SiteProofShowcase() {
               Construction Inspection &amp; Defect Management System
             </p>
             <p>
-              From a leaking pipe on site to an engineer’s sign-off, SiteProof
-              connects the people, evidence and decisions behind a confident
-              handover.
+              For residential construction teams, one unverified repair can delay a
+              unit handover. SiteProof shows site managers where the defect is,
+              who must fix it and whether an engineer has signed off.
             </p>
             <div className="sp-actions">
               <a className="sp-primary" href="#sp-product">
@@ -628,23 +628,22 @@ export default function SiteProofShowcase() {
           </div>
           <div>
             <p>
-              When findings live across messages, photo folders and
-              spreadsheets, the team can lose the location, the owner or the
-              proof that a repair was checked. Closing a task is not the same as
-              verifying the work.
+              A contractor texts a photo of a repaired leak. Which unit is it in?
+              Has an engineer checked it? If the answers sit in separate chats
+              and spreadsheets, the handover meeting becomes a search for proof.
             </p>
             <p>
-              I built SiteProof to give each issue an exact location, an
-              accountable contractor, a repair deadline and an independent
-              engineer decision.
+              I linked each floor-plan marker to the contractor, deadline and repair
+              photos. An engineer can approve the fix or return it for rework.
+              The site manager can see what still blocks handover before scheduling a visit.
             </p>
             <div className="sp-outcomes">
               {[
-                ['Locate', 'A room and marker, not a vague description.'],
-                ['Own', 'Assigned work, deadlines and visible progress.'],
+                ['Locate', 'A room and pin guide the crew to the repair.'],
+                ['Own', 'A named contractor gives site leads someone to follow up with.'],
                 [
                   'Verify',
-                  'Preserved evidence and a defensible handover record.',
+                  'Each repair attempt stays on record for the next inspection.',
                 ],
               ].map(([a, b]) => (
                 <div key={a}>
@@ -752,9 +751,10 @@ export default function SiteProofShowcase() {
               <em>inspected and verified.</em>
             </h2>
             <p>
-              Try the actual business rule in this independent React simulator.
-              A completed inspection and zero unresolved blockers are both
-              required. Non-blocking observations can stay open.
+              Try a unit with no reported defects and an incomplete inspection.
+              It still needs a visit. Once inspected, the unit is ready only
+              when all blockers are cleared. Minor observations can stay open,
+              so the team can distinguish urgent repairs from later work.
             </p>
           </div>
           <Readiness />
@@ -810,16 +810,17 @@ export default function SiteProofShowcase() {
           </p>
         </section>
         <section className="sp-section sp-close">
-          <p className="sp-eyebrow">Build clarity into your operations</p>
+          <p className="sp-eyebrow">Planning a site pilot</p>
           <h2>
-            Less ambiguity.
+            Fewer repeat visits?
             <br />
-            <em>More accountable work.</em>
+            <em>Test it on one floor.</em>
           </h2>
           <p>
-            Need a quality workflow, field application or connected business
-            platform? I can adapt the same approach to your team’s roles,
-            evidence requirements and approval process.
+            I can adapt the floor plans, trade assignments and sign-off rules to
+            your project. Compare time spent locating defects and repeat trips for
+            missing evidence across similar units. Track rejected repairs separately
+            so quality checks stay visible.
           </p>
           <Link className="sp-primary" to="/#contact">
             Discuss your project ↗

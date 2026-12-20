@@ -27,7 +27,7 @@ export type Project = {
 }
 
 export const projects: Project[] = [
-  {slug:'siteproof',title:'SiteProof',category:'Web Development',type:'Construction Inspection & Defect Management System',status:'Working local product',summary:'Connect field inspections, exact floor-plan locations, contractor repairs and independent engineer verification in one accountable handover workflow.',problem:'Scattered findings, unclear ownership and unverified repairs complicate handovers.',solution:'Angular management and Vue field portals share a FastAPI API, persistent SQLite records and protected evidence.',stack:['Angular','Vue.js','TypeScript','FastAPI','SQLite','REST APIs'],automations:['Role-aware workflow','Derived readiness','Safe retries'],workflow:['Report','Locate','Assign','Repair','Verify','Turnover'],screenshots:[],coverImage:'/projects/siteproof/01-angular-dashboard.webp',heroIcon:'/projects/siteproof/favicon.svg',evidenceLayout:'desktop'},
+  {slug:'siteproof',title:'SiteProof',category:'Web Development',type:'Construction Inspection & Defect Management System',status:'Working local product',summary:'Construction managers can see which repairs still block handover, who owns them and whether an engineer has verified the fix.',problem:'Scattered findings, unclear ownership and unverified repairs complicate handovers.',solution:'Angular management and Vue field portals share a FastAPI API, persistent SQLite records and protected evidence.',stack:['Angular','Vue.js','TypeScript','FastAPI','SQLite','REST APIs'],automations:['Role-aware workflow','Derived readiness','Safe retries'],workflow:['Report','Locate','Assign','Repair','Verify','Turnover'],screenshots:[],coverImage:'/projects/siteproof/01-angular-dashboard.webp',heroIcon:'/projects/siteproof/favicon.svg',evidenceLayout:'desktop'},
   {
     slug: 'pengpeng-ai-expense-tracker',
     title: 'Pengpeng — The Smart AI Expense Tracker',
@@ -35,7 +35,7 @@ export const projects: Project[] = [
     type: 'React Native Mobile Application',
     status: 'Completed Mobile App',
     summary:
-      'Pengpeng is a smart personal finance companion that connects expense tracking, category budgets, bills, payday planning and savings goals with AI-style insights grounded in locally saved financial history.',
+      'People budgeting between paydays can compare wallet limits with bills due and ask about spending patterns in their saved records.',
     problem:
       'Most expense trackers record transactions but leave users to interpret the numbers themselves. Balances, wallet budgets, recurring bills, savings goals, and spending history can also become fragmented across different tools, making it harder to understand overall financial behavior.',
     solution:
@@ -137,11 +137,11 @@ export const projects: Project[] = [
     type: 'Full-Stack HR Management System',
     status: 'Completed Full-Stack Project',
     summary:
-      'A multi-company Human Resource Management System for centralizing employee records, attendance, leave review, departments, announcements, reporting, and HR administration across IParcel Plus, IPXpress, Swift, and Nagali.',
+      'HR teams supporting several companies can check attendance, review leave and export reports without rebuilding a roster in spreadsheets.',
     problem:
       'Managing employee records and day-to-day HR operations across multiple companies becomes difficult when attendance, leave requests, departments, announcements, and reporting are handled through separate or manual processes. HR needed one consistent workspace that could organize workforce data while still allowing company-specific filtering and administrative control.',
     solution:
-      'I built IParcel HRMS as a full-stack administrative system using React, TypeScript, Vite, PHP, and MySQL. The application centralizes employee CRUD, attendance logging, leave approvals, department management, company announcements, reports, and account settings in one responsive interface. A PHP backend connects the React frontend to MySQL, while searchable tables, filters, dashboard metrics, activity history, and export tools make daily HR work easier to manage.',
+      'An administrator filters the directory by company, checks the daily roster and looks up leave status. With reports drawn from the same records, HR can spend more of the review on exceptions and less on assembling files.',
     stack: [
       'React',
       'TypeScript',
@@ -246,11 +246,11 @@ export const projects: Project[] = [
     type: '3D Tourism Discovery Web Application',
     status: 'Completed & Live on Netlify',
     summary:
-      'A deployed 3D tourism discovery platform where visitors can explore Philippine provinces, discover curated attractions on an interactive map, view destination details and photo galleries, and save places to a personal wishlist.',
+      'Travelers can explore Philippine provinces on a 3D map and save nearby attractions without juggling articles, maps and separate lists.',
     problem:
       'Planning trips across the Philippines often means jumping between disconnected maps, travel articles, and photo collections. It can be difficult to understand where attractions are located, explore nearby provinces, or keep a practical shortlist of places to visit.',
     solution:
-      'I designed, developed, and deployed Lakbay using Next.js, React, TypeScript, CesiumJS, and Supabase. I combined a terrain-backed 3D view of the Philippines with province boundaries, location search, attraction pins, category filters, destination profiles, credited photo galleries, and a browser-persistent wishlist. I also built a structured destination-data pipeline with source tracking and review statuses so the public experience can distinguish curated attractions from unverified map data. GitHub and Netlify provide the production deployment workflow.',
+      'Selecting a province brings its attractions into focus. Visitors can open a place, check photos and directions, then save it to a wishlist. A local publisher can give lesser-known stops a place alongside familiar sights.',
     stack: [
       'Next.js 16',
       'React',
@@ -331,11 +331,11 @@ export const projects: Project[] = [
     type: 'Full-Stack Learning Management System',
     status: 'Academic management platform',
     summary:
-      'A role-based academic platform that combines registrar-verified enrollment, student and instructor workspaces, subject modules, file previews, learning progress, certificates, and messaging in one responsive system.',
+      'Schools can connect registrar approval to subject access so students find the right files and teachers spend less time resending them.',
     problem:
       'Academic learning tools can leave important tasks disconnected: validating enrollment eligibility, assigning the right subjects, sharing course materials, tracking module completion, and issuing certificates. Students and instructors need clear, purpose-built experiences rather than relying on a single generic dashboard.',
     solution:
-      'I developed CampusFlow as a role-based academic enrollment and learning management platform using Laravel, PHP, Blade, and MySQL. I implemented registrar-verified placement, connected approved enrollment to subject access, and developed learning modules that let instructors publish materials while students preview, download, and track completion. I created student and instructor dashboards, integrated certificate management and in-app messaging, and refined the experience for desktop and mobile. I tested the end-to-end student and instructor journeys in a separate local environment with realistic fictional academic records, without affecting the shared project.',
+      'An approved placement determines which section a student can join. Teachers publish each file under its subject and students can preview it there. That gives the class one place to return to when a link goes missing.',
     stack: [
       'Laravel',
       'PHP',

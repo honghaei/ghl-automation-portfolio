@@ -40,7 +40,7 @@ const capabilities = [
   },
   {
     no: '06',
-    title: 'Full-Stack Production Deployment',
+    title: 'Research Workspace Deployment',
     body: 'A responsive Next.js web application backed by FastAPI, deployed through Netlify and Render with guarded public inference routes.',
   },
 ]
@@ -82,23 +82,19 @@ export default function LeadSenseCaseStudy() {
 
         <section className="lsp-hero">
           <div className="lsp-hero-copy">
-            <div className="lsp-eyebrow">AI &amp; ML ENGINEERING / CASE STUDY</div>
+            <div className="lsp-eyebrow">E-COMMERCE / PURCHASE INTENT RESEARCH</div>
             <h1>LeadSense <span>AI.</span></h1>
-            <h2>From historical data to a live, evidence-backed machine learning product.</h2>
+            <h2>Can shopping sessions reveal purchase intent?</h2>
             <p className="lsp-lead">
-              I built LeadSense AI to demonstrate what it takes to move beyond
-              an experimental model and engineer the full product around it.
-              Starting with real, imbalanced e-commerce session data, I
-              developed the research pipeline, validated its performance,
-              built the Python API, and delivered an interactive web workspace
-              that makes complex machine learning results understandable.
+              An online retailer considering targeted offers needs to know if its
+              data can distinguish likely buyers from casual browsers. I built
+              LeadSense AI so analysts can compare a model with a simple baseline
+              before investing in a targeting pilot.
             </p>
             <p className="lsp-lead-secondary">
-              Visitors can try the interactive research workspace themselves:
-              explore real session records, enter sample session data, and
-              validate inputs through the connected application. The product
-              is ready to demonstrate model research and input handling;
-              public prediction scores remain disabled until release checks are complete.
+              Explore historical sessions, check a sample CSV and inspect the
+              evaluation. Individual and batch predictions remain disabled
+              pending validation on independent data.
             </p>
             <div className="lsp-tags">
               {['Python','FastAPI','scikit-learn','Next.js','TypeScript','Netlify','Render'].map(t =>
@@ -107,15 +103,15 @@ export default function LeadSenseCaseStudy() {
             </div>
             <div className="lsp-actions">
               <a className="lsp-primary" href={liveUrl} target="_blank" rel="noopener noreferrer">
-                Try the Interactive Workspace {'\u2197'}
+                Explore shopping sessions {'\u2197'}
               </a>
               <a className="lsp-secondary" href="#engineering">
-                See How I Built It &darr;
+                See how I built it &darr;
               </a>
             </div>
             <div className="lsp-live-invite">
-              <strong>Try it yourself — without creating an account.</strong>
-              <p>Open the live workspace to examine model results, explore shopping sessions, and test the input-validation experience. Individual purchase predictions are intentionally not public yet.</p>
+              <strong>Try a file before planning an integration.</strong>
+              <p>Check whether sample session data matches the eight expected inputs. The validator flags missing or unexpected columns so analysts can spot data issues early.</p>
               <a href={liveUrl} target="_blank" rel="noopener noreferrer">Launch the research demo ↗</a>
             </div>
           </div>
@@ -143,19 +139,20 @@ export default function LeadSenseCaseStudy() {
 
         <section className="lsp-impact">
           <div>
-            <span className="lsp-eyebrow">THE ENGINEERING VALUE</span>
-            <h2>More than a trained model.</h2>
+            <span className="lsp-eyebrow">THE INVESTMENT DECISION</span>
+            <h2>Is the signal worth a pilot?</h2>
             <p>
-              LeadSense AI showcases my ability to own an AI application
-              from research to release: analyzing data, building and testing
-              the backend, designing the user experience, resolving deployment
-              issues and documenting what the system can genuinely prove.
+              A sitewide purchase rate gives every visit the same starting point.
+              In the historical test, 31.45% of sessions in the highest-ranked
+              tenth ended in a purchase, compared with 15.49% across the test set.
+              That difference suggests a segment to investigate. Only a controlled
+              experiment could tell a retailer whether an offer changes buying behavior.
             </p>
           </div>
           <div className="lsp-impact-highlights">
-            <strong>End-to-end ownership</strong>
-            <strong>Full-stack ML engineering</strong>
-            <strong>Research-backed development</strong>
+            <strong>Compare with a baseline</strong>
+            <strong>Check unseen sessions</strong>
+            <strong>Validate on store data</strong>
           </div>
         </section>
 
@@ -163,11 +160,13 @@ export default function LeadSenseCaseStudy() {
           <div className="lsp-section-heading">
             <div>
               <span className="lsp-eyebrow">MODEL EVALUATION</span>
-              <h2>Performance backed by real evaluation.</h2>
+              <h2>How well did the model rank visits?</h2>
             </div>
             <p>
-              These are genuine results from historical research, not fictional
-              sales predictions, simulated customers or claimed production outcomes.
+              I held back 1,233 sessions for a final test. Higher ROC-AUC and
+              average precision indicate better ranking. A lower Brier score
+              means smaller probability errors. These figures measure the
+              model on historical data only.
             </p>
           </div>
           <div className="lsp-metric-grid">
@@ -190,7 +189,7 @@ export default function LeadSenseCaseStudy() {
           <div className="lsp-section-heading">
             <div>
               <span className="lsp-eyebrow">THE BUILD</span>
-              <h2>One product. Multiple engineering disciplines.</h2>
+              <h2>From shopping data to a research workspace.</h2>
             </div>
             <p>
               I connected the research process to a real, usable application
@@ -304,10 +303,10 @@ export default function LeadSenseCaseStudy() {
                 are not publicly released.
               </p>
               <p>
-                The research model remains a candidate pending external
-                validation and further production-readiness review.
-                This boundary is an intentional engineering safeguard,
-                not an indication that the web application is offline.
+                For a retailer, I would first check data quality and re-evaluate
+                the model on recent store traffic. If it holds up, a pilot can
+                compare incremental purchases and margin after discounts against
+                a control group.
               </p>
             </article>
           </div>
@@ -315,14 +314,16 @@ export default function LeadSenseCaseStudy() {
 
         <section className="lsp-footer-cta">
           <span className="lsp-eyebrow">EXPLORE THE WORK</span>
-          <h2>See the complete research workspace in action.</h2>
+          <h2>Would this work with your store data?</h2>
           <p>
-            Explore the data, model insights, validation tools and documentation
-            in the publicly deployed LeadSense AI application.
+            Explore the evaluation and supported inputs, or share the decision you want to test. I can scope a validation study around your traffic and costs.
           </p>
-          <a className="lsp-primary" href={liveUrl} target="_blank" rel="noopener noreferrer">
-            Open LeadSense AI {'\u2197'}
-          </a>
+          <div className="lsp-actions" style={{ justifyContent: 'center' }}>
+            <a className="lsp-primary" href={liveUrl} target="_blank" rel="noopener noreferrer">
+              Open LeadSense AI {'\u2197'}
+            </a>
+            <Link className="lsp-secondary" to="/#contact">Discuss a pilot ↗</Link>
+          </div>
         </section>
       </div>
     </main>

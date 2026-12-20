@@ -8,7 +8,7 @@ export default function Footer(){
     <div className="portfolio-footer-inner">
       <div className="studio-footer-top"><span className="studio-footer-kicker">07 / CONNECT</span><Link to="/#home" className="studio-footer-back">Back to top ↑</Link></div>
       <div className="portfolio-footer-main">
-        <div className="portfolio-footer-brand"><h2>Charles Jacob Lat<span>.</span></h2><p>Independent developer turning ideas into working software, from connected systems to custom digital experiences.</p><span className="portfolio-footer-role">AI · Automation · Software Development</span></div>
+        <div className="portfolio-footer-brand"><h2>Charles Jacob Lat<span>.</span></h2><p>I build web and mobile apps and connect the tools teams use to manage inquiries, bookings and day-to-day work.</p><span className="portfolio-footer-role">Full Stack Development · Systems · AI Automation</span></div>
         <div className="portfolio-footer-group"><h3>Explore</h3><div className="portfolio-footer-links"><Link to="/#services">Services</Link><Link to="/work">Project archive</Link><Link to="/#about">About &amp; skills</Link><Link to="/#faqs">FAQs</Link></div></div>
         <div className="portfolio-footer-group"><h3>Get in touch</h3><div className="portfolio-footer-links"><a href={`mailto:${contactEmail}`}>Email ↗</a><a href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="https://github.com/honghaei" target="_blank" rel="noopener noreferrer">GitHub ↗</a><Link to="/#contact">Project inquiry</Link></div></div>
       </div>

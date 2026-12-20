@@ -35,7 +35,7 @@ export default function ContactInquiry(){
       <div className="studio-section-intro">
         <p className="portfolio-home-eyebrow">06 / Contact</p>
         <h2 id="contact-title">Tell me about<br/>your next <span>project.</span></h2>
-        <p>Need a website, an automated workflow or a system tailored to your business? Share what you are trying to achieve.</p>
+        <p>Where does your team lose time or miss opportunities? Walk me through one example and the result you want. I’ll suggest a practical first step.</p>
         <div className="studio-contact-links">
           <a className="portfolio-secondary-btn" href={`mailto:${contactEmail}`}>Email me ↗</a>
           <a className="portfolio-secondary-btn" href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
@@ -54,7 +54,7 @@ export default function ContactInquiry(){
           <label>Service needed <span>*</span><select name="service" required defaultValue=""><option value="" disabled>Choose a service</option>{categories.map(c=><option key={c.id}>{c.title}</option>)}<option>Other / Not sure yet</option></select></label>
           <label>Estimated budget (optional)<select name="budget" defaultValue="Not decided yet">{['Not decided yet','Under $500','$500–$1,000','$1,000–$2,500','$2,500–$5,000','$5,000+'].map(b=><option key={b}>{b}</option>)}</select></label>
         </div>
-        <label>Project requirements <span>*</span><textarea name="requirements" required maxLength={1600} rows={5} placeholder="What business problem are you trying to solve?"/></label>
+        <label>Project requirements <span>*</span><textarea name="requirements" required maxLength={1600} rows={5} placeholder="What happens today, who handles it and what would you like to change?"/></label>
         <p className="studio-form-note">Your details will be processed by Formspree and used to respond to your inquiry. Please do not include passwords or sensitive information.</p>
         <button className="portfolio-primary-btn" type="submit" disabled={status==='sending'}>{status==='sending'?'Sending…':'Send project inquiry ↗'}</button>
         <div role="status" aria-live="polite" className={`studio-form-feedback ${status}`}>

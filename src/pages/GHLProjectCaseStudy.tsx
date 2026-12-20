@@ -54,7 +54,7 @@ export default function GHLProjectCaseStudy({
           </a>
 
           <div className="ghl-case-badge-row">
-            <span className="ghl-case-badge">GoHighLevel &amp; CRM automation</span>
+            <span className="ghl-case-badge">{project.badge}</span>
           </div>
 
           <h1 className="ghl-case-title">{project.title}</h1>
@@ -83,13 +83,13 @@ export default function GHLProjectCaseStudy({
           <div className="ghl-case-shell ghl-case-grid">
             <article className="ghl-case-panel">
               <p className="ghl-case-kicker">The Problem</p>
-              <h2>What needed to be solved.</h2>
+              <h2>Where work stalls</h2>
               <p>{project.problem}</p>
             </article>
 
             <article className="ghl-case-panel">
               <p className="ghl-case-kicker">The Solution</p>
-              <h2>How I structured the system.</h2>
+              <h2>The proposed handoff</h2>
               <p>{project.solution}</p>
             </article>
           </div>
@@ -99,14 +99,18 @@ export default function GHLProjectCaseStudy({
           <div className="ghl-case-shell">
             <div className="ghl-case-section-head">
               <p className="ghl-case-kicker">System Flow</p>
-              <h2>How the customer journey moves.</h2>
+              <h2>Who acts at each step?</h2>
               <p>
                 {project.flowIntro ??
                   'A high-level view of how leads, bookings, opportunities, and follow-up actions move through the system from entry to outcome.'}
               </p>
             </div>
 
-            <ScrollProcessTimeline title={`${project.title} / Documented system flow`} steps={project.workflow.map((step,index)=>({title:step,eyebrow:`PROCESS STAGE ${String(index + 1).padStart(2, '0')}`,detail:`Stage ${index+1} of the documented ${project.title} process. This is a process description, not evidence that every branch has been tested.`}))} note={project.verification ? 'Consult the implementation-status section below for the verified scope and remaining limitations.' : 'This high-level process illustrates the configured or planned workflow; it is not a claim of unattended customer execution.'}/>
+            <ScrollProcessTimeline
+              title={project.title}
+              steps={project.workflow.map(step => typeof step === 'string' ? { title: step, detail: project.solution } : step)}
+              note={project.pilot ? 'Proposed workflow. This walkthrough does not run automations or contact customers.' : undefined}
+            />
           </div>
         </section>
 
@@ -135,8 +139,8 @@ export default function GHLProjectCaseStudy({
         <section className="ghl-case-section">
           <div className="ghl-case-shell">
             <div className="ghl-case-section-head">
-              <p className="ghl-case-kicker">Project Evidence</p>
-              <h2>Project screenshots.</h2>
+              <p className="ghl-case-kicker">{project.pilot ? 'Pilot planning' : 'Project evidence'}</p>
+              <h2>{project.pilot ? 'What to check in a pilot' : 'Project screenshots'}</h2>
               <p>
                 {project.evidenceNote ??
                   'Selected CRM, funnel, booking, pipeline, and workflow screens from the build are documented here to show how the system works behind the scenes.'}
@@ -163,7 +167,7 @@ export default function GHLProjectCaseStudy({
                   )}
                   <div className="ghl-case-screenshot-copy">
                     <span>
-                      {screenshot.label ?? `Project Screenshot ${String(index + 1).padStart(2, '0')}`}
+                      {screenshot.label ?? `${project.pilot ? 'Measure' : 'Project screenshot'} ${String(index + 1).padStart(2, '0')}`}
                     </span>
                     <h3>{screenshot.title}</h3>
                     <p>{screenshot.description}</p>
@@ -205,11 +209,8 @@ export default function GHLProjectCaseStudy({
             <div className="ghl-case-cta">
               <div>
                 <p className="ghl-case-kicker">Work With Me</p>
-                <h2>Need a system like this for your business?</h2>
-                <p>
-                  I&apos;m available for GoHighLevel CRM setup, automation,
-                  funnels, pipelines, calendars, and workflow builds.
-                </p>
+                <h2>{project.pilot?.title ?? 'Need a system like this for your business?'}</h2>
+                <p>{project.pilot?.prompt ?? 'I can adapt your CRM, calendar and follow-up rules to your team.'}</p>
               </div>
 
               <a className="ghl-case-button" href="/#contact">

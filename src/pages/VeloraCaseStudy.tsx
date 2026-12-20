@@ -266,12 +266,12 @@ export default function VeloraCaseStudy() {
             <p className="velora-eyebrow">Featured Case Study <span aria-hidden="true">/</span> GoHighLevel</p>
             <span className="velora-mark">VELORA <small>A E S T H E T I C S</small></span>
             <h1>From first inquiry to <em>confirmed consultation.</em></h1>
-            <p className="velora-intro">A branded three-page funnel, structured CRM pipeline and six connected automations built for a fictional aesthetics clinic — with the core inquiry-to-booking journey validated through real test executions.</p>
+            <p className="velora-intro">For aesthetics clinics, it’s easy to chase a lead who already booked online. Velora checks consultation interest and updates the same inquiry when a client picks a time, so reception can focus on people still waiting.</p>
             <div className="velora-hero-links">
               <a href="#velora-evidence" className="velora-btn velora-btn-primary">Explore the customer journey <span>↘</span></a>
               <a href="https://sites.leadconnectorhq.com/preview/9LiLqC8xcpYr0i7ZtACM?notrack=true" target="_blank" rel="noopener noreferrer" className="velora-btn velora-btn-outline">Preview the funnel ↗</a>
             </div>
-            <p className="velora-demo-note">Independent portfolio demonstration · No real clinic or client performance claims · Preview form policies are not production-ready.</p>
+            <p className="velora-demo-note">Fictional clinic · One supervised booking · Invitation sending is now disabled. Use sample data only.</p>
           </div>
           <button type="button" className="velora-hero-picture velora-media-button" onClick={() => openMedia(landing)} aria-label="View full Velora landing page screenshot">
             <img src={landing.src} alt="Actual Velora Aesthetics landing page with cream background, editorial typography and brown gradient arch" />
@@ -290,12 +290,12 @@ export default function VeloraCaseStudy() {
         <div className="velora-case-shell velora-two-col">
           <div>
             <p className="velora-eyebrow">01 / The challenge</p>
-            <h2>Connected operations, not disconnected steps.</h2>
+            <h2>Who still needs a booking link?</h2>
           </div>
           <div className="velora-paragraphs">
-            <p>Consultation leads arrive at different levels of readiness. Without a consistent flow, staff can lose track of eligibility, accidentally duplicate opportunities, manually send booking details, or miss follow-up after scheduling changes.</p>
-            <p>I designed Velora as a connected <strong>GoHighLevel CRM demonstration</strong>: an inquiry feeds native qualification rules, an opportunity moves through defined pipeline stages, and a calendar booking updates that same record.</p>
-            <p>My work covered pipeline architecture, custom fields, forms, page design, conditional branches, email automations, troubleshooting, and supervised integration testing.</p>
+            <p>A local client wants a consultation this week. Another is researching options from out of town. In a shared inbox both look like new inquiries, so staff have to read each thread and check the calendar before replying.</p>
+            <p>I used <strong>GoHighLevel</strong> to sort inquiries by timing, intent and willingness to travel. The rules flag unclear cases for staff. Clients choose their own slot, and a confirmed booking moves the matching record out of the invitation queue.</p>
+            <p>A clinic manager could compare time to first invitation and the share of qualified inquiries that book. Track duplicate outreach separately to check that faster follow-up still feels personal.</p>
             <div className="velora-stack"><span>GoHighLevel</span><span>LeadConnector</span><span>CRM</span><span>Funnels</span><span>Calendars</span><span>Email Automation</span></div>
           </div>
         </div>
@@ -303,11 +303,11 @@ export default function VeloraCaseStudy() {
 
       <section className="velora-section velora-section-cream velora-problems-section" id="velora-problems">
         <div className="velora-case-shell">
-          <div className="velora-heading-row"><div><p className="velora-eyebrow">02 / Problems solved</p><h2>Less manual chasing. More visibility.</h2></div><p>For this fictional clinic scenario, I designed a connected system to address recurring operational problems — then verified the core path with an actual test inquiry and booking.</p></div>
+          <div className="velora-heading-row"><div><p className="velora-eyebrow">02 / Front desk decisions</p><h2>Follow up with the right person.</h2></div><p>One test inquiry made it through qualification, invitation and booking. The other paths show how the clinic could handle exceptions.</p></div>
           <div className="velora-problem-grid">
             {[
               {problem:'Inquiries scattered across disconnected steps',solution:'A single form starts contact creation and one opportunity in the CRM pipeline.',proof:'Phase 1: one inquiry, one opportunity'},
-              {problem:'Unqualified leads booking without review',solution:'Readiness, intent, service area and travel conditions route contacts to qualification, nurture or manual review.',proof:'Qualified path verified; other paths configured'},
+              {problem:'Inquiries at different stages of readiness',solution:'Readiness, intent, service area and travel conditions route contacts to qualification, nurture or manual review.',proof:'Qualified path verified; other paths configured'},
               {problem:'Repeated follow-up and duplicate opportunity records',solution:'A shared eligibility guard, opportunity lookup and test-only invitation tags help control the journey.',proof:'One invitation delivered; duplicate re-entry not tested'},
               {problem:'Booking status disconnected from lead history',solution:'Calendar booking moves the existing Open opportunity to Consultation Booked and sends an automated confirmation.',proof:'Phase 2: one appointment and email verified'},
             ].map((item,i)=><article className="velora-problem-card" key={item.problem}><small>ISSUE {String(i+1).padStart(2,'0')}</small><h3>{item.problem}</h3><p>{item.solution}</p><span>{item.proof}</span></article>)}
@@ -354,7 +354,7 @@ export default function VeloraCaseStudy() {
             </div>
           </div>
           <div className="velora-calendar-section">
-            <div className="velora-heading-row"><div><p className="velora-eyebrow">The connected calendar</p><h2>Bookings become visible, not just emails.</h2></div><p>A 30-minute consultation calendar is linked to the funnel. The weekly view shows the confirmed integration-test booking; later reminder delivery remains unverified.</p></div>
+            <div className="velora-heading-row"><div><p className="velora-eyebrow">The connected calendar</p><h2>A confirmed slot on the clinic calendar.</h2></div><p>A 30-minute consultation calendar is linked to the funnel. The weekly view shows the confirmed integration-test booking; later reminder delivery remains unverified.</p></div>
             <button type="button" className="velora-calendar-wide velora-media-button" onClick={()=>openMedia(calendarEvidence)} aria-label="Enlarge Velora consultation calendar"><img src={calendarEvidence.src} alt="Real GoHighLevel weekly booking calendar showing Velora IntegrationTest on October 20" loading="lazy"/><span>View calendar evidence ↗</span></button>
             <div className="velora-calendar-link-row"><span>Actual GoHighLevel calendar · Asia/Manila (GMT+8) · 30-minute consultations</span><button type="button" onClick={()=>openMedia(calendarMonth)}>View monthly overview ↗</button><button type="button" onClick={()=>openMedia(slotEvidence)}>View available time slots ↗</button></div>
           </div>
@@ -384,7 +384,7 @@ export default function VeloraCaseStudy() {
 
       <section className="velora-section velora-section-dark" id="velora-evidence">
         <div className="velora-case-shell">
-          <div className="velora-heading-row"><div><p className="velora-eyebrow">06 / Customer journey in practice</p><h2>Connect inquiries to confirmed consultations.</h2></div><p>The October 2026 example illustrates inquiry handling and booking; it is not a sales conversion or time-saving measurement.</p></div>
+          <div className="velora-heading-row"><div><p className="velora-eyebrow">06 / Customer journey in practice</p><h2>What happened in the test booking?</h2></div><p>The October 2026 example illustrates inquiry handling and booking; it is not a sales conversion or time-saving measurement.</p></div>
           <div className="velora-results-grid">
             <article><span className="velora-result-index">PHASE 01</span><h3>Inquiry to invitation</h3><p>One form submission. One matching contact and opportunity. Correct qualification and pipeline movement. One invitation sent and received in Gmail.</p><div className="velora-result-facts"><span>1 inquiry</span><span>1 delivered invitation</span><span>0 failed actions reported</span></div><button type="button" onClick={()=>openMedia(testEvidence[1])}>View execution evidence ↗</button></article>
             <article><span className="velora-result-index">PHASE 02</span><h3>Booking to confirmation</h3><p>One consultation booked for October 20, 2026 at 10:00 AM Manila time. Original CRM records reused, Thank You redirect confirmed, and email received.</p><div className="velora-result-facts"><span>1 appointment</span><span>CRM stage updated</span><span>Confirmation delivered</span></div><button type="button" onClick={()=>openMedia(testEvidence[3])}>View execution evidence ↗</button></article>
@@ -401,7 +401,7 @@ export default function VeloraCaseStudy() {
       </section>
 
       <section className="velora-section velora-section-dark velora-finale">
-        <div className="velora-case-shell"><p className="velora-eyebrow">A tested demonstration, not a client success claim</p><h2>From idea to <em>working customer journey.</em></h2><p>The next improvements are comprehensive returning-contact, cancellation, rescheduling and recovery tests; clearer Manila timezone rendering; proper privacy links; and authoritative calendar-state protection before any production deployment.</p><div className="velora-hero-links"><a className="velora-btn velora-btn-primary" href="/#contact">Discuss a CRM project ↗</a><a className="velora-btn velora-btn-outline" href="/#projects">Back to projects →</a></div></div>
+        <div className="velora-case-shell"><p className="velora-eyebrow">Planning a clinic rollout</p><h2>How does your team <em>handle an inquiry?</em></h2><p>I can map your consultation criteria, service area and calendar rules to a pilot. Before launch I’d confirm privacy links and Manila time labels, check for existing bookings and test repeat inquiries, cancellations, rescheduling and no-show follow-up.</p><div className="velora-hero-links"><a className="velora-btn velora-btn-primary" href="/#contact">Discuss a CRM project ↗</a><a className="velora-btn velora-btn-outline" href="/#projects">Back to projects →</a></div></div>
       </section>
 
       {showCrmProof && (

@@ -25,11 +25,11 @@ const gallery = [
 const walkthroughGroups = [ { title: 'Discover & ask', start: 0, end: 4 }, { title: 'Book a visit', start: 4, end: 8 }, { title: 'Manage appointments', start: 8, end: 11 } ] as const
 
 const features = [
-  ['01', 'Respond to inquiries naturally', 'Give customers a choice of voice or chat for service questions and scheduling, with direct messaging after consent.'],
-  ['02', 'Turn inquiries into appointments', 'Check real calendar availability before offering a time. Let customers book, reschedule or cancel without lengthy back-and-forth.'],
-  ['03', 'Keep customers in control', 'Customers see the details and approve the appointment before it is saved, reducing misunderstandings and unintended changes.'],
+  ['01', 'Respond to inquiries naturally', 'Give patients a choice of voice or chat for service questions and scheduling, with direct messaging after consent.'],
+  ['02', 'Turn inquiries into appointments', 'Check real calendar availability before offering a time. Let patients book, reschedule or cancel without lengthy back-and-forth.'],
+  ['03', 'Keep patients in control', 'Patients see the details and approve the appointment before it is saved, reducing misunderstandings and unintended changes.'],
   ['04', 'Keep your team in sync', 'Connect the calendar, appointment register and customer emails so staff do not have to update each system manually.'],
-  ['05', 'Make appointment changes easy', 'Give customers a private link to manage their own appointment without creating another account or contacting reception.'],
+  ['05', 'Make appointment changes easy', 'Give patients a private link to manage their own appointment without creating another account or contacting reception.'],
   ['06', 'Reduce avoidable operational errors', 'Verify changes before sending notifications, protect against duplicate operations and stop safely when an outcome is uncertain.'],
 ]
 
@@ -61,14 +61,14 @@ export default function DentalFlowCaseStudy() {
       <header className="studio-archive-head df-heading">
         <p className="portfolio-home-eyebrow">Featured project / AI & workflow automation</p>
         <h1>DentalFlow AI</h1>
-        <p className="df-subtitle">Turn customer inquiries into confirmed appointments.</p>
-        <p>Give your customers a simpler way to book and manage appointments, while reducing routine scheduling work for your team. DentalFlow brings AI voice and chat, live availability, self-service changes and automatic email updates together in one branded experience for the fictional Amihan Dental Studio.</p>
+        <p className="df-subtitle">Let patients book while reception is busy.</p>
+        <p>At a small dental practice, a call to change a visit can interrupt check-in. DentalFlow lets patients ask about services by voice or chat, choose an available time and confirm changes themselves. Reception can stay with the patient at the desk.</p>
         <div className="df-actions">
           <a className="portfolio-primary-btn" href={website} target="_blank" rel="noopener noreferrer">Visit deployed website ↗</a>
           <a className="portfolio-secondary-btn" href="#dentalflow-demo">Watch the recorded demo ↓</a>
           <a className="portfolio-secondary-btn" href="#dentalflow-workflow">Explore the workflow ↓</a>
         </div>
-        <p className="df-demo-note">Watch the real customer experience below, or request an interactive walkthrough. The live demo requires the owner runtime.</p>
+        <p className="df-demo-note">Fictional clinic demo. The recording works anytime. Live scheduling requires the owner’s computer to be online.</p>
       </header>
 
       <figure className="df-hero-visual">
@@ -102,20 +102,20 @@ export default function DentalFlowCaseStudy() {
       </section>
 
       <div className="studio-case-grid df-overview">
-        <section><p className="portfolio-home-eyebrow">01 / The business challenge</p><h2>Your team has better things to do than coordinate every visit.</h2><p>Repeated service questions, scheduling messages, appointment changes and manual record updates can interrupt your staff throughout the day. Customers also need a clear answer about availability and confirmation without waiting for another reply.</p></section>
-        <section><p className="portfolio-home-eyebrow">02 / The business solution</p><h2>One conversation. One connected workflow.</h2><p>Cassidy answers questions, checks available times and prepares a booking for customer approval. Confirmed changes flow into the calendar and appointment register, with matching customer emails. Your team can spend less effort coordinating routine visits and more time on customer care.</p></section>
+        <section><p className="portfolio-home-eyebrow">01 / The business challenge</p><h2>One change can mean three updates.</h2><p>When a patient needs a later time, a receptionist may trade messages, move the calendar event, edit the appointment list and email the new details. Miss one step and the desk and patient may expect different times.</p></section>
+        <section><p className="portfolio-home-eyebrow">02 / The business solution</p><h2>The patient approves the new time.</h2><p>Cassidy checks the calendar and offers alternatives if a slot is taken. The patient reviews the change on the website. The system checks the updated calendar and register before queuing email. An uncertain update stops for review.</p></section>
       </div>
 
       <section className="df-section" id="dentalflow-workflow">
         <p className="portfolio-home-eyebrow">03 / Interactive workflow</p>
         <h2>How DentalFlow AI works</h2>
-        <p className="df-body">Explore booking, service inquiries and appointment changes, including the customer confirmation and recovery boundaries.</p>
+        <p className="df-body">Try an unavailable slot or leave a booking unconfirmed. The simulation shows why a conversation alone cannot reserve a time.</p>
         <WorkflowExplorer model={dentalFlowWorkflow} />
       </section>
 
       <section className="df-section">
         <p className="portfolio-home-eyebrow">04 / What your business gains</p>
-        <h2>A smoother customer journey, less manual work.</h2>
+        <h2>Fewer calls to arrange a visit.</h2>
         <div className="df-feature-grid">{features.map(([num, title, desc]) =>
           <article key={num}><span className="df-index">{num}</span><h3>{title}</h3><p>{desc}</p></article>
         )}</div>
@@ -142,21 +142,21 @@ export default function DentalFlowCaseStudy() {
       </section>
 
       <section className="df-section">
-        <p className="portfolio-home-eyebrow">07 / Built for real operations</p>
-        <h2>More than a chatbot. A complete appointment workflow.</h2>
+        <p className="portfolio-home-eyebrow">07 / Reception workload</p>
+        <h2>What could a clinic get back?</h2>
         <div className="df-results">
-          <article><h3>Real appointment management</h3><p>Customers can book, reschedule and cancel, with matching Calendar and Sheets records. They can review each change while staff see the updated schedule.</p></article>
-          <article><h3>Keep customers informed</h3><p>Automatic confirmation, rescheduling and cancellation messages help customers stay informed without manual follow-up. Matching inbox examples illustrate the customer communication.</p></article>
-          <article><h3>Natural interaction with safeguards</h3><p>Voice sessions support natural pauses, interruptions and background continuity where the browser permits it. Explicit confirmation, private appointment links and controlled session closure help keep customers in control.</p></article>
+          <article><h3>A quieter front desk</h3><p>Illustrative example — if 12 routine changes a day move to self-service and each avoids four minutes of staff work, that frees 48 minutes a day for check-in and patient questions.</p></article>
+          <article><h3>Fewer calls to double-check</h3><p>Confirmation and change emails give patients a written record. Their private link shows the current appointment even when an older receipt still lists the original time.</p></article>
+          <article><h3>A decision for the practice manager</h3><p>In a pilot, count completed self-service changes, calls that still need help and time spent fixing exceptions. Compare net staff time recovered with the cost of voice sessions and hosting.</p></article>
         </div>
         <p className="df-demo-note">The recording and screenshots use fictional appointments and actual integrations. The walkthrough illustrates customer and staff experiences rather than measured business savings.</p>
       </section>
 
       <section className="df-section df-limits">
         <p className="portfolio-home-eyebrow">08 / Bring this to your business</p>
-        <h2>Want a receptionist that works with your existing processes?</h2>
-        <p>I can adapt this approach to appointment-based businesses that want to connect customer conversations, scheduling and follow-up. The recorded demo is always available to view; live AI and booking are available during an owner-operated demonstration with the PC, Docker/n8n and worker running (Railway Serverless off). Provider limits apply; this demo is not an unattended 24/7 service.</p>
-        <p>Voice timing adapts to the conversation and background audio depends on browser support. Timed reminders are outside the demonstrated appointment journey. The recording does not cover the explicit New conversation button. The private management page shows current appointment details; the original booking receipt is static.</p>
+        <h2>How does your practice handle a change of plans?</h2>
+        <p>I can adapt the service list, dentist schedules and review rules to your practice. Amihan Dental Studio is a fictional example. Live demonstrations depend on an owner-operated PC, Docker, n8n and a worker, so continuous availability would require a different hosting setup.</p>
+        <p>The demo covers booking, rescheduling and cancellation. Timed reminders and any effect on missed appointments remain untested. Voice timing and background audio depend on browser support.</p>
         <p>Fictional clinic and test records only. Do not enter real patient or sensitive medical information.</p>
         <div className="df-actions"><a className="portfolio-primary-btn" href={website} target="_blank" rel="noopener noreferrer">Explore DentalFlow AI ↗</a><Link className="portfolio-secondary-btn" to="/#contact">Discuss a solution for your business</Link></div>
       </section>

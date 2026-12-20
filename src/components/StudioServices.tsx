@@ -4,12 +4,12 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { categories, featuredWork, portfolioWork, type CategoryId, type WorkItem } from '../data/portfolioWork'
 import StudioIcon from './StudioIcon'
 
-export function WorkTile({ item, className = '', previewImage }: { item: WorkItem; className?: string; previewImage?: string }) {
+export function WorkTile({ item, summary, title = item.title, className = '', previewImage }: { item: WorkItem; summary: string; title?: string; className?: string; previewImage?: string }) {
   const image = previewImage ?? item.image
   return <Link to={item.path} className={`studio-work-tile ${className}`}>
     {image && <div className="studio-tile-image"><img src={image} alt={`${item.title} project preview`} loading="lazy" /></div>}
     <div className="studio-tile-text"><span className="studio-tile-kicker">{categories.find(c => c.id === item.category)?.short}</span>
-      <h3>{item.title}</h3><p>{item.description}</p>
+      <h3>{title}</h3><p>{summary}</p>
       {item.id === 'dentalflow-ai' && <small className="studio-status">Recorded demo available</small>}
     </div>
     <span className="studio-arrow" aria-hidden="true">↗</span>
@@ -88,11 +88,11 @@ export default function StudioServices() {
         <div className="studio-section-intro">
           <p className="portfolio-home-eyebrow">02 / Services</p>
           <h2 id="studio-services-heading">What I can<br/><span>build.</span></h2>
-          <p>From a new idea to a complex existing system, I design and build software around your goals, not a fixed set of tools.</p>
+          <p>Tell me where work slows down. I can connect tools you already use, automate a handoff or build a custom application when your team needs one.</p>
           <Link to="/work" className="studio-text-link">Explore all projects <span aria-hidden="true">↗</span></Link>
         </div>
         <div ref={panel} className="studio-service-panel" data-playing={playing}>
-          <div className="studio-service-topline"><span>From capability to solution</span></div>
+          <div className="studio-service-topline"><span>Explore a service</span></div>
           <div ref={scene} className="studio-service-scene" onFocusCapture={e => { if (e.target.matches(':focus-visible')) setFocused(true) }} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false) }}>
           <svg className="studio-service-wiring" viewBox={`0 0 ${wiring.width} ${wiring.height}`} preserveAspectRatio="none" aria-hidden="true">
             {wiring.nodes.length > 1 && <path className="studio-selection-rail" d={`M${wiring.nodes[0].x} ${wiring.nodes[0].y} ${wiring.nodes.slice(1).map(n=>`L${n.x} ${n.y}`).join(' ')}`} />}
@@ -123,16 +123,16 @@ export default function StudioServices() {
       <div className="portfolio-home-section studio-split">
         <div className="studio-section-intro">
           <p className="portfolio-home-eyebrow">03 / Selected work</p>
-          <h2 id="studio-selected-heading">Proof of<br/><span>work.</span></h2>
-          <p>Explore a selection of my automation systems, CRM builds, funnels and custom applications.</p>
+          <h2 id="studio-selected-heading">Inside the<br/><span>work.</span></h2>
+          <p>Follow a ticket, watch a booking or explore a spending decision. Each project shows what the software handles and where people step in.</p>
           <Link to="/work" className="portfolio-secondary-btn">View all projects <span aria-hidden="true">↗</span></Link>
         </div>
         <div className="studio-work-mosaic">
-          <WorkTile item={featuredWork[0]} className="studio-tile-main"/>
-          <WorkTile item={portfolioWork.find(item => item.id === 'pengpeng-ai-expense-tracker')!} className="studio-tile-funnel"/>
-          <WorkTile item={featuredWork[2]} className="studio-tile-automation studio-tile-dentalflow" previewImage="/projects/dentalflow/selected-work.webp"/>
-          <WorkTile item={portfolioWork.find(item => item.id === 'supportflow')!} className="studio-tile-development studio-tile-supportflow"/>
-          <WorkTile item={featuredWork[3]} className="studio-tile-development studio-tile-leadsense"/>
+          <WorkTile item={featuredWork[0]} summary="Flag urgent tickets and keep replies in view." className="studio-tile-main"/>
+          <WorkTile item={portfolioWork.find(item => item.id === 'pengpeng-ai-expense-tracker')!} title="Pengpeng" summary="Budget until payday." className="studio-tile-funnel"/>
+          <WorkTile item={featuredWork[2]} summary="Let patients book online." className="studio-tile-automation studio-tile-dentalflow" previewImage="/projects/dentalflow/selected-work.webp"/>
+          <WorkTile item={portfolioWork.find(item => item.id === 'supportflow')!} summary="Update clients from Trello." className="studio-tile-development studio-tile-supportflow"/>
+          <WorkTile item={featuredWork[3]} summary="Study buying patterns." className="studio-tile-development studio-tile-leadsense"/>
         </div>
       </div>
     </section>

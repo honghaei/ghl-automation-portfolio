@@ -7,6 +7,7 @@ type Module = { number: string; title: string; text: string }
 type EvidenceChapter = { title: string; eyebrow: string; explanation: string; shots: number[] }
 type CaseNarrative = {
   eyebrow: string; title: string; emphasis: string; subtitle: string; audience: string
+  context: [string, string]; approach: [string, string]; journey: string; outcome: string
   challenges: Module[]; decisions: Module[]; process: Module[]
   technology: { title: string; tools: string; purpose: string }[]
   evidence: EvidenceChapter[]; result: string; boundary: string
@@ -14,24 +15,28 @@ type CaseNarrative = {
 
 const details: Record<string, CaseNarrative> = {
   'lakbay-3d-philippines-tourism-map': {
-    eyebrow: 'Interactive geospatial product / Live Next.js platform',
+    eyebrow: 'Travel discovery / Interactive 3D map',
     title: 'The Philippines, explored', emphasis: 'in three dimensions.',
-    subtitle: 'I built Lakbay as a location-first travel discovery platform where provinces, attractions, maps and destination stories work together in one immersive experience.',
-    audience: 'For travelers, explorers and teams who want a more intuitive way to navigate and discover destinations across the Philippine archipelago.',
+    subtitle: 'For travelers deciding where to go next, Lakbay puts destinations, photos and directions on the same map. Visitors can build a shortlist without piecing together a trip from separate tabs.',
+    context: ['A beautiful photo.', 'But where is it?'],
+    audience: 'A provincial tourism office or travel publisher needs to help visitors discover places beyond the headline attraction. A list of names gives little sense of what else is nearby.',
     challenges: [
-      {number:'01',title:'Destination discovery is fragmented',text:'Travelers must switch between maps, articles, and photo collections to understand a destination. I wanted one experience that connects location, context, and practical discovery.'},
-      {number:'02',title:'Geographic complexity',text:'The Philippines spans thousands of islands and dozens of provinces. The interface needs to reveal information progressively without overwhelming the map.'},
-      {number:'03',title:'Unreliable source data',text:'Public map entries vary in quality. Places must be traceable and reviewable before appearing as confidently curated recommendations.'},
+      {number:'01',title:'Lost between tabs',text:'A visitor sees a beach in an article, opens a map to locate it and loses the other places they were considering.'},
+      {number:'02',title:'Too much at once',text:'Showing every attraction at nationwide scale makes individual destinations hard to pick out. Visitors need a way to narrow the map first.'},
+      {number:'03',title:'Listings need an editor',text:'Public map entries can be incomplete. A tourism team needs to check the source before recommending a place to visitors.'},
     ],
+    approach: ['Start with a province.', 'Keep the map in view.'],
+    journey: 'Follow a traveler from a countrywide view to a shortlist saved in this browser.',
+    outcome: 'Which places make the shortlist?',
     decisions: [
       {number:'01',title:'3D exploration as the core interface',text:'I used CesiumJS to make the map itself the main product. Province labels, interactive borders, camera transitions, and zoom-aware attraction markers create context before detail.'},
-      {number:'02',title:'Curation rather than uncontrolled pins',text:'A Supabase-backed destination directory tracks candidate attractions, evidence, and review states; ingestion tools support controlled discovery rather than publishing every map result.'},
+      {number:'02',title:'Review before publication',text:'Supabase tracks the source and review status of each candidate. Editors can hold an incomplete listing back until they have enough information.'},
       {number:'03',title:'From map curiosity to trip planning',text:'Destination previews link to rich detail pages and credited imagery, while a browser-persistent wishlist helps users collect places for later.'},
     ],
     process: [
       {number:'01',title:'Explore the Philippines',text:'Start from a nationwide 3D view with province boundaries and labels.'},
       {number:'02',title:'Find the relevant destination',text:'Search, select provinces, or use map navigation to narrow the geographic area.'},
-      {number:'03',title:'Discover verified attractions',text:'Open curated pins, previews, categories and source-backed destination details.'},
+      {number:'03',title:'Browse curated attractions',text:'Open curated pins, previews, categories and source-backed destination details.'},
       {number:'04',title:'Create a shortlist',text:'Save favorites and use gallery, location and direction details to plan an itinerary.'},
     ],
     technology: [
@@ -45,27 +50,31 @@ const details: Record<string, CaseNarrative> = {
       {eyebrow:'02 / Destination content',title:'From a pin to a meaningful place',explanation:'Destination profiles turn map coordinates into something useful: cultural or natural context, credited images and practical visit information.',shots:[2,3]},
       {eyebrow:'03 / Product utility',title:'Save places, then return to them',explanation:'A personal wishlist bridges discovery and trip planning. The saved state remains available in the browser.',shots:[4]},
     ],
-    result:'A publicly deployed 3D tourism discovery experience with searchable geography, curated destination profiles and a usable saved-places journey.',
-    boundary:'Destination coverage evolves through evidence-based review. Do not interpret every external map candidate as a verified attraction.',
+    result:'For a regional guide, I can adapt the map to local categories and editorial checks. Test whether visitors find and save a second attraction more easily than with a directory. Saved places indicate interest, while actual visits require separate evidence.',
+    boundary:'The wishlist stays in the current browser. Destination coverage depends on editorial review.',
   },
   'campusflow-learning-management-system': {
-    eyebrow:'Full-stack academic systems / Laravel & MySQL',
-    title:'Education workflows,',emphasis:'connected end to end.',
-    subtitle:'CampusFlow brings enrollment validation, course access, instructor publishing and learner progress into one coherent role-based learning management experience.',
-    audience:'Designed around the operational needs of registrars, instructors and students—each with distinct access and workflows.',
+    eyebrow:'School administration / Learning management',
+    title:'From approved enrollment',emphasis:'to the first lesson.',
+    subtitle:'For schools with several sections per grade, CampusFlow connects registrar approval to subject access. Students can find their modules on day one, with fewer requests for teachers to resend links.',
+    context:['The class list changed.', 'Who can open the lesson?'],
+    audience:'Registrars confirm placement, teachers publish materials and students need the right files. When each uses a separate list, even a routine section change can hold up a lesson.',
     challenges:[
-      {number:'01',title:'Enrollment should determine access',text:'Students need a clear path from registrar approval to the subjects and learning resources they are entitled to access — without inconsistent permissions or manual workarounds.'},
-      {number:'02',title:'Teaching materials are fragmented',text:'Instructors need a simple way to publish subject-specific modules and files, while students need predictable access, previews and downloads.'},
-      {number:'03',title:'Progress and records must remain visible',text:'Students need a clear sense of learning progress. Administrators and instructors need reliable messaging and certificate records rather than scattered artifacts.'},
+      {number:'01',title:'Enrollment and access drift apart',text:'If teachers distribute links from a copied roster, they may miss a new student or share material with the wrong section.'},
+      {number:'02',title:'Files get buried in chat',text:'A learner who misses a message has to ask for the worksheet again. Teachers spend time forwarding the same files.'},
+      {number:'03',title:'Students lose their place',text:'A folder of downloads gives a student little indication of which modules they finished or where to find a certificate.'},
     ],
+    approach:['One approved placement.', 'The right subjects.'],
+    journey:'Start with registrar review and follow a student into an assigned subject, a module and a conversation with the teacher.',
+    outcome:'Could teachers spend less time fixing access?',
     decisions:[
       {number:'01',title:'Role-based academic journeys',text:'Registrar-reviewed placement governs subject enrollment; student and instructor dashboards reflect the access and tasks relevant to each role.'},
       {number:'02',title:'Subject → modules → files',text:'A consistent hierarchy organizes course content. Instructors can publish learning resources and students can preview, download and mark progress.'},
-      {number:'03',title:'Support the complete school experience',text:'Certificate assignment and in-app messaging sit alongside learning activity, while responsive interface refinements keep daily tasks practical.'},
+      {number:'03',title:'Keep questions and certificates accessible',text:'Certificate assignment and in-app messaging sit alongside learning activity, while responsive interface refinements keep daily tasks practical.'},
     ],
     process:[
-      {number:'01',title:'Sign in and confirm academic access',text:'The experience starts with role-based authentication and verified enrollment requirements.'},
-      {number:'02',title:'Open assigned subjects',text:'Students see only the subjects available through their approved academic placement.'},
+      {number:'01',title:'Sign in and confirm academic access',text:'The registrar reviews placement. Until approval, the student needs the registrar to resolve eligibility before choosing a section.'},
+      {number:'02',title:'Open assigned subjects',text:'The student selects an eligible section and opens the subjects linked to that placement.'},
       {number:'03',title:'Learn and track progress',text:'Module files open in protected previews or downloads; course progress updates as learning activities are completed.'},
       {number:'04',title:'Collaborate and document achievement',text:'Instructors manage content, students use messaging, and certificates remain available for preview and download.'},
     ],
@@ -81,22 +90,26 @@ const details: Record<string, CaseNarrative> = {
       {eyebrow:'03 / Academic governance',title:'Enrollment before access',explanation:'The registrar verification interface documents the academic gate that connects enrollment eligibility to student subject access.',shots:[6]},
       {eyebrow:'04 / Records & communication',title:'Keep achievement and discussion in one place',explanation:'Certificates and instructor messaging extend the platform beyond a list of files into a coordinated student experience.',shots:[7,8,9,10]},
     ],
-    result:'An integrated academic workspace for enrollment, subject and module management, learning progress, certificates and role-based communication.',
-    boundary:'Uses fictional academic records in an owner-operated environment; institutional deployment is separate.',
+    result:'I can adapt the placement rules to one grade and pilot the first week of classes. Compare missing-subject reports and repeat file requests per class, then check how many approved students can open their first module without help.',
+    boundary:'Local demonstration with fictional student records. The school retains responsibility for placement decisions.',
   },
   'iparcel-hrms': {
-    eyebrow:'Business operations / React + PHP + MySQL',
-    title:'One workspace for',emphasis:'the people behind the business.',
-    subtitle:'IParcel HRMS unifies multi-company HR administration in a full-stack system—from employee records and timekeeping to leave approval, reporting and communication.',
-    audience:'Designed around administrators coordinating people operations across IParcel Plus, IPXpress, Swift and Nagali.',
+    eyebrow:'Multi-company HR / Workforce administration',
+    title:'One HR team.',emphasis:'Four company rosters.',
+    subtitle:'IParcel HRMS gives a shared HR team one place to check attendance, review leave and produce company reports. Staff can answer a manager’s question without first merging separate spreadsheets.',
+    context:['Who is available', 'for today’s shift?'],
+    audience:'The demo covers IParcel Plus, IPXpress, Swift and Nagali. An HR administrator needs to move between companies while keeping each roster and leave decision easy to identify.',
     challenges:[
-      {number:'01',title:'One reliable view of employee records',text:'When multiple companies manage people separately, HR teams lose time reconciling information. A centralized, searchable workspace makes company-specific records easier to maintain and review.'},
-      {number:'02',title:'Daily HR operations demand consistency',text:'Timekeeping, leave requests, departments and announcements involve recurring decisions that benefit from one predictable workflow.'},
-      {number:'03',title:'Reporting should not require manual rework',text:'Managers need fast views of headcount, attendance, leave, and milestones with accessible export and print pathways.'},
+      {number:'01',title:'Different copies of the roster',text:'When a department changes, someone must update every copy. A manager can end up planning a shift from an outdated list.'},
+      {number:'02',title:'Leave buried in messages',text:'An absence can look unexplained until an administrator finds the approval. Pending requests also need a clear decision from HR.'},
+      {number:'03',title:'Reports rebuilt by hand',text:'Combining attendance files and checking totals for every company can delay a staffing review and introduce copying errors.'},
     ],
+    approach:['Enter the record once.', 'Filter by company.'],
+    journey:'See how an HR administrator can move from a staff lookup to a leave decision and a report for a manager.',
+    outcome:'How much time does reporting take?',
     decisions:[
-      {number:'01',title:'A unified administrator command center',text:'A multi-company dashboard and filterable employee directory give HR one entry point for operational oversight and record updates.'},
-      {number:'02',title:'Purpose-built management screens',text:'Separate interfaces support attendance, leave review, departments and announcements, preserving clear workflows without forcing every operation into one generic form.'},
+      {number:'01',title:'A single employee directory',text:'A multi-company dashboard and filterable employee directory give HR one entry point for operational oversight and record updates.'},
+      {number:'02',title:'Purpose-built management screens',text:'HR records time entries, checks pending leave and approves or rejects each request with notes. A manager can distinguish an approved absence from a missing time entry.'},
       {number:'03',title:'Connected backend and reporting layer',text:'The React/TypeScript frontend communicates with a PHP backend and MySQL, supporting persistent records, review states and export-ready reports.'},
     ],
     process:[
@@ -117,8 +130,8 @@ const details: Record<string, CaseNarrative> = {
       {eyebrow:'03 / Daily HR operations',title:'Attendance and leave, handled in one system',explanation:'Time entry controls, roster summaries, and request review support routine HR decisions with traceable states.',shots:[3,4]},
       {eyebrow:'04 / Reporting & oversight',title:'Communicate, measure and administer',explanation:'Announcement management, report previews and administrator settings complete the operations suite.',shots:[6,7,8]},
     ],
-    result:'A completed full-stack HR management project demonstrating persistent CRUD operations, multi-company organization, daily workforce workflows and reporting interfaces.',
-    boundary:'Screenshots document the implemented administrative system; no client adoption or quantified productivity improvement is claimed.',
+    result:'Illustrative example — if each of four weekly company reports takes 15 fewer minutes to prepare, HR gains an hour a week. I can tailor filters and exports to your reporting cycle and compare preparation time and corrections with your current process.',
+    boundary:'The screens show administrative tools. HR enters attendance and decides leave requests. Payroll processing is outside this case study.',
   },
 }
 
@@ -168,19 +181,19 @@ export default function DevelopmentShowcase({ project }: { project: Project }) {
 
     <section className="dev-case-band"><div className="dev-case-shell dev-band-grid"><div><strong>{project.stack.length.toString().padStart(2,'0')}</strong><span>Key technologies</span></div><div><strong>{story.process.length.toString().padStart(2,'0')}</strong><span>Core process steps</span></div><div><strong>{project.screenshots.length.toString().padStart(2,'0')}</strong><span>Documented app screens</span></div><div><strong>{project.status.includes('Live')?'LIVE':'BUILT'}</strong><span>{project.status.includes('Live')?'Publicly deployed':'Working implementation'}</span></div></div></section>
 
-    <section className="dev-section dev-case-shell"><div className="dev-section-heading"><span className="dev-kicker">01 / Project context</span><h2>Understanding the problem <em>before building the interface.</em></h2><p>{story.audience}</p></div><div className="dev-problem-grid">{story.challenges.map(item=><article key={item.number}><span>{item.number}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div><div className="dev-solution-statement"><span>THE DESIGN OBJECTIVE</span><h3>{project.solution}</h3></div></section>
+    <section className="dev-section dev-case-shell"><div className="dev-section-heading"><span className="dev-kicker">01 / Project context</span><h2>{story.context[0]} <em>{story.context[1]}</em></h2><p>{story.audience}</p></div><div className="dev-problem-grid">{story.challenges.map(item=><article key={item.number}><span>{item.number}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div><div className="dev-solution-statement"><span>HOW THE WORK CHANGES</span><h3>{project.solution}</h3></div></section>
 
-    <section className="dev-section dev-section--surface"><div className="dev-case-shell"><div className="dev-section-heading"><span className="dev-kicker">02 / The implementation strategy</span><h2>Decisions that turn <em>requirements into a product.</em></h2><p>These are the architectural and product choices behind the screens—not just a list of features.</p></div><div className="dev-decision-grid">{story.decisions.map(item=><article key={item.number}><span>{item.number} / DECISION</span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div></section>
+    <section className="dev-section dev-section--surface"><div className="dev-case-shell"><div className="dev-section-heading"><span className="dev-kicker">02 / Product decisions</span><h2>{story.approach[0]} <em>{story.approach[1]}</em></h2></div><div className="dev-decision-grid">{story.decisions.map(item=><article key={item.number}><span>{item.number} / DECISION</span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div></section>
 
-    <section className="dev-section dev-case-shell"><div className="dev-section-heading"><span className="dev-kicker">03 / How the system works</span><h2>From the first action <em>to a useful outcome.</em></h2><p>The workflow below follows the real product design and helps explain how a user moves through the system.</p></div><ScrollProcessTimeline title={`${project.title} / Product journey`} steps={story.process.map(item=>({title:item.title,detail:item.text,eyebrow:`STEP ${item.number}`}))}/></section>
+    <section className="dev-section dev-case-shell"><div className="dev-section-heading"><span className="dev-kicker">03 / How the system works</span><h2>Follow the <em>workflow.</em></h2><p>{story.journey}</p></div><ScrollProcessTimeline title={`${project.title} / Product journey`} steps={story.process.map(item=>({title:item.title,detail:item.text,eyebrow:`STEP ${item.number}`}))}/></section>
 
-    <section className="dev-section dev-section--surface"><div className="dev-case-shell"><div className="dev-section-heading"><span className="dev-kicker">04 / Engineering stack</span><h2>Technology chosen <em>for a reason.</em></h2><p>Each technology supports a specific responsibility, from the user interface to data persistence and deployment.</p></div><div className="dev-tech-grid">{story.technology.map(item=><article key={item.title}><span>{item.title}</span><h3>{item.tools}</h3><p>{item.purpose}</p></article>)}</div></div></section>
+    <section className="dev-section dev-section--surface"><div className="dev-case-shell"><div className="dev-section-heading"><span className="dev-kicker">04 / Engineering stack</span><h2>How I built <em>{project.title.split(' — ')[0]}.</em></h2></div><div className="dev-tech-grid">{story.technology.map(item=><article key={item.title}><span>{item.title}</span><h3>{item.tools}</h3><p>{item.purpose}</p></article>)}</div></div></section>
 
     <section className="dev-section dev-case-shell" id="dev-evidence">
-      <div className="dev-section-heading"><span className="dev-kicker">05 / Product in action</span><h2>Real screens. <em>Clear implementation decisions.</em></h2><p>Explore each part of the product through larger, interactive project evidence. Choose a screen to read what it does, then open the original image for full-resolution inspection.</p></div>
+      <div className="dev-section-heading"><span className="dev-kicker">05 / Product in action</span><h2>Inside <em>{project.title.split(' — ')[0]}.</em></h2><p>Explore each part of the product through larger, interactive project evidence. Choose a screen to read what it does, then open the original image for full-resolution inspection.</p></div>
       <div className="dev-showcase-chapters">{story.evidence.map((chapter,index)=><DevelopmentEvidenceChapter chapter={chapter} screenshots={project.screenshots} index={index} key={chapter.title}/>)}</div>
     </section>
 
-    <section className="dev-section dev-case-shell"><div className="dev-summary-panel"><div><span className="dev-kicker">06 / The outcome</span><h2>Built to solve a real workflow—not just fill a gallery.</h2><p>{story.result}</p><p className="dev-scope-note">Deployment context: {story.boundary}</p></div><div className="dev-summary-actions">{project.liveUrl&&<a className="dev-btn dev-btn--primary" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Explore the live project ↗</a>}<a className="dev-btn dev-btn--ghost" href="/#contact">Discuss a similar system ↗</a></div></div></section>
+    <section className="dev-section dev-case-shell"><div className="dev-summary-panel"><div><span className="dev-kicker">06 / What to measure</span><h2>{story.outcome}</h2><p>{story.result}</p><p className="dev-scope-note">{story.boundary}</p></div><div className="dev-summary-actions">{project.liveUrl&&<a className="dev-btn dev-btn--primary" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Explore the live project ↗</a>}<a className="dev-btn dev-btn--ghost" href="/#contact">Discuss a similar system ↗</a></div></div></section>
   </main>
 }
